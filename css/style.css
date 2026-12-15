@@ -534,3 +534,65 @@ body {
     transform: translateY(-2px);
   }
 }
+
+/* =========================================
+   TEM NO BAIRRO 2.0 — UTILIDADE PÚBLICA
+   ========================================= */
+
+#utilidadePublica {
+  background: #D5DEEF !important;
+  padding-top: 48px;
+  padding-bottom: 48px;
+}
+
+#utilidadePublica > div > div {
+  background: #FFFFFF !important;
+  border: 1px solid #DCE3F0;
+  border-radius: 26px;
+  box-shadow: 0 10px 28px rgba(13, 19, 75, .09);
+}
+
+#utilidadePublica .service-tab-btn {
+  border-radius: 13px !important;
+  transition: all .2s ease;
+}
+
+#utilidadePublica .service-tab-btn:not(.bg-navy-900) {
+  background: #F1F4FA !important;
+  border: 1px solid #DCE3F0 !important;
+  color: #26345C !important;
+}
+
+#utilidadePublica .service-tab-btn.bg-navy-900 {
+  background: #0D134B !important;
+  color: #FFFFFF !important;
+  border: 1px solid #0D134B !important;
+  box-shadow: 0 5px 13px rgba(13, 19, 75, .18);
+}
+
+#utilidadePublica .service-tab-btn i {
+  color: #F47755 !important;
+}
+
+#serviceTabContent {
+  border-radius: 18px;
+  padding-top: 16px;
+}
+
+#serviceTabContent > div {
+  border-radius: 17px;
+  border-color: #E0E6F0;
+  box-shadow: 0 5px 14px rgba(13, 19, 75, .05);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  #utilidadePublica .service-tab-btn:hover {
+    transform: translateY(-2px);
+  }
+
+  #serviceTabContent > div:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(13, 19, 75, .10);
+  }
+}
