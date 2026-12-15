@@ -1069,18 +1069,18 @@
        target="_blank" 
        rel="noopener noreferrer"
        onclick="trackTNBEvent('clique_whatsapp_fundador')"
-       class="fixed bottom-4 right-4 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-4 rounded-full shadow-2xl flex items-center gap-2 z-40 transition text-xs border border-emerald-400/30">
+       id="tnbFloatingWhatsapp"class="fixed bottom-4 right-4 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-4 rounded-full shadow-2xl flex items-center gap-2 z-40 transition text-xs border border-emerald-400/30">
        <i class="fa-brands fa-whatsapp text-lg"></i> Falar com o Fundador
     </a>
 
     <!-- BOTÃO FLUTUANTE TIRA-DÚVIDAS -->
-    <button type="button" onclick="openFaqModal()" aria-label="Abrir Tira-Dúvidas" class="fixed bottom-4 left-4 z-40 inline-flex items-center gap-2 rounded-full bg-navy-950 hover:bg-brand-500 text-white hover:text-navy-950 border-2 border-brand-500 shadow-xl px-4 py-3 text-xs sm:text-sm font-extrabold transition cursor-pointer">
+    <button type="button" onclick="openFaqModal()" aria-label="Abrir Tira-Dúvidas" id="tnbFloatingFaq" class="fixed bottom-4 left-4 z-40 inline-flex items-center gap-2 rounded-full bg-navy-950 hover:bg-brand-500 text-white hover:text-navy-950 border-2 border-brand-500 shadow-xl px-4 py-3 text-xs sm:text-sm font-extrabold transition cursor-pointer">
       <i class="fa-solid fa-circle-question text-brand-400 text-base"></i>
       <span>Dúvidas?</span>
     </button>
 
     <!-- RODAPÉ -->
-    <footer class="bg-navy-950 text-slate-400 text-xs py-12 border-t border-white/10">
+    <footer id="tnbFooter"class="bg-navy-950 text-slate-400 text-xs py-12 border-t border-white/10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
             <div class="flex items-center justify-center gap-2.5 text-white font-extrabold text-xl tracking-tight">
                 <i class="fa-solid fa-store text-brand-500"></i> TEM NO <span class="text-brand-500">BAIRRO</span>
@@ -4269,7 +4269,23 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     renderRegionControls();
+// TEM NO BAIRRO 2.0 — ocultar botões flutuantes ao chegar ao rodapé
+const tnbFooter = document.getElementById('tnbFooter');
+const tnbWhatsapp = document.getElementById('tnbFloatingWhatsapp');
+const tnbFaq = document.getElementById('tnbFloatingFaq');
 
+if (tnbFooter && tnbWhatsapp && tnbFaq && 'IntersectionObserver' in window) {
+    const tnbFooterObserver = new IntersectionObserver((entries) => {
+        const footerVisible = entries[0].isIntersecting;
+
+        tnbWhatsapp.classList.toggle('hidden', footerVisible);
+        tnbFaq.classList.toggle('hidden', footerVisible);
+    }, {
+        threshold: 0.01
+    });
+
+    tnbFooterObserver.observe(tnbFooter);
+}
 
             splashTimerId = setTimeout(dismissSplashScreen, 1200);
             const splashVideo = document.getElementById('splashVideo');
