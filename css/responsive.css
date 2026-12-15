@@ -11,3 +11,25 @@
 @media (min-width: 1440px) {
   .tnb2-container { width: min(100% - 3rem, 1320px); }
 }
+/* CORREÇÃO MOBILE — FILTROS DA VITRINE */
+@media (max-width: 640px) {
+  #vitrineComercios .flex.items-center.justify-between.gap-3.overflow-x-auto {
+    flex-wrap: wrap !important;
+    justify-content: flex-start !important;
+    overflow: visible !important;
+    gap: 8px !important;
+    padding-bottom: 8px;
+  }
+
+  #neighborhoodFilterBar {
+    flex-wrap: wrap !important;
+    overflow: visible !important;
+    justify-content: flex-start !important;
+    gap: 8px !important;
+  }
+
+  #vitrineComercios button {
+    max-width: 100%;
+    white-space: nowrap;
+  }
+}
