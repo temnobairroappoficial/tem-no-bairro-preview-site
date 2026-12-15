@@ -450,20 +450,22 @@ body {
 /* TEM NO BAIRRO 2.0 — REFORÇO DOS FUNDOS */
 
 body {
-  background-color: #E3E9F5 !important;
+  background-color: #D5DEEF !important;
+}
+
+#vitrineComercios,
+#muralImoveis,
+#utilidadePublica {
+  background: #D5DEEF !important;
 }
 
 #tnb-mobilidade-section {
   background: linear-gradient(
     135deg,
-    #DCE5F5 0%,
-    #E9EDF8 55%,
-    #FCE3D9 100%
+    #CFD9ED 0%,
+    #DCE4F3 55%,
+    #F5DCD4 100%
   ) !important;
-}
-
-#utilidadePublica {
-  background-color: #E3E9F5 !important;
 }
 
 #utilidadePublica > div {
