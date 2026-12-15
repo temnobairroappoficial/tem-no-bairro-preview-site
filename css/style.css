@@ -596,3 +596,161 @@ body {
     box-shadow: 0 10px 20px rgba(13, 19, 75, .10);
   }
 }
+
+/* =========================================
+   TEM NO BAIRRO 2.0 — RODAPÉ MODERNO
+   ========================================= */
+
+footer {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    135deg,
+    #0D134B 0%,
+    #17245F 55%,
+    #10183F 100%
+  ) !important;
+  border-top: 4px solid #F47755 !important;
+  padding-top: 58px !important;
+  padding-bottom: 30px !important;
+}
+
+footer > div {
+  position: relative;
+  z-index: 1;
+  gap: 26px !important;
+}
+
+footer > div > div:first-child {
+  font-size: 25px !important;
+  letter-spacing: -.7px;
+}
+
+footer > div > div:first-child i {
+  color: #F47755 !important;
+  filter: drop-shadow(0 3px 7px rgba(244, 119, 85, .25));
+}
+
+footer > div > div:first-child span {
+  color: #F47755 !important;
+}
+
+footer p {
+  color: #D5DDF2 !important;
+  line-height: 1.8 !important;
+}
+
+footer a,
+footer button {
+  transition: all .2s ease;
+}
+
+footer a,
+footer button {
+  text-decoration: none;
+}
+
+footer > div > div:nth-child(3) {
+  gap: 10px !important;
+}
+
+footer > div > div:nth-child(3) a,
+footer > div > div:nth-child(3) button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 13px;
+  border: 1px solid rgba(255, 255, 255, .13);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, .055);
+  color: #E7ECF8 !important;
+  font-weight: 600;
+}
+
+footer > div > div:nth-child(3) a i,
+footer > div > div:nth-child(3) button i {
+  color: #F47755 !important;
+}
+
+footer > div > div:nth-child(3) a.text-brand-400,
+footer > div > div:nth-child(3) button.text-brand-400 {
+  color: #FF9A7E !important;
+}
+
+footer > div > div:nth-child(3) a.text-amber-300 {
+  color: #FFD28A !important;
+}
+
+footer > div > div:nth-child(3) button.text-emerald-400 {
+  color: #8DE0B2 !important;
+}
+
+footer > div > div:nth-child(3) button.underline {
+  text-decoration: none;
+}
+
+footer > div > div:nth-child(3) a:hover,
+footer > div > div:nth-child(3) button:hover {
+  background: rgba(244, 119, 85, .14);
+  border-color: rgba(244, 119, 85, .5);
+  transform: translateY(-2px);
+}
+
+footer > div > div:nth-child(4) {
+  padding-top: 8px;
+}
+
+footer > div > div:nth-child(4) > div:first-child {
+  color: #DCE4F5 !important;
+  line-height: 2;
+}
+
+footer > div > div:nth-child(4) > div:first-child a {
+  color: #BFCBE6 !important;
+  font-weight: 600;
+}
+
+footer > div > div:nth-child(4) > div:first-child a:hover {
+  color: #FF9A7E !important;
+}
+
+footer > div > div:nth-child(4) > div:last-child {
+  background: rgba(255, 255, 255, .07) !important;
+  border: 1px solid rgba(255, 255, 255, .15) !important;
+  border-radius: 16px !important;
+  padding: 15px 22px !important;
+  color: #C8D2E9 !important;
+}
+
+footer > div > div:nth-child(4) > div:last-child strong {
+  color: #FFFFFF !important;
+}
+
+@media (max-width: 640px) {
+  footer {
+    padding-top: 42px !important;
+    padding-bottom: 25px !important;
+  }
+
+  footer > div {
+    gap: 22px !important;
+  }
+
+  footer > div > div:nth-child(3) {
+    gap: 8px !important;
+  }
+
+  footer > div > div:nth-child(3) a,
+  footer > div > div:nth-child(3) button {
+    padding: 9px 11px;
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  footer a,
+  footer button {
+    transition: none;
+  }
+}
