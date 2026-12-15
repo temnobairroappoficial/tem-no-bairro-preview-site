@@ -754,11 +754,11 @@ footer > div > div:nth-child(4) > div:last-child strong {
     transition: none;
   }
 }
-/* DESTAQUE DAS INFORMAÇÕES DO CNPJ NO RODAPÉ */
-footer > div > div:nth-child(4) > div:last-child {
+/* CORREÇÃO FINAL — CONTRASTE DO CNPJ */
+footer > div > div:last-child > div:last-child {
   color: #FFFFFF !important;
 }
 
-footer > div > div:nth-child(4) > div:last-child strong {
+footer > div > div:last-child > div:last-child strong {
   color: #F47755 !important;
 }
