@@ -33,3 +33,20 @@
     white-space: nowrap;
   }
 }
+/* CORREÇÃO MOBILE — BUSCAS RÁPIDAS */
+@media (max-width: 640px) {
+  #vitrineComercios div:has(> button[onclick^="applyQuickSearch"]) {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    overflow: visible !important;
+    white-space: normal !important;
+    gap: 8px !important;
+    width: 100% !important;
+  }
+
+  #vitrineComercios div:has(> button[onclick^="applyQuickSearch"]) button {
+    flex: 0 0 auto !important;
+    max-width: 100% !important;
+  }
+}
