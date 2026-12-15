@@ -200,7 +200,7 @@ img, video, iframe { max-width: 100%; }
 
 #businessGrid > article .biz-title-trigger {
   color: #0D134B;
-  font-size: 1.25rem;
+ font-size: 1.5rem !important;
   font-weight: 800;
   line-height: 1.35;
   letter-spacing: -0.02em;
