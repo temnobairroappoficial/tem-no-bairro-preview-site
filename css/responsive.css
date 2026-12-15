@@ -64,3 +64,26 @@
     flex-shrink: 1 !important;
   }
 }
+/* AJUSTE FINAL — BOTÕES DE CATEGORIAS DA VITRINE */
+@media (max-width: 640px) {
+  #vitrineComercios div:has(> .category-btn) {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    width: 100% !important;
+    overflow: visible !important;
+    gap: 8px !important;
+  }
+
+  #vitrineComercios .category-btn,
+  #vitrineComercios #openNowBtn,
+  #vitrineComercios #favTabBtn {
+    white-space: normal !important;
+    height: auto !important;
+    min-height: 38px;
+    line-height: 1.3 !important;
+    text-align: center !important;
+    justify-content: center !important;
+    flex: 0 1 auto !important;
+    padding: 9px 11px !important;
+  }
+}
