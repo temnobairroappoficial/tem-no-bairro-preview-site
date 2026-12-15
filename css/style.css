@@ -206,7 +206,25 @@ img, video, iframe { max-width: 100%; }
   letter-spacing: -0.02em;
   overflow-wrap: anywhere;
 }
+/* REFINAMENTO — CATEGORIA E LOCALIZAÇÃO DOS CARDS */
+#businessGrid > article .flex.items-end.justify-between.gap-3 > span {
+  font-size: 12px !important;
+  font-weight: 800;
+  padding: 6px 12px;
+  border-radius: 999px;
+  letter-spacing: 0.01em;
+}
 
+#businessGrid > article .fa-location-dot {
+  color: #F4775B;
+}
+
+#businessGrid > article .fa-location-dot + span {
+  font-size: 13px;
+  line-height: 1.5;
+  font-weight: 600;
+  color: #26345B;
+}
 #businessGrid > article .biz-fav-btn {
   border: 1px solid rgba(255, 255, 255, .25);
   box-shadow: 0 3px 12px rgba(0, 0, 0, .16);
