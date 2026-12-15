@@ -266,7 +266,7 @@ img, video, iframe { max-width: 100%; }
   --tnb-primary-dark: #D95738;
   --tnb-bg: #F6F7FB;
   --tnb-border: #E3E6EF;
-  background: linear-gradient(145deg, #F6F7FB, #FFFFFF);
+  background: linear-gradient(135deg, #E8ECFA 0%, #F5F6FC 48%, #FFE9DF 100%) !important;
   border: 1px solid var(--tnb-border);
   border-radius: 26px;
   box-shadow: 0 10px 30px rgba(13, 19, 75, .07);
