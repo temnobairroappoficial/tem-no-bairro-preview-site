@@ -431,3 +431,10 @@ img, video, iframe { max-width: 100%; }
     transition: none;
   }
 }
+/* =========================================
+   TEM NO BAIRRO 2.0 — FUNDO GERAL
+   ========================================= */
+
+body {
+  background-color: #EEF1F8 !important;
+}
