@@ -783,16 +783,15 @@ footer > div > div:last-child > div:last-child {
 footer > div > div:last-child > div:last-child strong {
   color: #F47755 !important;
 }
-/* REFINAMENTO FINAL — CATEGORIA E ENDEREÇO DOS CARDS */
-#businessGrid > article .bg-brand-50 {
-  font-size: 13px !important;
-  font-weight: 800 !important;
-  padding: 7px 13px !important;
+/* TESTE VISUAL — CATEGORIA E ENDEREÇO */
+#businessGrid article span.bg-brand-50 {
+  font-size: 15px !important;
+  font-weight: 900 !important;
+  padding: 8px 14px !important;
 }
 
-#businessGrid > article .mt-5.pt-4.border-t span {
-  font-size: 14px !important;
-  line-height: 1.5 !important;
-  font-weight: 700 !important;
-  color: #26345B !important;
+#businessGrid article div.mt-5 span.font-semibold.text-navy-950 {
+  font-size: 15px !important;
+  font-weight: 800 !important;
+  color: #0D134B !important;
 }
