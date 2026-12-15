@@ -64,3 +64,45 @@
     flex-shrink: 1 !important;
   }
 }
+/* CORREÇÃO MOBILE — CONTENÇÃO DOS BOTÕES DA VITRINE */
+@media (max-width: 640px) {
+
+  /* Categorias */
+  #vitrineComercios .flex.items-center.justify-between.gap-3.overflow-x-auto {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    justify-content: flex-start !important;
+  }
+
+  #vitrineComercios .flex.items-center.justify-between.gap-3.overflow-x-auto > div {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    width: max-content !important;
+    flex: 0 0 auto !important;
+  }
+
+  #vitrineComercios .category-btn,
+  #vitrineComercios #openNowBtn,
+  #vitrineComercios #favTabBtn {
+    flex-shrink: 0 !important;
+    white-space: nowrap !important;
+  }
+
+  /* Buscas rápidas */
+  #vitrineComercios div:has(> button[onclick^="applyQuickSearch"]) {
+    flex-wrap: nowrap !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+  }
+
+  #vitrineComercios button[onclick^="applyQuickSearch"] {
+    flex-shrink: 0 !important;
+    white-space: nowrap !important;
+  }
+}
