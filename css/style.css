@@ -173,7 +173,7 @@ img, video, iframe { max-width: 100%; }
 }
 
 #businessGrid > article .biz-open-trigger {
-  height: 220px;
+  height: 180px;
   background: #EEF0F6;
 }
 
@@ -242,7 +242,7 @@ img, video, iframe { max-width: 100%; }
   }
 
   #businessGrid > article .biz-open-trigger {
-    height: 205px;
+    height: 160px;
   }
 
   #businessGrid > article .p-6 {
