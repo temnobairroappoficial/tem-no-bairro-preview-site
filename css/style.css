@@ -471,3 +471,66 @@ body {
 #utilidadePublica > div {
   background: transparent;
 }
+/* =========================================
+   TEM NO BAIRRO 2.0 — SEÇÃO DE IMÓVEIS
+   ========================================= */
+
+#muralImoveis {
+  background: #D5DEEF !important;
+}
+
+#muralImoveis > div > div:first-child {
+  padding-bottom: 8px;
+}
+
+#muralImoveis > div > div:first-child > a {
+  background: linear-gradient(135deg, #F47755, #E65F3E) !important;
+  color: #FFFFFF !important;
+  border-radius: 15px;
+  box-shadow: 0 7px 18px rgba(217, 87, 56, .20);
+}
+
+#muralImoveis > div > div:nth-child(2) {
+  background: rgba(255, 255, 255, .72) !important;
+  border: 1px solid rgba(255, 255, 255, .85);
+  border-radius: 22px;
+  box-shadow: 0 6px 18px rgba(13, 19, 75, .05);
+}
+
+#propertiesGrid > article {
+  background: #FFFFFF !important;
+  border: 1px solid #DCE3F0;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 8px 22px rgba(13, 19, 75, .08);
+  transition: transform .22s ease, box-shadow .22s ease;
+}
+
+#propertiesGrid > article .prop-open-trigger {
+  height: 230px;
+  background: #E8EDF6;
+}
+
+#propertiesGrid > article .parceiro-capa {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+#propertiesGrid > article .prop-wa-btn {
+  background: #0D134B;
+  color: #FFFFFF;
+  border-radius: 13px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  #propertiesGrid > article:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 17px 34px rgba(13, 19, 75, .14);
+    border-color: rgba(244, 119, 85, .55);
+  }
+
+  #muralImoveis > div > div:first-child > a:hover {
+    transform: translateY(-2px);
+  }
+}
