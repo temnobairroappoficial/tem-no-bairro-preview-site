@@ -256,3 +256,178 @@ img, video, iframe { max-width: 100%; }
     transition: none;
   }
 }
+
+/* =========================================
+   TEM NO BAIRRO 2.0 — MOBILIDADE E DELIVERY
+   ========================================= */
+
+#tnb-mobilidade-section {
+  --tnb-primary: #F47755;
+  --tnb-primary-dark: #D95738;
+  --tnb-bg: #F6F7FB;
+  --tnb-border: #E3E6EF;
+  background: linear-gradient(145deg, #F6F7FB, #FFFFFF);
+  border: 1px solid var(--tnb-border);
+  border-radius: 26px;
+  box-shadow: 0 10px 30px rgba(13, 19, 75, .07);
+  padding: 28px;
+}
+
+#tnb-mobilidade-section .tnb-mob-header {
+  align-items: center;
+  margin-bottom: 26px;
+}
+
+#tnb-mobilidade-section .tnb-mob-badge {
+  background: rgba(244, 119, 85, .13);
+  color: #D95738;
+  padding: 6px 12px;
+}
+
+#tnb-mobilidade-section .tnb-mob-title {
+  color: #0D134B;
+  font-size: clamp(22px, 2.5vw, 29px);
+  letter-spacing: -.035em;
+}
+
+#tnb-mobilidade-section .tnb-mob-subtitle {
+  line-height: 1.7;
+  color: #647084;
+}
+
+#tnb-mobilidade-section .tnb-mob-btn-register {
+  background: linear-gradient(135deg, #F47755, #E65F3E);
+  border-radius: 14px;
+  padding: 13px 18px;
+  box-shadow: 0 6px 16px rgba(217, 87, 56, .2);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+#tnb-mobilidade-section .tnb-mob-filters {
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+#tnb-mobilidade-section .tnb-mob-tab {
+  border: 1px solid #E1E5EF;
+  border-radius: 999px;
+  padding: 9px 15px;
+  color: #26304F;
+  font-weight: 700;
+  background: #FFFFFF;
+  transition: all .2s ease;
+}
+
+#tnb-mobilidade-section .tnb-mob-tab.is-active {
+  background: #0D134B;
+  color: #FFFFFF;
+  border-color: #0D134B;
+  box-shadow: 0 4px 12px rgba(13, 19, 75, .16);
+}
+
+#tnb-mobilidade-section .tnb-mob-select,
+#tnb-mobilidade-section .tnb-mob-search {
+  border: 1px solid #DDE2ED;
+  border-radius: 12px;
+  min-height: 42px;
+  background: #FFFFFF;
+}
+
+#tnb-mobilidade-section .tnb-mob-select:focus,
+#tnb-mobilidade-section .tnb-mob-search:focus {
+  border-color: #F47755;
+  box-shadow: 0 0 0 3px rgba(244, 119, 85, .13);
+}
+
+#tnb-mobilidade-section .tnb-mob-grid {
+  gap: 20px;
+}
+
+#tnb-mobilidade-section .tnb-mob-card {
+  min-width: 0;
+  border: 1px solid #E5E8F0;
+  border-radius: 22px;
+  padding: 20px;
+  background: #FFFFFF;
+  box-shadow: 0 7px 20px rgba(13, 19, 75, .06);
+  transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+}
+
+#tnb-mobilidade-section .tnb-mob-name {
+  color: #0D134B;
+  font-size: 17px;
+  letter-spacing: -.02em;
+}
+
+#tnb-mobilidade-section .tnb-mob-role {
+  color: #D95738;
+}
+
+#tnb-mobilidade-section .tnb-mob-btn-wa {
+  display: block;
+  text-align: center;
+  border-radius: 13px;
+  padding: 12px 16px;
+  background: #0D134B;
+  color: #FFFFFF;
+  font-weight: 800;
+  text-decoration: none;
+  box-shadow: 0 5px 13px rgba(13, 19, 75, .13);
+  transition: transform .2s ease, background .2s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  #tnb-mobilidade-section .tnb-mob-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(244, 119, 85, .5);
+    box-shadow: 0 17px 34px rgba(13, 19, 75, .12);
+  }
+
+  #tnb-mobilidade-section .tnb-mob-btn-register:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 9px 20px rgba(217, 87, 56, .25);
+  }
+
+  #tnb-mobilidade-section .tnb-mob-btn-wa:hover {
+    transform: translateY(-2px);
+    background: #1A237E;
+  }
+
+  #tnb-mobilidade-section .tnb-mob-tab:hover {
+    border-color: #F47755;
+  }
+}
+
+@media (max-width: 640px) {
+  #tnb-mobilidade-section {
+    padding: 18px;
+    border-radius: 21px;
+  }
+
+  #tnb-mobilidade-section .tnb-mob-header {
+    gap: 14px;
+  }
+
+  #tnb-mobilidade-section .tnb-mob-btn-register {
+    width: 100%;
+    white-space: normal;
+  }
+
+  #tnb-mobilidade-section .tnb-mob-grid {
+    gap: 14px;
+  }
+
+  #tnb-mobilidade-section .tnb-mob-card {
+    padding: 17px;
+    border-radius: 19px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #tnb-mobilidade-section .tnb-mob-card,
+  #tnb-mobilidade-section .tnb-mob-btn-wa,
+  #tnb-mobilidade-section .tnb-mob-btn-register,
+  #tnb-mobilidade-section .tnb-mob-tab {
+    transition: none;
+  }
+}
