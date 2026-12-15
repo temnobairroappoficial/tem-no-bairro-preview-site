@@ -438,3 +438,12 @@ img, video, iframe { max-width: 100%; }
 body {
   background-color: #EEF1F8 !important;
 }
+/* =========================================
+   TEM NO BAIRRO 2.0 — FUNDOS DAS SEÇÕES
+   ========================================= */
+
+#vitrineComercios,
+#muralImoveis,
+#utilidadePublica {
+  background-color: #EEF1F8 !important;
+}
