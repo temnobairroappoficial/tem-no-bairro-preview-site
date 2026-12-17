@@ -2027,10 +2027,10 @@
                 });
             }
         }
-
-    function toggleRadioBar() {
+function toggleRadioBar() {
     const bar = document.getElementById('radioBar');
     const spacer = document.getElementById('radioSpacer');
+    const header = document.querySelector('header.sticky');
     const button = document.getElementById('radioCollapseBtn');
     const icon = document.getElementById('radioCollapseIcon');
 
@@ -2047,9 +2047,13 @@
         ? 'fa-solid fa-chevron-down text-xs'
         : 'fa-solid fa-chevron-up text-xs';
 
+    const isDesktop = window.innerWidth > 640;
+
     if (spacer) {
-        spacer.style.display = recolhida ? 'none' : '';
-        spacer.style.height = recolhida ? '0px' : '48px';
+        spacer.style.height = recolhida ? (isDesktop ? '44px' : '0px') : '48px';
+    }
+    if (header) {
+        header.style.top = recolhida ? (isDesktop ? '44px' : '0px') : '48px';
     }
 }
 
