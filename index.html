@@ -2077,7 +2077,7 @@ function toggleRadioBar() {
                 : 'fa-solid fa-volume-high text-xs';
         }
 
-       function toggleRadioBar() {
+ function toggleRadioBar() {
     const bar = document.getElementById('radioBar');
     const spacer = document.getElementById('radioSpacer');
     const header = document.querySelector('header.sticky');
@@ -2097,23 +2097,16 @@ function toggleRadioBar() {
         ? 'fa-solid fa-chevron-down text-xs'
         : 'fa-solid fa-chevron-up text-xs';
 
+    const isMobile = window.innerWidth <= 640;
+    const alturaBarra = isMobile && recolhida ? 0 : bar.offsetHeight;
+
     if (spacer) {
-        spacer.style.height = recolhida ? '0px' : '48px';
+        spacer.style.height = `${alturaBarra}px`;
     }
     if (header) {
-        header.style.top = recolhida ? '0px' : '48px';
+        header.style.top = `${alturaBarra}px`;
     }
 }
-
-        if (radioAudio) {
-            radioAudio.addEventListener('ended', () => {
-                loadRadioTrack(currentRadioIndex + 1, true);
-            });
-            radioAudio.addEventListener('error', () => {
-                updateRadioUI(false, `Erro ao carregar ${radioPlaylist[currentRadioIndex].label}`);
-            });
-          
-        }
 
         /* =========================================================
            CONTROLE CENTRALIZADO DE MODAIS
