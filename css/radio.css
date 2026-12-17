@@ -1,6 +1,7 @@
-/* TEM NO BAIRRO 2.0 — CSS da Rádio (Corrigido) */
+/* TEM NO BAIRRO 2.0 — CSS da Rádio */
 
 #radioBar.radio-collapsed {
+  min-height: 40px;
   padding-top: 0.25rem;
   padding-bottom: 0.25rem;
 }
@@ -20,16 +21,6 @@
   display: none;
 }
 
-/* Remove o vão do header quando a rádio está recolhida */
-body.radio-is-collapsed header.sticky {
-  top: 0 !important;
-}
-
-body.radio-is-collapsed #radioSpacer {
-  display: none !important;
-  height: 0 !important;
-}
-
 /* MOBILE: Cápsula flutuante agrupada embaixo (Play + Próxima + Expandir) */
 @media (max-width: 640px) {
   #radioBar.radio-collapsed {
@@ -45,6 +36,26 @@ body.radio-is-collapsed #radioSpacer {
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35) !important;
     backdrop-filter: blur(10px) !important;
   }
+
+  #radioBar.radio-collapsed > div:first-child {
+    width: auto;
+    height: auto;
+    gap: 6px;
+    justify-content: center;
+  }
+
+  #radioBar.radio-collapsed #radioToggleBtn {
+    width: 34px;
+    height: 34px;
+  }
+
+  #radioBar.radio-collapsed button[onclick="nextRadioTrack()"],
+  #radioBar.radio-collapsed #radioCollapseBtn {
+    width: 32px;
+    height: 32px;
+    display: flex !important;
+  }
+}
 
   #radioBar.radio-collapsed > div:first-child {
     width: auto;
