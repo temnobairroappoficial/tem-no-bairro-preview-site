@@ -13,16 +13,54 @@
   gap: 0.5rem;
 }
 
-/* Oculta os textos quando recolhida, mantendo o botão Play */
 #radioBar.radio-collapsed > div:first-child > div:first-child > div {
   display: none;
 }
 
-/* No desktop, oculta o mudo e mantém Play + Próxima + Expandir agrupados à esquerda */
 #radioBar.radio-collapsed button[onclick="toggleMuteRadio()"] {
   display: none;
 }
 
+@media (min-width: 641px) {
+  #radioBar.radio-collapsed > div:first-child > div:last-child {
+    margin-left: 0 !important;
+  }
+}
+
+@media (max-width: 640px) {
+  #radioBar.radio-collapsed {
+    position: fixed !important;
+    inset: auto 16px 72px auto !important;
+    min-height: 0 !important;
+    width: auto !important;
+    height: auto !important;
+    padding: 6px 8px !important;
+    border-radius: 9999px !important;
+    background: rgba(13, 19, 75, 0.96) !important;
+    border: 1px solid rgba(255, 152, 0, 0.55) !important;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35) !important;
+    backdrop-filter: blur(10px) !important;
+  }
+
+  #radioBar.radio-collapsed > div:first-child {
+    width: auto;
+    height: auto;
+    gap: 6px;
+    justify-content: center !important;
+  }
+
+  #radioBar.radio-collapsed #radioToggleBtn {
+    width: 34px;
+    height: 34px;
+  }
+
+  #radioBar.radio-collapsed button[onclick="nextRadioTrack()"],
+  #radioBar.radio-collapsed #radioCollapseBtn {
+    width: 32px;
+    height: 32px;
+    display: flex !important;
+  }
+}
 @media (min-width: 641px) {
   #radioBar.radio-collapsed > div:first-child > div:last-child {
     margin-left: 0 !important;
