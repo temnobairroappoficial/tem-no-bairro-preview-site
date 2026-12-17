@@ -1,73 +1,22 @@
-/* TEM NO BAIRRO 2.0 — ajustes responsivos de base */
-* { min-width: 0; }
-
-@media (max-width: 640px) {
-  html { scroll-padding-top: 6rem; }
-  .tnb2-container { width: min(100% - 1.25rem, var(--tnb-content-width)); }
-  .tnb2-section { padding-block: 2.25rem; }
+/* TEM NO BAIRRO 2.0 — Ajustes Responsivos */
+* {
+  min-width: 0;
 }
 
-/* Em telas grandes, mantém o conteúdo centralizado e com largura confortável. */
-@media (min-width: 1440px) {
-  .tnb2-container { width: min(100% - 3rem, 1320px); }
-}
-/* CORREÇÃO MOBILE — FILTROS DA VITRINE */
 @media (max-width: 640px) {
-  #vitrineComercios .flex.items-center.justify-between.gap-3.overflow-x-auto {
-    flex-wrap: wrap !important;
-    justify-content: flex-start !important;
-    overflow: visible !important;
-    gap: 8px !important;
-    padding-bottom: 8px;
+  html {
+    scroll-padding-top: 6rem;
   }
 
-  #neighborhoodFilterBar {
-    flex-wrap: wrap !important;
-    overflow: visible !important;
-    justify-content: flex-start !important;
-    gap: 8px !important;
+  .tnb2-container {
+    width: min(100% - 1.25rem, var(--tnb-content-width));
   }
 
-  #vitrineComercios button {
-    max-width: 100%;
-    white-space: nowrap;
-  }
-}
-/* CORREÇÃO MOBILE — BUSCAS RÁPIDAS */
-@media (max-width: 640px) {
-  #vitrineComercios div:has(> button[onclick^="applyQuickSearch"]) {
-    display: flex !important;
-    flex-wrap: wrap !important;
-    align-items: center !important;
-    overflow: visible !important;
-    white-space: normal !important;
-    gap: 8px !important;
-    width: 100% !important;
+  .tnb2-section {
+    padding-block: 2.25rem;
   }
 
-  #vitrineComercios div:has(> button[onclick^="applyQuickSearch"]) button {
-    flex: 0 0 auto !important;
-    max-width: 100% !important;
-  }
-}
-/* AJUSTE DOS TEXTOS — BUSCAS RÁPIDAS NO CELULAR */
-@media (max-width: 640px) {
-  #vitrineComercios button[onclick^="applyQuickSearch"] {
-    white-space: normal !important;
-    overflow: visible !important;
-    text-overflow: clip !important;
-    height: auto !important;
-    min-height: 32px;
-    line-height: 1.3 !important;
-    text-align: center !important;
-    padding: 7px 10px !important;
-    flex-shrink: 1 !important;
-  }
-}
-/* CORREÇÃO MOBILE — CONTENÇÃO DOS BOTÕES DA VITRINE */
-@media (max-width: 640px) {
-
-  /* Categorias */
+  /* Categorias e botões de filtro em rolagem lateral limpa */
   #vitrineComercios .flex.items-center.justify-between.gap-3.overflow-x-auto {
     display: flex !important;
     flex-wrap: nowrap !important;
@@ -76,6 +25,8 @@
     overflow-x: auto !important;
     overflow-y: hidden !important;
     justify-content: flex-start !important;
+    padding-bottom: 6px;
+    -webkit-overflow-scrolling: touch;
   }
 
   #vitrineComercios .flex.items-center.justify-between.gap-3.overflow-x-auto > div {
@@ -87,22 +38,48 @@
 
   #vitrineComercios .category-btn,
   #vitrineComercios #openNowBtn,
-  #vitrineComercios #favTabBtn {
+  #vitrineComercios #favTabBtn,
+  #neighborhoodFilterBar button {
     flex-shrink: 0 !important;
     white-space: nowrap !important;
   }
 
-  /* Buscas rápidas */
-  #vitrineComercios div:has(> button[onclick^="applyQuickSearch"]) {
+  /* Barra de bairros em rolagem lateral */
+  #neighborhoodFilterBar {
+    display: flex !important;
     flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    justify-content: flex-start !important;
+    gap: 8px !important;
+    padding-bottom: 6px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Buscas rápidas em rolagem lateral */
+  #vitrineComercios div:has(> button[onclick^="applyQuickSearch"]) {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
     width: 100% !important;
     max-width: 100% !important;
     overflow-x: auto !important;
     overflow-y: hidden !important;
+    gap: 8px !important;
+    padding-bottom: 6px;
+    -webkit-overflow-scrolling: touch;
   }
 
   #vitrineComercios button[onclick^="applyQuickSearch"] {
+    flex: 0 0 auto !important;
     flex-shrink: 0 !important;
     white-space: nowrap !important;
+  }
+}
+
+/* Em telas grandes, mantém o conteúdo centralizado e com largura confortável. */
+@media (min-width: 1440px) {
+  .tnb2-container {
+    width: min(100% - 3rem, 1320px);
   }
 }
