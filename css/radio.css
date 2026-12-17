@@ -1,7 +1,7 @@
 /* TEM NO BAIRRO 2.0 — CSS da Rádio */
 
 #radioBar.radio-collapsed {
-  min-height: 40px;
+  min-height: 44px;
   padding-top: 0.25rem;
   padding-bottom: 0.25rem;
 }
@@ -9,6 +9,8 @@
 #radioBar.radio-collapsed > div:first-child {
   padding-top: 0;
   padding-bottom: 0;
+  justify-content: flex-start !important;
+  gap: 0.5rem;
 }
 
 /* Oculta os textos quando recolhida, mantendo o botão Play */
@@ -16,9 +18,15 @@
   display: none;
 }
 
-/* No desktop, oculta o mudo e mantém Play + Próxima + Expandir */
+/* No desktop, oculta o mudo e mantém Play + Próxima + Expandir agrupados à esquerda */
 #radioBar.radio-collapsed button[onclick="toggleMuteRadio()"] {
   display: none;
+}
+
+@media (min-width: 641px) {
+  #radioBar.radio-collapsed > div:first-child > div:last-child {
+    margin-left: 0 !important;
+  }
 }
 
 /* MOBILE: Cápsula flutuante agrupada embaixo (Play + Próxima + Expandir) */
@@ -41,7 +49,7 @@
     width: auto;
     height: auto;
     gap: 6px;
-    justify-content: center;
+    justify-content: center !important;
   }
 
   #radioBar.radio-collapsed #radioToggleBtn {
@@ -54,34 +62,5 @@
     width: 32px;
     height: 32px;
     display: flex !important;
-  }
-}
-
-  #radioBar.radio-collapsed > div:first-child {
-    width: auto;
-    height: auto;
-    gap: 6px;
-    justify-content: center;
-  }
-
-  #radioBar.radio-collapsed #radioToggleBtn {
-    width: 34px;
-    height: 34px;
-  }
-
-  #radioBar.radio-collapsed button[onclick="nextRadioTrack()"],
-  #radioBar.radio-collapsed #radioCollapseBtn {
-    width: 32px;
-    height: 32px;
-    display: flex !important;
-  }
-
-  body.radio-is-collapsed header.sticky {
-    top: 0 !important;
-  }
-}
-
-  body.radio-is-collapsed header.sticky {
-    top: 0 !important;
   }
 }
