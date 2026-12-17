@@ -2028,7 +2028,7 @@
             }
         }
 
-        function toggleRadioBar() {
+    function toggleRadioBar() {
     const bar = document.getElementById('radioBar');
     const spacer = document.getElementById('radioSpacer');
     const button = document.getElementById('radioCollapseBtn');
@@ -2048,6 +2048,7 @@
         : 'fa-solid fa-chevron-up text-xs';
 
     if (spacer) {
+        spacer.style.display = recolhida ? 'none' : '';
         spacer.style.height = recolhida ? '0px' : '48px';
     }
 }
