@@ -1,5 +1,8 @@
-/* TEM NO BAIRRO 2.0 — Ajustes Responsivos */
-* {
+/* TEM NO BAIRRO — Ajustes Responsivos */
+
+*,
+*::before,
+*::after {
   min-width: 0;
 }
 
@@ -9,7 +12,7 @@
   }
 
   .tnb2-container {
-    width: min(100% - 1.25rem, var(--tnb-content-width));
+    width: min(100% - 1.25rem, var(--tnb-content-width, 1280px));
   }
 
   .tnb2-section {
@@ -39,7 +42,9 @@
   #vitrineComercios .category-btn,
   #vitrineComercios #openNowBtn,
   #vitrineComercios #favTabBtn,
-  #neighborhoodFilterBar button {
+  #neighborhoodFilterBar button,
+  #vitrineComercios button[onclick^="applyQuickSearch"] {
+    flex: 0 0 auto !important;
     flex-shrink: 0 !important;
     white-space: nowrap !important;
   }
@@ -48,6 +53,9 @@
   #neighborhoodFilterBar {
     display: flex !important;
     flex-wrap: nowrap !important;
+    align-items: center !important;
+    width: 100% !important;
+    max-width: 100% !important;
     overflow-x: auto !important;
     overflow-y: hidden !important;
     justify-content: flex-start !important;
@@ -57,7 +65,8 @@
   }
 
   /* Buscas rápidas em rolagem lateral */
-  #vitrineComercios div:has(> button[onclick^="applyQuickSearch"]) {
+  #vitrineComercios .overflow-x-auto:has(> button[onclick^="applyQuickSearch"]),
+  #vitrineComercios .flex.items-center.gap-1\.5.overflow-x-auto {
     display: flex !important;
     flex-wrap: nowrap !important;
     align-items: center !important;
@@ -65,19 +74,31 @@
     max-width: 100% !important;
     overflow-x: auto !important;
     overflow-y: hidden !important;
+    justify-content: flex-start !important;
     gap: 8px !important;
     padding-bottom: 6px;
     -webkit-overflow-scrolling: touch;
   }
 
-  #vitrineComercios button[onclick^="applyQuickSearch"] {
+  /* Abas de categoria na seção de Mobilidade & Entregas em rolagem limpa */
+  #tnb-mobilidade-section .tnb-mob-tabs {
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding-bottom: 6px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  #tnb-mobilidade-section .tnb-mob-tab {
     flex: 0 0 auto !important;
     flex-shrink: 0 !important;
     white-space: nowrap !important;
   }
 }
 
-/* Em telas grandes, mantém o conteúdo centralizado e com largura confortável. */
+/* Em telas grandes, mantém o conteúdo centralizado e com largura confortável */
 @media (min-width: 1440px) {
   .tnb2-container {
     width: min(100% - 3rem, 1320px);
