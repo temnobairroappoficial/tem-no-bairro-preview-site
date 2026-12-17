@@ -1,6 +1,4 @@
-/* TEM NO BAIRRO 2.0 — camada visual inicial
-   Adicional e segura: não substitui o CSS/Tailwind atual.
-*/
+/* TEM NO BAIRRO 2.0 — Camada Visual Principal */
 :root {
   --tnb-navy-950: #0D134B;
   --tnb-navy-900: #1A237E;
@@ -11,119 +9,91 @@
   --tnb-ink: #182033;
   --tnb-muted: #667085;
   --tnb-surface: #FFFFFF;
-  --tnb-page: #F6F7FB;
-  --tnb-border: #E6E8EF;
+  --tnb-page: #D5DEEF;
+  --tnb-border: #DCE3F0;
   --tnb-radius-sm: 12px;
   --tnb-radius-md: 18px;
   --tnb-radius-lg: 24px;
-  --tnb-shadow-card: 0 10px 30px rgba(13, 19, 75, .07);
-  --tnb-shadow-hover: 0 16px 36px rgba(13, 19, 75, .12);
+  --tnb-shadow-card: 0 10px 30px rgba(13, 19, 75, 0.07);
+  --tnb-shadow-hover: 0 16px 36px rgba(13, 19, 75, 0.12);
   --tnb-content-width: 1280px;
 }
 
-html { scroll-padding-top: 7rem; }
-body { background-color: var(--tnb-page); color: var(--tnb-ink); }
+html {
+  scroll-padding-top: 7rem;
+}
 
-/* Acessibilidade: foco visível para teclado sem alterar o visual normal. */
+body {
+  background-color: var(--tnb-page);
+  color: var(--tnb-ink);
+}
+
 :where(a, button, input, select, textarea, [tabindex]):focus-visible {
-  outline: 3px solid rgba(255, 152, 0, .72);
+  outline: 3px solid rgba(255, 152, 0, 0.72);
   outline-offset: 3px;
 }
 
-/* Imagens não devem ultrapassar seus cartões em telas estreitas. */
-img, video, iframe { max-width: 100%; }
+img,
+video,
+iframe {
+  max-width: 100%;
+}
 
-/* Classes novas para componentes modernizados nas próximas etapas. */
+/* =========================================
+   UTILITÁRIOS 2.0
+   ========================================= */
 .tnb2-container {
   width: min(100% - 2rem, var(--tnb-content-width));
   margin-inline: auto;
 }
+
 .tnb2-section {
   padding-block: clamp(2.5rem, 5vw, 4.5rem);
 }
+
 .tnb2-section-heading {
   color: var(--tnb-navy-950);
   font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
   font-size: clamp(1.35rem, 2.5vw, 2rem);
   font-weight: 800;
-  letter-spacing: -.035em;
+  letter-spacing: -0.035em;
   line-height: 1.15;
 }
+
 .tnb2-section-description {
   color: var(--tnb-muted);
   max-width: 42rem;
   line-height: 1.65;
 }
-.tnb2-card {
-  min-width: 0;
-  overflow: hidden;
-  border: 1px solid var(--tnb-border);
-  border-radius: var(--tnb-radius-md);
-  background: var(--tnb-surface);
-  box-shadow: var(--tnb-shadow-card);
-  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
-}
-@media (hover: hover) and (pointer: fine) {
-  .tnb2-card:hover {
-    transform: translateY(-3px);
-    border-color: rgba(255, 152, 0, .45);
-    box-shadow: var(--tnb-shadow-hover);
-  }
-}
-.tnb2-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: .4rem;
-  border-radius: 999px;
-  padding: .4rem .75rem;
-  background: rgba(255, 152, 0, .12);
-  color: var(--tnb-navy-950);
-  font-size: .75rem;
-  font-weight: 800;
-}
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    scroll-behavior: auto !important;
-    animation-duration: .01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: .01ms !important;
-  }
-}
 
 /* =========================================
-   TEM NO BAIRRO 2.0 — HERO
+   HERO
    ========================================= */
-
 .tnb2-hero {
   position: relative;
   isolation: isolate;
   background:
-    radial-gradient(ellipse at 12% 10%, rgba(244, 119, 85, .18), transparent 35%),
-    radial-gradient(ellipse at 88% 85%, rgba(255, 152, 0, .13), transparent 32%),
+    radial-gradient(ellipse at 12% 10%, rgba(244, 119, 85, 0.18), transparent 35%),
+    radial-gradient(ellipse at 88% 85%, rgba(255, 152, 0, 0.13), transparent 32%),
     linear-gradient(135deg, #0D134B 0%, #1A237E 55%, #11194F 100%);
-  border-bottom: 1px solid rgba(255, 255, 255, .12);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .tnb2-hero > div:first-child > div:first-child {
-  background: linear-gradient(135deg, rgba(13, 19, 75, .96), rgba(26, 35, 126, .88));
-  border: 1px solid rgba(255, 255, 255, .16);
+  background: linear-gradient(135deg, rgba(13, 19, 75, 0.96), rgba(26, 35, 126, 0.88));
+  border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 26px;
-  box-shadow: 0 22px 55px rgba(0, 0, 0, .25);
+  box-shadow: 0 22px 55px rgba(0, 0, 0, 0.25);
 }
 
 .tnb2-hero h1 {
   line-height: 1.15;
-  letter-spacing: -.035em;
+  letter-spacing: -0.035em;
 }
 
 .tnb2-hero p {
   max-width: 690px;
   line-height: 1.75;
-}
-
-.tnb2-hero a,
-.tnb2-hero button {
-  transition: transform .2s ease, background-color .2s ease, border-color .2s ease, box-shadow .2s ease;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -133,43 +103,41 @@ img, video, iframe { max-width: 100%; }
   }
 }
 
-.tnb2-hero a:focus-visible,
-.tnb2-hero button:focus-visible {
-  outline: 3px solid #FFA726;
-  outline-offset: 3px;
-}
-
 @media (max-width: 640px) {
-  .tnb2-hero > div:first-child > div:first-child {
-    border-radius: 20px;
-    padding: 1.25rem;
-  }
-
   .tnb2-hero {
     padding-top: 1.25rem;
     padding-bottom: 1.5rem;
   }
+
+  .tnb2-hero > div:first-child > div:first-child {
+    border-radius: 20px;
+    padding: 1.25rem;
+  }
 }
 
 /* =========================================
-   TEM NO BAIRRO 2.0 — VITRINE DE COMÉRCIOS
+   SEÇÕES COM FUNDO UNIFICADO
    ========================================= */
-
-#vitrineComercios {
-  background: #F6F7FB;
+#vitrineComercios,
+#muralImoveis,
+#utilidadePublica {
+  background-color: var(--tnb-page);
 }
 
+/* =========================================
+   VITRINE DE COMÉRCIOS
+   ========================================= */
 #vitrineComercios #businessGrid {
   gap: 1.5rem;
 }
 
 #businessGrid > article {
   min-width: 0;
-  border: 1px solid #E6E8EF;
+  border: 1px solid var(--tnb-border);
   border-radius: 24px;
   background: #FFFFFF;
-  box-shadow: 0 8px 24px rgba(13, 19, 75, .07);
-  transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+  box-shadow: 0 8px 24px rgba(13, 19, 75, 0.07);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
 }
 
 #businessGrid > article .biz-open-trigger {
@@ -182,7 +150,7 @@ img, video, iframe { max-width: 100%; }
   height: 100%;
   display: block;
   object-fit: cover;
-  transition: transform .35s ease;
+  transition: transform 0.35s ease;
 }
 
 #businessGrid > article .biz-open-trigger::after {
@@ -191,7 +159,7 @@ img, video, iframe { max-width: 100%; }
   inset: auto 0 0;
   height: 35%;
   pointer-events: none;
-  background: linear-gradient(transparent, rgba(13, 19, 75, .16));
+  background: linear-gradient(transparent, rgba(13, 19, 75, 0.16));
 }
 
 #businessGrid > article .p-6 {
@@ -200,60 +168,50 @@ img, video, iframe { max-width: 100%; }
 
 #businessGrid > article .biz-title-trigger {
   color: #0D134B;
- font-size: 1.5rem !important;
+  font-size: 1.35rem;
   font-weight: 800;
-  line-height: 1.35;
+  line-height: 1.3;
   letter-spacing: -0.02em;
   overflow-wrap: anywhere;
 }
-/* REFINAMENTO — CATEGORIA E LOCALIZAÇÃO DOS CARDS */
-#businessGrid > article .flex.items-end.justify-between.gap-3 > span {
-  font-size: 12px !important;
+
+#businessGrid > article span.bg-brand-50 {
+  font-size: 13px;
   font-weight: 800;
   padding: 6px 12px;
   border-radius: 999px;
-  letter-spacing: 0.01em;
 }
 
 #businessGrid > article .fa-location-dot {
-  color: #F4775B;
+  color: #F47755;
 }
 
 #businessGrid > article .fa-location-dot + span {
-  font-size: 13px;
-  line-height: 1.5;
-  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.45;
+  font-weight: 700;
   color: #26345B;
 }
+
 #businessGrid > article .biz-fav-btn {
-  border: 1px solid rgba(255, 255, 255, .25);
-  box-shadow: 0 3px 12px rgba(0, 0, 0, .16);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.16);
 }
 
 #businessGrid > article .biz-wa-btn {
   border-radius: 14px;
-  box-shadow: 0 5px 14px rgba(13, 19, 75, .12);
-}
-
-#businessGrid > article a,
-#businessGrid > article button {
-  transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease;
+  box-shadow: 0 5px 14px rgba(13, 19, 75, 0.12);
 }
 
 @media (hover: hover) and (pointer: fine) {
   #businessGrid > article:hover {
     transform: translateY(-5px);
-    border-color: rgba(255, 152, 0, .5);
-    box-shadow: 0 18px 38px rgba(13, 19, 75, .13);
+    border-color: rgba(255, 152, 0, 0.5);
+    box-shadow: 0 18px 38px rgba(13, 19, 75, 0.13);
   }
 
   #businessGrid > article:hover .parceiro-capa {
     transform: scale(1.045);
-  }
-
-  #businessGrid > article a:hover,
-  #businessGrid > article button:hover {
-    transform: translateY(-1px);
   }
 }
 
@@ -271,26 +229,17 @@ img, video, iframe { max-width: 100%; }
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  #businessGrid > article,
-  #businessGrid > article .parceiro-capa {
-    transition: none;
-  }
-}
-
 /* =========================================
-   TEM NO BAIRRO 2.0 — MOBILIDADE E DELIVERY
+   MOBILIDADE E DELIVERY
    ========================================= */
-
 #tnb-mobilidade-section {
   --tnb-primary: #F47755;
   --tnb-primary-dark: #D95738;
-  --tnb-bg: #F6F7FB;
   --tnb-border: #E3E6EF;
-  background: linear-gradient(135deg, #E8ECFA 0%, #F5F6FC 48%, #FFE9DF 100%) !important;
+  background: linear-gradient(135deg, #CFD9ED 0%, #DCE4F3 55%, #F5DCD4 100%);
   border: 1px solid var(--tnb-border);
   border-radius: 26px;
-  box-shadow: 0 10px 30px rgba(13, 19, 75, .07);
+  box-shadow: 0 10px 30px rgba(13, 19, 75, 0.07);
   padding: 28px;
 }
 
@@ -300,7 +249,7 @@ img, video, iframe { max-width: 100%; }
 }
 
 #tnb-mobilidade-section .tnb-mob-badge {
-  background: rgba(244, 119, 85, .13);
+  background: rgba(244, 119, 85, 0.13);
   color: #D95738;
   padding: 6px 12px;
 }
@@ -308,115 +257,37 @@ img, video, iframe { max-width: 100%; }
 #tnb-mobilidade-section .tnb-mob-title {
   color: #0D134B;
   font-size: clamp(22px, 2.5vw, 29px);
-  letter-spacing: -.035em;
-}
-
-#tnb-mobilidade-section .tnb-mob-subtitle {
-  line-height: 1.7;
-  color: #647084;
+  letter-spacing: -0.035em;
 }
 
 #tnb-mobilidade-section .tnb-mob-btn-register {
   background: linear-gradient(135deg, #F47755, #E65F3E);
   border-radius: 14px;
   padding: 13px 18px;
-  box-shadow: 0 6px 16px rgba(217, 87, 56, .2);
-  transition: transform .2s ease, box-shadow .2s ease;
-}
-
-#tnb-mobilidade-section .tnb-mob-filters {
-  gap: 14px;
-  margin-bottom: 24px;
-}
-
-#tnb-mobilidade-section .tnb-mob-tab {
-  border: 1px solid #E1E5EF;
-  border-radius: 999px;
-  padding: 9px 15px;
-  color: #26304F;
-  font-weight: 700;
-  background: #FFFFFF;
-  transition: all .2s ease;
+  box-shadow: 0 6px 16px rgba(217, 87, 56, 0.2);
 }
 
 #tnb-mobilidade-section .tnb-mob-tab.is-active {
   background: #0D134B;
   color: #FFFFFF;
   border-color: #0D134B;
-  box-shadow: 0 4px 12px rgba(13, 19, 75, .16);
-}
-
-#tnb-mobilidade-section .tnb-mob-select,
-#tnb-mobilidade-section .tnb-mob-search {
-  border: 1px solid #DDE2ED;
-  border-radius: 12px;
-  min-height: 42px;
-  background: #FFFFFF;
-}
-
-#tnb-mobilidade-section .tnb-mob-select:focus,
-#tnb-mobilidade-section .tnb-mob-search:focus {
-  border-color: #F47755;
-  box-shadow: 0 0 0 3px rgba(244, 119, 85, .13);
-}
-
-#tnb-mobilidade-section .tnb-mob-grid {
-  gap: 20px;
 }
 
 #tnb-mobilidade-section .tnb-mob-card {
-  min-width: 0;
   border: 1px solid #E5E8F0;
   border-radius: 22px;
   padding: 20px;
   background: #FFFFFF;
-  box-shadow: 0 7px 20px rgba(13, 19, 75, .06);
-  transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
-}
-
-#tnb-mobilidade-section .tnb-mob-name {
-  color: #0D134B;
-  font-size: 17px;
-  letter-spacing: -.02em;
-}
-
-#tnb-mobilidade-section .tnb-mob-role {
-  color: #D95738;
+  box-shadow: 0 7px 20px rgba(13, 19, 75, 0.06);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
 }
 
 #tnb-mobilidade-section .tnb-mob-btn-wa {
-  display: block;
-  text-align: center;
   border-radius: 13px;
   padding: 12px 16px;
   background: #0D134B;
   color: #FFFFFF;
   font-weight: 800;
-  text-decoration: none;
-  box-shadow: 0 5px 13px rgba(13, 19, 75, .13);
-  transition: transform .2s ease, background .2s ease;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  #tnb-mobilidade-section .tnb-mob-card:hover {
-    transform: translateY(-5px);
-    border-color: rgba(244, 119, 85, .5);
-    box-shadow: 0 17px 34px rgba(13, 19, 75, .12);
-  }
-
-  #tnb-mobilidade-section .tnb-mob-btn-register:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 9px 20px rgba(217, 87, 56, .25);
-  }
-
-  #tnb-mobilidade-section .tnb-mob-btn-wa:hover {
-    transform: translateY(-2px);
-    background: #1A237E;
-  }
-
-  #tnb-mobilidade-section .tnb-mob-tab:hover {
-    border-color: #F47755;
-  }
 }
 
 @media (max-width: 640px) {
@@ -425,117 +296,27 @@ img, video, iframe { max-width: 100%; }
     border-radius: 21px;
   }
 
-  #tnb-mobilidade-section .tnb-mob-header {
-    gap: 14px;
-  }
-
   #tnb-mobilidade-section .tnb-mob-btn-register {
     width: 100%;
     white-space: normal;
   }
-
-  #tnb-mobilidade-section .tnb-mob-grid {
-    gap: 14px;
-  }
-
-  #tnb-mobilidade-section .tnb-mob-card {
-    padding: 17px;
-    border-radius: 19px;
-  }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  #tnb-mobilidade-section .tnb-mob-card,
-  #tnb-mobilidade-section .tnb-mob-btn-wa,
-  #tnb-mobilidade-section .tnb-mob-btn-register,
-  #tnb-mobilidade-section .tnb-mob-tab {
-    transition: none;
-  }
-}
 /* =========================================
-   TEM NO BAIRRO 2.0 — FUNDO GERAL
+   IMÓVEIS & UTILIDADE PÚBLICA
    ========================================= */
-
-body {
-  background-color: #EEF1F8 !important;
-}
-/* =========================================
-   TEM NO BAIRRO 2.0 — FUNDOS DAS SEÇÕES
-   ========================================= */
-
-#vitrineComercios,
-#muralImoveis,
-#utilidadePublica {
-  background-color: #EEF1F8 !important;
-}
-/* TEM NO BAIRRO 2.0 — REFORÇO DOS FUNDOS */
-
-body {
-  background-color: #D5DEEF !important;
-}
-
-#vitrineComercios,
-#muralImoveis,
-#utilidadePublica {
-  background: #D5DEEF !important;
-}
-
-#tnb-mobilidade-section {
-  background: linear-gradient(
-    135deg,
-    #CFD9ED 0%,
-    #DCE4F3 55%,
-    #F5DCD4 100%
-  ) !important;
-}
-
-#utilidadePublica > div {
-  background: transparent;
-}
-/* =========================================
-   TEM NO BAIRRO 2.0 — SEÇÃO DE IMÓVEIS
-   ========================================= */
-
-#muralImoveis {
-  background: #D5DEEF !important;
-}
-
-#muralImoveis > div > div:first-child {
-  padding-bottom: 8px;
-}
-
-#muralImoveis > div > div:first-child > a {
-  background: linear-gradient(135deg, #F47755, #E65F3E) !important;
-  color: #FFFFFF !important;
-  border-radius: 15px;
-  box-shadow: 0 7px 18px rgba(217, 87, 56, .20);
-}
-
-#muralImoveis > div > div:nth-child(2) {
-  background: rgba(255, 255, 255, .72) !important;
-  border: 1px solid rgba(255, 255, 255, .85);
-  border-radius: 22px;
-  box-shadow: 0 6px 18px rgba(13, 19, 75, .05);
-}
-
 #propertiesGrid > article {
-  background: #FFFFFF !important;
-  border: 1px solid #DCE3F0;
+  background: #FFFFFF;
+  border: 1px solid var(--tnb-border);
   border-radius: 24px;
   overflow: hidden;
-  box-shadow: 0 8px 22px rgba(13, 19, 75, .08);
-  transition: transform .22s ease, box-shadow .22s ease;
+  box-shadow: 0 8px 22px rgba(13, 19, 75, 0.08);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
 }
 
 #propertiesGrid > article .prop-open-trigger {
   height: 230px;
   background: #E8EDF6;
-}
-
-#propertiesGrid > article .parceiro-capa {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
 }
 
 #propertiesGrid > article .prop-wa-btn {
@@ -544,254 +325,43 @@ body {
   border-radius: 13px;
 }
 
-@media (hover: hover) and (pointer: fine) {
-  #propertiesGrid > article:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 17px 34px rgba(13, 19, 75, .14);
-    border-color: rgba(244, 119, 85, .55);
-  }
-
-  #muralImoveis > div > div:first-child > a:hover {
-    transform: translateY(-2px);
-  }
-}
-
-/* =========================================
-   TEM NO BAIRRO 2.0 — UTILIDADE PÚBLICA
-   ========================================= */
-
-#utilidadePublica {
-  background: #D5DEEF !important;
-  padding-top: 48px;
-  padding-bottom: 48px;
-}
-
-#utilidadePublica > div > div {
-  background: #FFFFFF !important;
-  border: 1px solid #DCE3F0;
-  border-radius: 26px;
-  box-shadow: 0 10px 28px rgba(13, 19, 75, .09);
-}
-
-#utilidadePublica .service-tab-btn {
-  border-radius: 13px !important;
-  transition: all .2s ease;
-}
-
-#utilidadePublica .service-tab-btn:not(.bg-navy-900) {
-  background: #F1F4FA !important;
-  border: 1px solid #DCE3F0 !important;
-  color: #26345C !important;
-}
-
 #utilidadePublica .service-tab-btn.bg-navy-900 {
-  background: #0D134B !important;
-  color: #FFFFFF !important;
-  border: 1px solid #0D134B !important;
-  box-shadow: 0 5px 13px rgba(13, 19, 75, .18);
+  background: #0D134B;
+  color: #FFFFFF;
+  border-color: #0D134B;
 }
 
 #utilidadePublica .service-tab-btn i {
-  color: #F47755 !important;
-}
-
-#serviceTabContent {
-  border-radius: 18px;
-  padding-top: 16px;
-}
-
-#serviceTabContent > div {
-  border-radius: 17px;
-  border-color: #E0E6F0;
-  box-shadow: 0 5px 14px rgba(13, 19, 75, .05);
-  transition: transform .2s ease, box-shadow .2s ease;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  #utilidadePublica .service-tab-btn:hover {
-    transform: translateY(-2px);
-  }
-
-  #serviceTabContent > div:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 10px 20px rgba(13, 19, 75, .10);
-  }
+  color: #F47755;
 }
 
 /* =========================================
-   TEM NO BAIRRO 2.0 — RODAPÉ MODERNO
+   RODAPÉ
    ========================================= */
-
-footer {
+#tnbFooter {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(
-    135deg,
-    #0D134B 0%,
-    #17245F 55%,
-    #10183F 100%
-  ) !important;
-  border-top: 4px solid #F47755 !important;
-  padding-top: 58px !important;
-  padding-bottom: 30px !important;
+  background: linear-gradient(135deg, #0D134B 0%, #17245F 55%, #10183F 100%);
+  border-top: 4px solid #F47755;
+  padding-top: 52px;
+  padding-bottom: 30px;
 }
 
-footer > div {
-  position: relative;
-  z-index: 1;
-  gap: 26px !important;
-}
-
-footer > div > div:first-child {
-  font-size: 25px !important;
-  letter-spacing: -.7px;
-}
-
-footer > div > div:first-child i {
-  color: #F47755 !important;
-  filter: drop-shadow(0 3px 7px rgba(244, 119, 85, .25));
-}
-
-footer > div > div:first-child span {
-  color: #F47755 !important;
-}
-
-footer p {
-  color: #D5DDF2 !important;
-  line-height: 1.8 !important;
-}
-
-footer a,
-footer button {
-  transition: all .2s ease;
-}
-
-footer a,
-footer button {
+#tnbFooter a,
+#tnbFooter button {
   text-decoration: none;
+  transition: all 0.2s ease;
 }
 
-footer > div > div:nth-child(3) {
-  gap: 10px !important;
-}
-
-footer > div > div:nth-child(3) a,
-footer > div > div:nth-child(3) button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 9px 13px;
-  border: 1px solid rgba(255, 255, 255, .13);
-  border-radius: 12px;
-  background: rgba(255, 255, 255, .055);
-  color: #E7ECF8 !important;
-  font-weight: 600;
-}
-
-footer > div > div:nth-child(3) a i,
-footer > div > div:nth-child(3) button i {
-  color: #F47755 !important;
-}
-
-footer > div > div:nth-child(3) a.text-brand-400,
-footer > div > div:nth-child(3) button.text-brand-400 {
-  color: #FF9A7E !important;
-}
-
-footer > div > div:nth-child(3) a.text-amber-300 {
-  color: #FFD28A !important;
-}
-
-footer > div > div:nth-child(3) button.text-emerald-400 {
-  color: #8DE0B2 !important;
-}
-
-footer > div > div:nth-child(3) button.underline {
-  text-decoration: none;
-}
-
-footer > div > div:nth-child(3) a:hover,
-footer > div > div:nth-child(3) button:hover {
-  background: rgba(244, 119, 85, .14);
-  border-color: rgba(244, 119, 85, .5);
-  transform: translateY(-2px);
-}
-
-footer > div > div:nth-child(4) {
-  padding-top: 8px;
-}
-
-footer > div > div:nth-child(4) > div:first-child {
-  color: #DCE4F5 !important;
-  line-height: 2;
-}
-
-footer > div > div:nth-child(4) > div:first-child a {
-  color: #BFCBE6 !important;
-  font-weight: 600;
-}
-
-footer > div > div:nth-child(4) > div:first-child a:hover {
-  color: #FF9A7E !important;
-}
-
-footer > div > div:nth-child(4) > div:last-child {
-  background: rgba(255, 255, 255, .07) !important;
-  border: 1px solid rgba(255, 255, 255, .15) !important;
-  border-radius: 16px !important;
-  padding: 15px 22px !important;
-  color: #C8D2E9 !important;
-}
-
-footer > div > div:nth-child(4) > div:last-child strong {
-  color: #FFFFFF !important;
-}
-
-@media (max-width: 640px) {
-  footer {
-    padding-top: 42px !important;
-    padding-bottom: 25px !important;
-  }
-
-  footer > div {
-    gap: 22px !important;
-  }
-
-  footer > div > div:nth-child(3) {
-    gap: 8px !important;
-  }
-
-  footer > div > div:nth-child(3) a,
-  footer > div > div:nth-child(3) button {
-    padding: 9px 11px;
-    font-size: 11px;
-  }
+#tnbFooter strong {
+  color: #F47755;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  footer a,
-  footer button {
-    transition: none;
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
-}
-/* CORREÇÃO FINAL — CONTRASTE DO CNPJ */
-footer > div > div:last-child > div:last-child {
-  color: #FFFFFF !important;
-}
-
-footer > div > div:last-child > div:last-child strong {
-  color: #F47755 !important;
-}
-/* TESTE VISUAL — CATEGORIA E ENDEREÇO */
-#businessGrid article span.bg-brand-50 {
-  font-size: 15px !important;
-  font-weight: 900 !important;
-  padding: 8px 14px !important;
-}
-
-#businessGrid article div.mt-5 span.font-semibold.text-navy-950 {
-  font-size: 15px !important;
-  font-weight: 800 !important;
-  color: #26345B !important;
 }
