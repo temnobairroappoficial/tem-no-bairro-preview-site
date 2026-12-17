@@ -2028,25 +2028,29 @@
             }
         }
 
-        function toggleRadio() {
-            if (!radioAudio) return;
+        function toggleRadioBar() {
+    const bar = document.getElementById('radioBar');
+    const spacer = document.getElementById('radioSpacer');
+    const button = document.getElementById('radioCollapseBtn');
+    const icon = document.getElementById('radioCollapseIcon');
 
-            if (!radioAudio.src) {
-                loadRadioTrack(currentRadioIndex, true);
-                return;
-            }
+    if (!bar || !button || !icon) return;
 
-            if (radioAudio.paused) {
-                radioAudio.play().then(() => {
-                    updateRadioUI(true);
-                }).catch(() => {
-                    updateRadioUI(false, 'Não foi possível iniciar o áudio agora');
-                });
-            } else {
-                radioAudio.pause();
-                updateRadioUI(false);
-            }
-        }
+    const recolhida = bar.classList.toggle('radio-collapsed');
+    document.body.classList.toggle('radio-is-collapsed', recolhida);
+
+    button.setAttribute('aria-expanded', String(!recolhida));
+    button.setAttribute('aria-label', recolhida ? 'Expandir rádio' : 'Recolher rádio');
+    button.title = recolhida ? 'Expandir rádio' : 'Recolher rádio';
+
+    icon.className = recolhida
+        ? 'fa-solid fa-chevron-down text-xs'
+        : 'fa-solid fa-chevron-up text-xs';
+
+    if (spacer) {
+        spacer.style.height = recolhida ? '0px' : '48px';
+    }
+}
 
         function nextRadioTrack() {
             const shouldPlay = radioAudio && !radioAudio.paused;
