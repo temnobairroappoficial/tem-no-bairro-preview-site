@@ -34,10 +34,8 @@ body.radio-is-collapsed #radioSpacer {
 @media (max-width: 640px) {
   #radioBar.radio-collapsed {
     position: fixed !important;
-    top: auto !important;
-    bottom: 72px !important;
-    left: auto !important;
-    right: 16px !important;
+    inset: auto 16px 72px auto !important;
+    min-height: 0 !important;
     width: auto !important;
     height: auto !important;
     padding: 6px 8px !important;
@@ -66,6 +64,11 @@ body.radio-is-collapsed #radioSpacer {
     height: 32px;
     display: flex !important;
   }
+
+  body.radio-is-collapsed header.sticky {
+    top: 0 !important;
+  }
+}
 
   body.radio-is-collapsed header.sticky {
     top: 0 !important;
