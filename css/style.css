@@ -119,9 +119,10 @@ iframe {
    SEÇÕES COM FUNDO UNIFICADO
    ========================================= */
 #vitrineComercios,
+#tnb-mobilidade-section,
 #muralImoveis,
 #utilidadePublica {
-  background-color: var(--tnb-page);
+  background-color: var(--tnb-page) !important;
 }
 
 /* =========================================
@@ -232,7 +233,7 @@ iframe {
 /* =========================================
    MOBILIDADE E DELIVERY
    ========================================= */
-#tnb-mobilidade-section {
+#tnb-mobilidade-section .tnb-mob-wrapper {
   --tnb-primary: #F47755;
   --tnb-primary-dark: #D95738;
   --tnb-border: #E3E6EF;
@@ -241,6 +242,8 @@ iframe {
   border-radius: 26px;
   box-shadow: 0 10px 30px rgba(13, 19, 75, 0.07);
   padding: 28px;
+  margin-top: 0;
+  margin-bottom: 0;
 }
 
 #tnb-mobilidade-section .tnb-mob-header {
@@ -291,7 +294,7 @@ iframe {
 }
 
 @media (max-width: 640px) {
-  #tnb-mobilidade-section {
+  #tnb-mobilidade-section .tnb-mob-wrapper {
     padding: 18px;
     border-radius: 21px;
   }
