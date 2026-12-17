@@ -1,4 +1,4 @@
-/* TEM NO BAIRRO 2.0 — Rádio Recolhível */
+/* TEM NO BAIRRO 2.0 — CSS da Rádio (Corrigido) */
 
 #radioBar.radio-collapsed {
   padding-top: 0.25rem;
@@ -20,16 +20,22 @@
   display: none;
 }
 
-/* Sincroniza o topo do header quando a rádio recolhe */
+/* Remove o vão do header quando a rádio está recolhida */
 body.radio-is-collapsed header.sticky {
   top: 0 !important;
 }
 
-/* MOBILE: Rádio recolhida vira uma cápsula agrupada (Play + Próxima + Expandir) */
+body.radio-is-collapsed #radioSpacer {
+  display: none !important;
+  height: 0 !important;
+}
+
+/* MOBILE: Cápsula flutuante agrupada embaixo (Play + Próxima + Expandir) */
 @media (max-width: 640px) {
   #radioBar.radio-collapsed {
+    position: fixed !important;
     top: auto !important;
-    bottom: 72px !important; /* Fica logo acima do botão flutuante do WhatsApp */
+    bottom: 72px !important;
     left: auto !important;
     right: 16px !important;
     width: auto !important;
@@ -59,5 +65,9 @@ body.radio-is-collapsed header.sticky {
     width: 32px;
     height: 32px;
     display: flex !important;
+  }
+
+  body.radio-is-collapsed header.sticky {
+    top: 0 !important;
   }
 }
