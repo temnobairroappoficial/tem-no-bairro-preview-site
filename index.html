@@ -2028,7 +2028,28 @@
                 });
             }
         }
+function toggleRadio() {
+    if (!radioAudio) return;
 
+    const faixaAtual = radioPlaylist[currentRadioIndex];
+    if (!radioAudio.src && faixaAtual) {
+        radioAudio.src = faixaAtual.url;
+        radioAudio.load();
+    }
+
+    if (radioAudio.paused) {
+        updateRadioUI(false, `Carregando ${faixaAtual ? faixaAtual.label : 'Rádio Tem No Bairro'}...`);
+        radioAudio.play().then(() => {
+            updateRadioUI(true);
+        }).catch((err) => {
+            console.error('Erro ao reproduzir rádio:', err);
+            updateRadioUI(false, 'Não foi possível iniciar o áudio. Toque novamente.');
+        });
+    } else {
+        radioAudio.pause();
+        updateRadioUI(false, 'Pausado • Toque no play para continuar');
+    }
+}
         function nextRadioTrack() {
             const shouldPlay = radioAudio && !radioAudio.paused;
 
