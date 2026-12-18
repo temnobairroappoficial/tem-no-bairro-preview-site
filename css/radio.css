@@ -31,7 +31,7 @@
 @media (max-width: 640px) {
   #radioBar.radio-collapsed {
     position: fixed !important;
-    inset: auto 16px 116px auto !important;
+    inset: auto 16px 170px auto !important;
     min-height: 0 !important;
     width: auto !important;
     height: auto !important;
