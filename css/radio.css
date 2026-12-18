@@ -55,10 +55,12 @@
     height: 34px;
   }
 
-  #radioBar.radio-collapsed button[onclick="nextRadioTrack()"],
-  #radioBar.radio-collapsed #radioCollapseBtn {
-    width: 32px;
-    height: 32px;
-    display: flex !important;
-  }
+ #radioBar.radio-collapsed button[onclick="nextRadioTrack()"] {
+  display: none !important;
+}
+
+#radioBar.radio-collapsed #radioCollapseBtn {
+  width: 32px;
+  height: 32px;
+  display: flex !important;
 }
