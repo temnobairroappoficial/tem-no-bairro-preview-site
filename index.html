@@ -994,7 +994,7 @@
                         <i class="fa-solid fa-shield-halved text-brand-500"></i> Serviços Essenciais
                     </button>
                     <button type="button" onclick="switchServiceTab('beneficios')" id="tabBtn-beneficios" class="service-tab-btn px-4 py-2.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 transition flex items-center gap-1.5 cursor-pointer">
-                        <i class="fa-solid fa-wallet text-emerald-600"></i> Bolsa Família & FGTS
+                     <i class="fa-solid fa-wallet text-emerald-600"></i> Benefícios e Direitos
                     </button>
                     <button type="button" onclick="switchServiceTab('emergencia')" id="tabBtn-emergencia" class="service-tab-btn px-4 py-2.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 transition flex items-center gap-1.5 cursor-pointer">
                         <i class="fa-solid fa-phone-volume text-rose-600"></i> Emergência
@@ -2904,6 +2904,38 @@ function toggleRadio() {
                         links: [
                             { label: 'Portal FGTS (Caixa)', url: 'https://www.caixa.gov.br/beneficios-trabalhador/fgts' },
                             { label: 'Portal gov.br', url: 'https://www.gov.br/pt-br' }
+                        ]
+                    })}
+                                        ${renderServiceCard({
+                        icon: 'fa-lightbulb',
+                        iconBg: 'bg-amber-500 text-navy-950',
+                        borderCls: 'border-amber-200',
+                        title: 'Tarifa Social de Energia',
+                        desc: 'Desconto na conta de luz para famílias que atendem aos critérios oficiais. Consulte as regras e confira se seus dados estão atualizados.',
+                        links: [
+                            { label: 'Consultar regras oficiais', url: 'https://www.gov.br/mme/pt-br/luzdopovo' },
+                            { label: 'ANEEL - Tarifa Social', url: 'https://www.gov.br/aneel/pt-br/assuntos/tarifas/tarifa-social' }
+                        ]
+                    })}
+                    ${renderServiceCard({
+                        icon: 'fa-ticket',
+                        iconBg: 'bg-purple-700 text-white',
+                        borderCls: 'border-purple-200',
+                        title: 'ID Jovem',
+                        desc: 'Jovens de baixa renda podem ter acesso a benefícios culturais e vagas gratuitas ou com desconto no transporte interestadual, conforme as regras.',
+                        links: [
+                            { label: 'Emitir ID Jovem', url: 'https://www.gov.br/pt-br/servicos/obter-a-carteira-de-identidade-jovem' }
+                        ]
+                    })}
+                    ${renderServiceCard({
+                        icon: 'fa-hand-holding-heart',
+                        iconBg: 'bg-rose-600 text-white',
+                        borderCls: 'border-rose-200',
+                        title: 'BPC / LOAS',
+                        desc: 'Benefício assistencial para idosos com 65 anos ou mais e pessoas com deficiência que atendam aos critérios legais de renda e avaliação.',
+                        links: [
+                            { label: 'Conhecer o BPC', url: 'https://www.gov.br/mds/pt-br/acoes-e-programas/beneficio-de-prestacao-continuada-bpc' },
+                            { label: 'Solicitar pelo INSS', url: 'https://www.gov.br/pt-br/servicos/solicitar-beneficio-assistencial-a-pessoa-com-deficiencia' }
                         ]
                     })}
                 </div>
