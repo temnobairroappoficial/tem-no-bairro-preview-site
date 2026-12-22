@@ -988,7 +988,24 @@
                           <p class="text-xs text-slate-500">Serviços públicos, benefícios sociais, saúde, cidadania e oportunidades para facilitar o seu dia a dia.</p>
                     </div>
                 </div>
-
+<div class="mb-5">
+    <label for="serviceSearchInput" class="block text-sm font-extrabold text-navy-950 mb-2">
+        <i class="fa-solid fa-magnifying-glass text-brand-500 mr-1"></i>
+        Encontre seu serviço
+    </label>
+    <div class="relative">
+        <input
+            type="search"
+            id="serviceSearchInput"
+            oninput="filterServiceCards(this.value)"
+            placeholder="Ex.: segunda via de água, CPF, FGTS, benefício..."
+            class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-navy-950 outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20"
+        >
+    </div>
+    <p class="text-xs text-slate-500 mt-2">
+        Digite o que procura e encontre rapidamente o serviço desejado.
+    </p>
+</div>
                 <div class="flex flex-wrap gap-2">
                     <button type="button" onclick="switchServiceTab('essenciais')" id="tabBtn-essenciais" class="service-tab-btn px-4 py-2.5 rounded-xl text-xs font-bold bg-navy-900 text-white shadow transition flex items-center gap-1.5 cursor-pointer">
                         <i class="fa-solid fa-shield-halved text-brand-500"></i> Serviços Essenciais
@@ -2966,6 +2983,40 @@ function toggleRadio() {
         };
 
         function switchServiceTab(tabKey) {
+                    function filterServiceCards(searchTerm) {
+            const contentEl = document.getElementById('serviceTabContent');
+            if (!contentEl) return;
+
+            const term = (searchTerm || '').trim().toLowerCase();
+
+            let cards = contentEl.querySelectorAll('.grid > *');
+
+            if (!cards.length) {
+                cards = contentEl.children;
+            }
+
+            let visibleCount = 0;
+
+            cards.forEach(card => {
+                const matches = card.textContent.toLowerCase().includes(term);
+
+                card.style.display = matches ? '' : 'none';
+
+                if (matches) visibleCount++;
+            });
+
+            let emptyMessage = contentEl.querySelector('[data-service-search-empty]');
+
+            if (!emptyMessage) {
+                emptyMessage = document.createElement('p');
+                emptyMessage.setAttribute('data-service-search-empty', 'true');
+                emptyMessage.className = 'text-center text-sm text-slate-500 py-6';
+                emptyMessage.textContent = 'Nenhum serviço encontrado. Tente outra palavra.';
+                contentEl.appendChild(emptyMessage);
+            }
+
+            emptyMessage.style.display = term && visibleCount === 0 ? '' : 'none';
+        }
             trackTNBEvent('trocar_aba_utilidade', { aba: tabKey });
             document.querySelectorAll('.service-tab-btn').forEach(btn => {
                 btn.className = 'service-tab-btn px-4 py-2.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 transition flex items-center gap-1.5 cursor-pointer';
@@ -2977,6 +3028,8 @@ function toggleRadio() {
             const contentEl = document.getElementById('serviceTabContent');
             if (contentEl) {
                 contentEl.innerHTML = serviceData[tabKey] || serviceData.essenciais;
+                const searchInput = document.getElementById('serviceSearchInput');
+if (searchInput) filterServiceCards(searchInput.value);
                 contentEl.querySelectorAll('.service-ext-link').forEach(lnk => {
                     lnk.addEventListener('click', () => {
                         trackTNBEvent('clique_servico_essencial', {
