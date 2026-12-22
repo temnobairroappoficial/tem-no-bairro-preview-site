@@ -4463,6 +4463,44 @@ function toggleRadio() {
         renderizar();
       })();
     </script>
+<script>
+(() => {
+    const footer = document.getElementById('tnbFooter');
+    const buttons = [
+        document.getElementById('tnbFloatingWhatsapp'),
+        document.getElementById('tnbFloatingFaq')
+    ].filter(Boolean);
 
+    const mobileTablet = window.matchMedia('(max-width: 1024px)');
+
+    if (!footer || !buttons.length) return;
+
+    const observer = new IntersectionObserver(entries => {
+        const footerVisible = entries.some(entry => entry.isIntersecting);
+
+        buttons.forEach(button => {
+            button.style.opacity = footerVisible ? '0' : '1';
+            button.style.visibility = footerVisible ? 'hidden' : 'visible';
+            button.style.pointerEvents = footerVisible ? 'none' : 'auto';
+        });
+    }, { threshold: 0 });
+
+    function atualizarObservacao() {
+        if (mobileTablet.matches) {
+            observer.observe(footer);
+        } else {
+            observer.unobserve(footer);
+            buttons.forEach(button => {
+                button.style.opacity = '';
+                button.style.visibility = '';
+                button.style.pointerEvents = '';
+            });
+        }
+    }
+
+    atualizarObservacao();
+    mobileTablet.addEventListener('change', atualizarObservacao);
+})();
+</script>
 </body>
 </html>
