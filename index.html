@@ -3025,6 +3025,7 @@ function toggleRadio() {
 
     emptyMessage.style.display = term && visibleCount === 0 ? '' : 'none';
 }
+        function switchServiceTab(tabKey) {
             trackTNBEvent('trocar_aba_utilidade', { aba: tabKey });
 
             document.querySelectorAll('.service-tab-btn').forEach(btn => {
