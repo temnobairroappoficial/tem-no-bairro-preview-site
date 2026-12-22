@@ -2997,11 +2997,24 @@ function toggleRadio() {
 
             let visibleCount = 0;
 
+                   function filterServiceCards(searchTerm) {
+            const contentEl = document.getElementById('serviceTabContent');
+            if (!contentEl) return;
+
+            const term = (searchTerm || '').trim().toLowerCase();
+            const grid = contentEl.querySelector('.grid');
+
+            const cards = grid
+                ? Array.from(grid.children)
+                : Array.from(contentEl.children).filter(
+                    el => !el.hasAttribute('data-service-search-empty')
+                );
+
+            let visibleCount = 0;
+
             cards.forEach(card => {
-                const matches = card.textContent.toLowerCase().includes(term);
-
+                const matches = !term || card.textContent.toLowerCase().includes(term);
                 card.style.display = matches ? '' : 'none';
-
                 if (matches) visibleCount++;
             });
 
@@ -3017,6 +3030,8 @@ function toggleRadio() {
 
             emptyMessage.style.display = term && visibleCount === 0 ? '' : 'none';
         }
+
+        function switchServiceTab(tabKey) {
             trackTNBEvent('trocar_aba_utilidade', { aba: tabKey });
             document.querySelectorAll('.service-tab-btn').forEach(btn => {
                 btn.className = 'service-tab-btn px-4 py-2.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 transition flex items-center gap-1.5 cursor-pointer';
