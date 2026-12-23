@@ -378,3 +378,34 @@ iframe {
     transition-duration: 0.01ms !important;
   }
 }
+/* =========================================
+   CARDS — SERVIÇOS ESSENCIAIS
+   ========================================= */
+
+#utilidadePublica .service-card {
+    border-radius: 20px;
+    padding: 18px;
+    box-shadow: 0 5px 16px rgba(13, 19, 75, 0.07);
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+#utilidadePublica .service-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(13, 19, 75, 0.13);
+}
+
+#utilidadePublica .service-card strong {
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+#utilidadePublica .service-card p {
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+#utilidadePublica .service-card > div:first-child > div > div:first-child {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+}
