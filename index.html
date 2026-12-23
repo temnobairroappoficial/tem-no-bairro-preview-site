@@ -2785,16 +2785,10 @@ function toggleRadio() {
                     throw new Error('Resposta da API não está em formato JSON válido');
                 }
 
-                if (Array.isArray(data.comercios)) {
-                    const activeBiz = data.comercios.filter(b => {
-                        const st = (b.status || 'ativo').toLowerCase();
-                        return st === 'ativo' || st === 'convidado';
-                    });
-                    if (activeBiz.length > 0) {
-                        businesses = activeBiz;
-                        localStorage.setItem(DB_KEY, JSON.stringify(businesses));
-                    }
-                }
+              if (Array.isArray(data.comercios)) {
+    businesses = data.comercios;
+    localStorage.setItem(DB_KEY, JSON.stringify(businesses));
+}
 
                 if (Array.isArray(data.imoveis) && data.imoveis.length > 0) {
                     properties = data.imoveis;
@@ -3288,8 +3282,12 @@ function toggleRadio() {
 
             const searchTokens = normalizeSearchText(rawSearch).split(' ').filter(Boolean);
 
-            const scoredList = businesses
-                .map(item => {
+           const scoredList = businesses
+    .filter(item => {
+        const st = String(item.status || 'ativo').trim().toLowerCase();
+        return st === 'ativo' || st === 'convidado';
+    })
+    .map(item => {
                     if (showOnlyFavorites && !favorites.includes(item.id)) return null;
                     const openStatus = getBusinessOpenStatus(item.hours);
                     if (showOnlyOpenNow && openStatus.isOpen !== true) return null;
