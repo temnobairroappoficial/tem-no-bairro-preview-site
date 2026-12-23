@@ -444,3 +444,28 @@ iframe {
     color: #0D134B;
     border-color: #F47755;
 }
+/* DESTAQUE DAS CATEGORIAS DE SERVIÇOS */
+
+#utilidadePublica .service-tab-btn {
+    border-radius: 13px;
+    transition: all 0.22s ease;
+}
+
+#utilidadePublica .service-tab-btn.bg-navy-900 {
+    border: 1px solid #F47755;
+    box-shadow: 0 5px 14px rgba(13, 19, 75, 0.18);
+    transform: translateY(-2px);
+    font-weight: 800;
+}
+
+#utilidadePublica .service-tab-btn:not(.bg-navy-900):hover {
+    border-color: #F47755;
+    color: #0D134B;
+    background: #FFF5F1;
+    transform: translateY(-1px);
+}
+
+#utilidadePublica .service-tab-btn:focus-visible {
+    outline: 3px solid rgba(244, 119, 85, 0.35);
+    outline-offset: 3px;
+}
