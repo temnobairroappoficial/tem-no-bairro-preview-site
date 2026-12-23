@@ -469,3 +469,25 @@ iframe {
     outline: 3px solid rgba(244, 119, 85, 0.35);
     outline-offset: 3px;
 }
+/* TRANSIÇÃO SUAVE — SERVIÇOS ESSENCIAIS */
+
+@keyframes serviceContentEnter {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#utilidadePublica #serviceTabContent > * {
+    animation: serviceContentEnter 0.25s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #utilidadePublica #serviceTabContent > * {
+        animation: none;
+    }
+}
