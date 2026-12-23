@@ -3345,6 +3345,23 @@ function toggleRadio() {
                 const insta = formatInstagram(item.social);
                 const isFav = favorites.includes(item.id);
                 const activePromo = getBusinessActivePromo(item);
+                const externalLinks = [
+    { label: 'Site', url: item.website, icon: 'fa-solid fa-globe' },
+    { label: 'Facebook', url: item.facebook, icon: 'fa-brands fa-facebook' },
+    { label: 'TikTok', url: item.tiktok, icon: 'fa-brands fa-tiktok' },
+    { label: 'YouTube', url: item.youtube, icon: 'fa-brands fa-youtube' },
+    { label: item.extraSocialName || 'Outra rede', url: item.extraSocialUrl, icon: 'fa-solid fa-link' }
+].filter(link => link.url && link.url.trim())
+ .map(link => {
+     const url = /^https?:\/\//i.test(link.url.trim())
+         ? link.url.trim()
+         : 'https://' + link.url.trim();
+
+     return `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer"
+         class="inline-flex items-center gap-1 text-[11px] font-bold text-navy-800 bg-slate-100 border border-slate-200 px-2.5 py-1 rounded-full hover:bg-brand-50 transition">
+         <i class="${link.icon}"></i> ${escapeHtml(link.label)}
+     </a>`;
+ }).join('');
 
                 const statusBadgeHtml = openStatus.isOpen === true
                     ? `<span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>${escapeHtml(openStatus.label)}</span>`
