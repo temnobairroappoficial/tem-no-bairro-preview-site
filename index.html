@@ -1507,7 +1507,21 @@
             </div>
 
             <div id="adminBusinessesSection" class="overflow-y-auto flex-grow">
-                <table class="w-full text-left border-collapse text-xs">
+               <div class="flex items-center justify-between gap-3 flex-wrap mb-4 p-3 bg-slate-50 rounded-xl border border-slate-200">
+    <div>
+        <p class="text-sm font-extrabold text-navy-950">Filtrar estabelecimentos</p>
+        <p class="text-xs text-slate-500">Visualize os cadastros por situação.</p>
+    </div>
+
+    <select id="adminBusinessStatusFilter"
+        onchange="filterAdminBusinesses(this.value)"
+        class="px-4 py-2.5 border border-slate-300 rounded-xl text-xs font-bold text-navy-900 bg-white cursor-pointer">
+        <option value="todos">Todos os cadastros</option>
+        <option value="pendente">Pendentes</option>
+        <option value="ativo">Ativos</option>
+        <option value="convidado">Convidados / Em Teste</option>
+    </select>
+</div> <table class="w-full text-left border-collapse text-xs">
                     <thead>
                         <tr class="bg-slate-100 text-navy-950 uppercase text-[10px]">
                             <th class="p-3">Estabelecimento</th>
