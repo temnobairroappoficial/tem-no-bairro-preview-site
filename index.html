@@ -3738,12 +3738,23 @@ function toggleRadio() {
         }
 
       
+
 function renderAdminTable() {
     const tbody = document.getElementById('adminTableBody');
+    const filtro = document.getElementById('adminBusinessStatusFilter');
+
+    if (!tbody) return;
+
     tbody.innerHTML = '';
+
+    const statusFiltro = filtro ? filtro.value : 'todos';
 
     businesses.forEach((item, index) => {
         const status = String(item.status || 'ativo').trim().toLowerCase();
+
+        if (statusFiltro !== 'todos' && status !== statusFiltro) {
+            return;
+        }
 
         const botaoAprovar = status === 'pendente'
             ? `<button type="button"
@@ -3777,6 +3788,19 @@ function renderAdminTable() {
                 </td>
             </tr>`;
     });
+
+    if (!tbody.innerHTML) {
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="5" class="p-6 text-center text-slate-500">
+                    Nenhum estabelecimento encontrado nesta situação.
+                </td>
+            </tr>`;
+    }
+}
+
+function filterAdminBusinesses(status) {
+    renderAdminTable();
 }
 
 
