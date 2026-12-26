@@ -3748,7 +3748,33 @@ function renderAdminTable() {
     tbody.innerHTML = '';
 
     const statusFiltro = filtro ? filtro.value : 'todos';
+// Atualiza os contadores dos filtros
+const totalTodos = businesses.length;
+const totalPendentes = businesses.filter(item =>
+    String(item.status || 'ativo').trim().toLowerCase() === 'pendente'
+).length;
 
+const totalAtivos = businesses.filter(item =>
+    String(item.status || 'ativo').trim().toLowerCase() === 'ativo'
+).length;
+
+const totalConvidados = businesses.filter(item =>
+    String(item.status || 'ativo').trim().toLowerCase() === 'convidado'
+).length;
+
+if (filtro) {
+    filtro.querySelector('option[value="todos"]').textContent =
+        `Todos os cadastros (${totalTodos})`;
+
+    filtro.querySelector('option[value="pendente"]').textContent =
+        `Pendentes (${totalPendentes})`;
+
+    filtro.querySelector('option[value="ativo"]').textContent =
+        `Ativos (${totalAtivos})`;
+
+    filtro.querySelector('option[value="convidado"]').textContent =
+        `Convidados / Em Teste (${totalConvidados})`;
+}
     businesses.forEach((item, index) => {
         const status = String(item.status || 'ativo').trim().toLowerCase();
 
