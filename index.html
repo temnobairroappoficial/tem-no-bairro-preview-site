@@ -1857,7 +1857,8 @@
 
     <script>
         const SHEETS_API_URL = 'https://script.google.com/macros/s/AKfycbyMkLioUBTDiAv8uIy6KosQEHwQjRQz7udL7853V_e7h9y2THZD6bjKeUUd4rzGsl7A6A/exec';
-        const ADMIN_SECRET_TOKEN = 'tnb_admin_258963_robinson';
+            let adminSessionToken = '';
+       
         const DB_KEY = 'tem_no_bairro_db_v32';
         const PROP_DB_KEY = 'tem_no_bairro_imoveis_v2';
         const COUPON_DB_KEY = 'tem_no_bairro_cupons_v1';
@@ -2942,48 +2943,74 @@ function renderDailyCoupons() {
             el.className = isError ? 'text-xs text-rose-600 font-semibold' : 'text-xs text-emerald-700 font-semibold';
         }
 
-        async function pushToGoogleSheets(sheet, action, item) {
-            if (!SHEETS_API_URL || SHEETS_API_URL.includes('COLE_AQUI')) return;
-            setAdminSyncFeedback('Salvando alteração na planilha Google...');
-            try {
-                const res = await fetch(SHEETS_API_URL, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                    body: JSON.stringify({
-                        token: ADMIN_SECRET_TOKEN,
-                        sheet: sheet,
-                        action: action,
-                        item: item
-                    })
-                });
-                const result = await res.json();
-                if (!result.ok) {
-                    throw new Error(result.error || 'Erro desconhecido ao gravar na planilha');
-                }
-                const horaAtual = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-                setAdminSyncFeedback(`Salvo na planilha (${sheet}) às ${horaAtual}.`);
-            } catch (err) {
-                console.error('Falha ao gravar na planilha:', err);
-                setAdminSyncFeedback('Salvo apenas localmente (verifique a nova versão do Apps Script).', true);
+       
+async function pushToGoogleSheets(sheet, action, item) {
+    if (!SHEETS_API_URL || SHEETS_API_URL.includes('COLE_AQUI')) {
+        return;
+    }
+
+    if (!adminSessionToken) {
+        setAdminSyncFeedback(
+            'Sessão administrativa expirada. Faça login novamente.',
+            true
+        );
+        return;
+    }
+
+    setAdminSyncFeedback('Salvando alteração na planilha Google...');
+
+    try {
+        const res = await fetch(SHEETS_API_URL, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'text/plain;charset=utf-8'
+            },
+            body: JSON.stringify({
+                token: adminSessionToken,
+                sheet: sheet,
+                action: action,
+                item: item
+            })
+        });
+
+        const result = await res.json();
+
+        if (!result.ok) {
+            if (
+                result.error &&
+                (
+                    result.error.includes('expirada') ||
+                    result.error.includes('inválida')
+                )
+            ) {
+                adminSessionToken = '';
             }
+
+            throw new Error(
+                result.error || 'Erro desconhecido ao gravar na planilha.'
+            );
         }
 
-        async function sendPublicMobilityRegistration(item) {
-            if (!SHEETS_API_URL || SHEETS_API_URL.includes('COLE_AQUI')) return;
-            try {
-                await fetch(SHEETS_API_URL, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                    body: JSON.stringify({
-                        action: 'public_register',
-                        sheet: 'mobilidade',
-                        item: item
-                    })
-                });
-            } catch (err) {
-                console.warn('Registro público na planilha não enviado agora:', err);
-            }
-        }
+        const horaAtual = new Date().toLocaleTimeString('pt-BR', {
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit'
+        });
+
+        setAdminSyncFeedback(
+            `Salvo na planilha (${sheet}) às ${horaAtual}.`
+        );
+
+    } catch (err) {
+        console.error('Falha ao gravar na planilha:', err);
+
+        setAdminSyncFeedback(
+            err.message || 'Falha ao salvar na planilha.',
+            true
+        );
+    }
+}
+
 
         async function syncWithGoogleSheets(options = {}) {
             if (!SHEETS_API_URL || SHEETS_API_URL.includes('COLE_AQUI')) return;
@@ -3920,16 +3947,50 @@ function renderDailyCoupons() {
         /* =========================================================
            PAINEL ADMINISTRATIVO
            ========================================================= */
-        function handleAdminLogin(e) {
-            e.preventDefault();
-            if (document.getElementById('adminPassword').value === 'temnobairro..') {
-                document.getElementById('adminPassword').value = '';
-                closeAdminLoginModal();
-                openAdminPanel();
-            } else {
-                alert('Senha incorreta!');
-            }
+      
+async function handleAdminLogin(e) {
+    e.preventDefault();
+
+    const campoSenha = document.getElementById('adminPassword');
+    const senha = campoSenha.value.trim();
+
+    if (!senha) {
+        alert('Informe a senha administrativa.');
+        return;
+    }
+
+    try {
+        const resposta = await fetch(SHEETS_API_URL, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'text/plain;charset=utf-8'
+            },
+            body: JSON.stringify({
+                action: 'login',
+                password: senha
+            })
+        });
+
+        const resultado = await resposta.json();
+
+        if (!resultado.ok || !resultado.token) {
+            adminSessionToken = '';
+            alert(resultado.error || 'Não foi possível realizar o login.');
+            return;
         }
+
+        adminSessionToken = resultado.token;
+
+        campoSenha.value = '';
+        closeAdminLoginModal();
+        openAdminPanel();
+
+    } catch (erro) {
+        console.error('Erro no login administrativo:', erro);
+        alert('Não foi possível conectar ao servidor. Tente novamente.');
+    }
+}
+
         function openAdminPanel() { switchAdminTab(currentAdminTab); setModalOpen('adminPanelModal', true); }
         function closeAdminPanel() {
             setModalOpen('adminPanelModal', false);
