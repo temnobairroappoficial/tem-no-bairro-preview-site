@@ -2662,6 +2662,30 @@ function toggleRadio() {
             text.textContent = `${activeBus} comércios ativos • ${activeProps} imóveis/espaços direto c/ dono`;
             badge.classList.remove('hidden');
         }
+        
+
+function formatCouponDate(value) {
+    if (!value) return '';
+
+    const raw = String(value).trim();
+
+    // Formato ISO: 2026-12-01
+    const iso = raw.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (iso) {
+        return `${iso[3]}/${iso[2]}/${iso[1]}`;
+    }
+
+    // Data completa recebida do Google Sheets
+    const date = new Date(raw);
+
+    if (isNaN(date.getTime())) return raw;
+
+    const day = String(date.getDate()).padStart(2, '0');
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const year = date.getFullYear();
+
+    return `${day}/${month}/${year}`;
+}
 
 function getActiveCouponsList() {
     const hoje = new Date();
@@ -2817,12 +2841,14 @@ function renderDailyCoupons() {
                     ` : ''}
                 </div>
 
+            
                 ${(c.startDate || c.endDate) ? `
                     <p class="text-[10px] text-slate-500">
-                        ${c.startDate ? `Início: ${escapeHtml(c.startDate.split('-').reverse().join('/'))}` : ''}
-                        ${c.endDate ? ` | Até: ${escapeHtml(c.endDate.split('-').reverse().join('/'))}` : ''}
+                        ${c.startDate ? `Início: ${escapeHtml(formatCouponDate(c.startDate))}` : ''}
+                        ${c.endDate ? ` | Até: ${escapeHtml(formatCouponDate(c.endDate))}` : ''}
                     </p>
                 ` : ''}
+
 
                 ${c.conditions ? `
                     <div class="bg-slate-50 border border-slate-100 rounded-lg p-2">
