@@ -3602,7 +3602,15 @@ function renderDailyCoupons() {
                 const proximityBadgeHtml = (currentProximityOrigin !== 'padrao' && proximity.tier <= 1)
                     ? `<span class="inline-flex items-center gap-1 text-[10px] font-extrabold ${proximity.tier === 0 ? 'bg-sky-600 text-white' : 'bg-sky-50 text-sky-800 border border-sky-200'} px-2.5 py-0.5 rounded-full"><i class="fa-solid fa-location-crosshairs"></i> ${escapeHtml(proximity.badge)}</span>`
                     : '';
+          : `<span class="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-600 bg-slate-100 px-2.5 py-0.5 rounded-full"><i class="fa-regular fa-clock text-navy-700"></i>${escapeHtml(openStatus.label)}</span>`;
 
+                const proximityBadgeHtml = (currentProximityOrigin !== 'padrao' && proximity.tier <= 1)
+                    ? `<span class="inline-flex items-center gap-1 text-[10px] font-extrabold ${proximity.tier === 0 ? 'bg-sky-600 text-white' : 'bg-sky-50 text-sky-800 border border-sky-200'} px-2.5 py-0.5 rounded-full"><i class="fa-solid fa-location-crosshairs"></i> ${escapeHtml(proximity.badge)}</span>`
+                    : '';
+
+                const card = document.createElement('article');
+                card.className = `bg-white rounded-3xl border-2 ${classeBordaPlano} shadow-sm hover:shadow-xl transition flex flex-col overflow-hidden group`;
+                card.innerHTML = `
                 const card = document.createElement('article');
                 card.className = 'bg-white rounded-3xl border border-slate-200/90 shadow-sm hover:shadow-xl transition flex flex-col overflow-hidden group';
                 card.innerHTML = `
