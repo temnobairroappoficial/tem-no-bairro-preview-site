@@ -3632,6 +3632,7 @@ function renderDailyCoupons() {
                             <div class="flex items-center flex-wrap gap-1.5 mt-2">
                                 ${proximityBadgeHtml}
                                 ${statusBadgeHtml}
+                                ${planoBadgeHtml}
                                 ${insta ? `<a href="${escapeHtml(insta.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[11px] font-bold text-pink-600 bg-pink-50 border border-pink-200 px-2.5 py-0.5 rounded-full"><i class="fa-brands fa-instagram"></i> ${escapeHtml(insta.handle)}</a>` : ''}
                                 ${externalLinks}
                             </div>
@@ -3704,9 +3705,32 @@ function renderDailyCoupons() {
                 const shareUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(`Veja este imóvel/espaço no *TEM NO BAIRRO*: *${item.title}* (${item.type}) - ${item.address} - https://temnobairro.app.br`)}`;
                 const mapsHref = buildMapsUrl(item.mapsUrl, item.address);
                 const imgList = item.images && item.images.length ? item.images : ['https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=600&auto=format&fit=crop&q=80'];
+                const planoParceiro = String(item.plan || '').toLowerCase();
 
+                let planoBadgeHtml = '';
+                let classeBordaPlano = 'border-slate-200/90';
+
+                if (planoParceiro.includes('fundador')) {
+                    classeBordaPlano = 'border-orange-400';
+                    planoBadgeHtml = `
+                        <span class="inline-flex items-center gap-1 text-[10px] font-black uppercase tracking-wide text-orange-800 bg-orange-50 border border-orange-300 px-2.5 py-1 rounded-full">
+                            <i class="fa-solid fa-star"></i> Parceiro Fundador
+                        </span>`;
+                } else if (planoParceiro.includes('premium')) {
+                    classeBordaPlano = 'border-amber-500';
+                    planoBadgeHtml = `
+                        <span class="inline-flex items-center gap-1 text-[10px] font-black uppercase tracking-wide text-amber-800 bg-amber-50 border border-amber-400 px-2.5 py-1 rounded-full">
+                            <i class="fa-solid fa-crown"></i> Parceiro Premium
+                        </span>`;
+                } else if (planoParceiro.includes('regular')) {
+                    classeBordaPlano = 'border-slate-400';
+                    planoBadgeHtml = `
+                        <span class="inline-flex items-center gap-1 text-[10px] font-black uppercase tracking-wide text-slate-700 bg-slate-100 border border-slate-300 px-2.5 py-1 rounded-full">
+                            <i class="fa-solid fa-award"></i> Parceiro Regular
+                        </span>`;
+                }
                 const card = document.createElement('article');
-                card.className = 'bg-white rounded-3xl border border-slate-200/90 shadow-sm hover:shadow-xl transition flex flex-col overflow-hidden group';
+card.className = `bg-white rounded-3xl border-2 ${classeBordaPlano} shadow-sm hover:shadow-xl transition flex flex-col overflow-hidden group`;card.className = 'bg-white rounded-3xl border border-slate-200/90 shadow-sm hover:shadow-xl transition flex flex-col overflow-hidden group';
                 card.innerHTML = `
                     <div class="prop-open-trigger relative h-52 w-full bg-slate-100 overflow-hidden cursor-pointer">
                         <img src="${escapeHtml(imgList[0])}" alt="${escapeHtml(item.title)}" class="parceiro-capa">
