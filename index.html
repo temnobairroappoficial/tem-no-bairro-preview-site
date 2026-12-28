@@ -3611,7 +3611,11 @@ function renderDailyCoupons() {
 
                 if (planoParceiro.includes('fundador')) {
                   classeBordaPlano = '!border-orange-400';
-                    planoBadgeHtml = '<span class="text-[10px] font-black text-orange-800 bg-orange-50 border border-orange-300 px-2.5 py-1 rounded-full"><i class="fa-solid fa-star"></i> Parceiro Fundador</span>';
+     planoBadgeHtml = `
+    <span class="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wide text-orange-800 bg-orange-50 border border-orange-300 px-3 py-1.5 rounded-full shadow-sm">
+        <i class="fa-solid fa-star text-orange-500"></i>
+        Parceiro Fundador
+    </span>`;
                 } else if (planoParceiro.includes('premium')) {
                     classeBordaPlano = 'border-amber-500';
                     planoBadgeHtml = '<span class="text-[10px] font-black text-amber-800 bg-amber-50 border border-amber-400 px-2.5 py-1 rounded-full"><i class="fa-solid fa-crown"></i> Parceiro Premium</span>';
