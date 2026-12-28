@@ -3738,8 +3738,7 @@ function renderDailyCoupons() {
                         </span>`;
                 }
                 const card = document.createElement('article');
-card.className = `bg-white rounded-3xl border-2 ${classeBordaPlano} shadow-sm hover:shadow-xl transition flex flex-col overflow-hidden group`;card.className = 'bg-white rounded-3xl border border-slate-200/90 shadow-sm hover:shadow-xl transition flex flex-col overflow-hidden group';
-                card.innerHTML = `
+                card.className = `bg-white rounded-3xl border-2 ${classeBordaPlano} shadow-sm hover:shadow-xl transition flex flex-col overflow-hidden group`;                card.innerHTML = `
                     <div class="prop-open-trigger relative h-52 w-full bg-slate-100 overflow-hidden cursor-pointer">
                         <img src="${escapeHtml(imgList[0])}" alt="${escapeHtml(item.title)}" class="parceiro-capa">
                         <span class="absolute top-3.5 left-3.5 bg-brand-500 text-navy-950 text-[11px] font-extrabold px-3 py-1 rounded-full uppercase shadow">${escapeHtml(item.type)}</span>
