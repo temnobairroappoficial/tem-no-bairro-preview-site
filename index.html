@@ -3618,7 +3618,8 @@ function renderDailyCoupons() {
                     planoBadgeHtml = '<span class="text-[10px] font-black text-slate-700 bg-slate-100 border border-slate-300 px-2.5 py-1 rounded-full"><i class="fa-solid fa-award"></i> Parceiro Regular</span>';
                 }
                 const card = document.createElement('article');
-                   card.className = `bg-white rounded-3xl border-2 ${classeBordaPlano} shadow-sm hover:shadow-xl transition flex flex-col overflow-hidden group`;                card.innerHTML = `
+                  card.className = `bg-white rounded-3xl border-2 ${classeBordaPlano} shadow-sm hover:shadow-xl transition flex flex-col overflow-hidden group`;
+                  card.innerHTML = `
                     <div class="biz-open-trigger relative h-52 w-full bg-slate-100 overflow-hidden cursor-pointer">
                         <img src="${escapeHtml(imgList[0])}" alt="${escapeHtml(item.name)}" class="parceiro-capa">
                         ${activePromo ? `<span class="absolute top-3.5 left-3.5 bg-brand-500 text-navy-950 text-[10px] font-black uppercase px-2.5 py-1 rounded-full shadow"><i class="fa-solid fa-ticket mr-1"></i>Cupom Ativo</span>` : ''}
