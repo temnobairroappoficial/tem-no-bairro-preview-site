@@ -2741,7 +2741,17 @@ function getActiveCouponsList() {
 
     return [...activeFromDB, ...legacyFromBiz];
 }
+function getBusinessActivePromo(biz) {
+    if (!biz) return '';
 
+    const promo = getActiveCouponsList().find(c =>
+        c.businessId === biz.id ||
+        String(c.businessName || '').trim().toLowerCase() ===
+        String(biz.name || '').trim().toLowerCase()
+    );
+
+    return promo ? promo.title : (biz.promo || '').trim();
+}
     
 function renderDailyCoupons() {
     const section = document.getElementById('dailyCouponsSection');
