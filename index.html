@@ -2701,9 +2701,15 @@ function formatCouponDate(value) {
 }
 
 
+
 function getActiveCouponsList() {
     const hoje = new Date();
     hoje.setHours(0, 0, 0, 0);
+
+    const correspondeAoLojista = (c, b) =>
+        (c.businessId && c.businessId === b.id) ||
+        String(c.businessName || '').trim().toLowerCase() ===
+        String(b.name || '').trim().toLowerCase();
 
     const dentroDoPeriodo = c => {
         if (c.startDate) {
@@ -2721,16 +2727,14 @@ function getActiveCouponsList() {
 
     const activeFromDB = coupons
         .filter(c =>
-            String(c.status || 'ativa').toLowerCase() === 'ativa' &&
+            String(c.status || 'ativa').trim().toLowerCase() === 'ativa' &&
             c.title &&
             c.title.trim() &&
             dentroDoPeriodo(c)
         )
         .map(c => {
             const matchedBiz = businesses.find(b =>
-                b.id === c.businessId ||
-                String(b.name || '').toLowerCase() ===
-                String(c.businessName || '').toLowerCase()
+                correspondeAoLojista(c, b)
             );
 
             return {
@@ -2749,20 +2753,13 @@ function getActiveCouponsList() {
             };
         });
 
-    const coveredBizIds = new Set(
-        activeFromDB.map(x => x.businessId).filter(Boolean)
-    );
-
-    const coveredBizNames = new Set(
-        activeFromDB.map(x => x.businessName.toLowerCase())
-    );
-
+    // Promoções antigas só aparecem quando o lojista
+    // ainda não possui nenhum cupom cadastrado.
     const legacyFromBiz = businesses
         .filter(b =>
             b.promo &&
             b.promo.trim() &&
-            !coveredBizIds.has(b.id) &&
-            !coveredBizNames.has(b.name.toLowerCase())
+            !coupons.some(c => correspondeAoLojista(c, b))
         )
         .map(b => ({
             id: 'legacy-' + b.id,
@@ -2781,6 +2778,32 @@ function getActiveCouponsList() {
 
     return [...activeFromDB, ...legacyFromBiz];
 }
+
+function getBusinessActivePromo(biz) {
+    if (!biz) return '';
+
+    const correspondeAoLojista = c =>
+        (c.businessId && c.businessId === biz.id) ||
+        String(c.businessName || '').trim().toLowerCase() ===
+        String(biz.name || '').trim().toLowerCase();
+
+    const promo = getActiveCouponsList().find(c =>
+        c.businessId === biz.id ||
+        String(c.businessName || '').trim().toLowerCase() ===
+        String(biz.name || '').trim().toLowerCase()
+    );
+
+    if (promo) return promo.title;
+
+    // Se já existe cupom cadastrado, não recupera
+    // a promoção antiga quando o cupom está pausado.
+    if (coupons.some(c => correspondeAoLojista(c))) {
+        return '';
+    }
+
+    return (biz.promo || '').trim();
+}
+
 function getBusinessActivePromo(biz) {
     if (!biz) return '';
 
