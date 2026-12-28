@@ -3624,9 +3624,12 @@ function renderDailyCoupons() {
         Parceiro Premium
     </span>`;
                 } else if (planoParceiro.includes('regular')) {
-                    classeBordaPlano = 'border-slate-400';
-                    planoBadgeHtml = '<span class="text-[10px] font-black text-slate-700 bg-slate-100 border border-slate-300 px-2.5 py-1 rounded-full"><i class="fa-solid fa-award"></i> Parceiro Regular</span>';
-                }
+                    classeBordaPlano = '!border-slate-400';
+      planoBadgeHtml = `
+    <span class="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wide text-slate-700 bg-slate-100 border-2 border-slate-400 px-3 py-1.5 rounded-full shadow-sm">
+        <i class="fa-solid fa-award text-slate-600"></i>
+        Parceiro Regular
+    </span>`;                }
                 const card = document.createElement('article');
                   card.className = `bg-white rounded-3xl border-2 ${classeBordaPlano} shadow-sm hover:shadow-xl transition flex flex-col overflow-hidden group`;
                   card.innerHTML = `
