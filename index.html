@@ -1748,7 +1748,47 @@
                         <option value="pausada">Pausada / Encerrada</option>
                     </select>
                 </div>
-                <input type="text" id="editCouponValidity" placeholder="Validade ou condição (Ex: Válido até domingo • Mencione o app)" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm">
+
+<input type="text" id="editCouponValidity"
+    placeholder="Validade ou informação resumida"
+    class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm">
+
+<div>
+    <label class="block text-xs font-bold text-navy-950 mb-1">
+        Descrição detalhada da promoção
+    </label>
+    <textarea id="editCouponDescription"
+        rows="3"
+        placeholder="Explique o benefício oferecido pelo lojista..."
+        class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm resize-y"></textarea>
+</div>
+
+<div class="grid grid-cols-2 gap-3">
+    <div>
+        <label class="block text-xs font-bold text-navy-950 mb-1">
+            Data de início
+        </label>
+        <input type="date" id="editCouponStartDate"
+            class="w-full px-3 py-2.5 border border-slate-300 rounded-xl text-sm">
+    </div>
+    <div>
+        <label class="block text-xs font-bold text-navy-950 mb-1">
+            Data de encerramento
+        </label>
+        <input type="date" id="editCouponEndDate"
+            class="w-full px-3 py-2.5 border border-slate-300 rounded-xl text-sm">
+    </div>
+</div>
+
+<div>
+    <label class="block text-xs font-bold text-navy-950 mb-1">
+        Regras e condições de uso
+    </label>
+    <textarea id="editCouponConditions"
+        rows="3"
+        placeholder="Ex.: válido para compras acima de R$ 30; não cumulativo com outras ofertas..."
+        class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm resize-y"></textarea>
+</div>
                 <div class="pt-2 flex justify-end gap-2">
                     <button type="button" onclick="closeEditCouponModal()" class="px-4 py-2.5 border border-slate-300 rounded-xl text-xs font-bold cursor-pointer">Cancelar</button>
                     <button type="submit" class="px-6 py-2.5 bg-brand-500 hover:bg-brand-600 text-navy-950 rounded-xl text-xs font-extrabold cursor-pointer">Salvar Promoção</button>
@@ -2621,49 +2661,86 @@ function toggleRadio() {
             badge.classList.remove('hidden');
         }
 
-        function getActiveCouponsList() {
-            const activeFromDB = coupons
-                .filter(c => (c.status || 'ativa').toLowerCase() === 'ativa' && c.title && c.title.trim())
-                .map(c => {
-                    const matchedBiz = businesses.find(b => b.id === c.businessId || b.name.toLowerCase() === (c.businessName || '').toLowerCase());
-                    return {
-                        id: c.id,
-                        businessId: matchedBiz ? matchedBiz.id : (c.businessId || ''),
-                        businessName: c.businessName || (matchedBiz ? matchedBiz.name : 'Parceiro Tem No Bairro'),
-                        phone: c.phone || (matchedBiz ? matchedBiz.phone : '85921033841'),
-                        address: matchedBiz ? matchedBiz.address : 'Maracanaú, Pacatuba e Maranguape - CE',
-                        title: c.title.trim(),
-                        code: (c.code || '').trim(),
-                        validity: (c.validity || '').trim()
-                    };
-                });
+function getActiveCouponsList() {
+    const hoje = new Date();
+    hoje.setHours(0, 0, 0, 0);
 
-            const coveredBizIds = new Set(activeFromDB.map(x => x.businessId).filter(Boolean));
-            const coveredBizNames = new Set(activeFromDB.map(x => x.businessName.toLowerCase()));
-
-            const legacyFromBiz = businesses
-                .filter(b => b.promo && b.promo.trim() && !coveredBizIds.has(b.id) && !coveredBizNames.has(b.name.toLowerCase()))
-                .map(b => ({
-                    id: 'legacy-' + b.id,
-                    businessId: b.id,
-                    businessName: b.name,
-                    phone: b.phone,
-                    address: b.address,
-                    title: b.promo.trim(),
-                    code: '',
-                    validity: ''
-                }));
-
-            return [...activeFromDB, ...legacyFromBiz];
+    const dentroDoPeriodo = c => {
+        if (c.startDate) {
+            const inicio = new Date(c.startDate + 'T00:00:00');
+            if (!isNaN(inicio) && hoje < inicio) return false;
         }
 
-        function getBusinessActivePromo(biz) {
-            const match = coupons.find(c => (c.status || 'ativa').toLowerCase() === 'ativa' && c.title && c.title.trim() && (
-                c.businessId === biz.id || (c.businessName || '').toLowerCase() === biz.name.toLowerCase()
-            ));
-            if (match) return match.title.trim();
-            return (biz.promo && biz.promo.trim()) ? biz.promo.trim() : '';
+        if (c.endDate) {
+            const fim = new Date(c.endDate + 'T00:00:00');
+            if (!isNaN(fim) && hoje > fim) return false;
         }
+
+        return true;
+    };
+
+    const activeFromDB = coupons
+        .filter(c =>
+            String(c.status || 'ativa').toLowerCase() === 'ativa' &&
+            c.title &&
+            c.title.trim() &&
+            dentroDoPeriodo(c)
+        )
+        .map(c => {
+            const matchedBiz = businesses.find(b =>
+                b.id === c.businessId ||
+                String(b.name || '').toLowerCase() ===
+                String(c.businessName || '').toLowerCase()
+            );
+
+            return {
+                id: c.id,
+                businessId: matchedBiz ? matchedBiz.id : (c.businessId || ''),
+                businessName: c.businessName || (matchedBiz ? matchedBiz.name : 'Parceiro Tem No Bairro'),
+                phone: c.phone || (matchedBiz ? matchedBiz.phone : '85921033841'),
+                address: matchedBiz ? matchedBiz.address : 'Maracanaú, Pacatuba e Maranguape - CE',
+                title: c.title.trim(),
+                code: (c.code || '').trim(),
+                validity: (c.validity || '').trim(),
+                description: (c.description || '').trim(),
+                startDate: c.startDate || '',
+                endDate: c.endDate || '',
+                conditions: (c.conditions || '').trim()
+            };
+        });
+
+    const coveredBizIds = new Set(
+        activeFromDB.map(x => x.businessId).filter(Boolean)
+    );
+
+    const coveredBizNames = new Set(
+        activeFromDB.map(x => x.businessName.toLowerCase())
+    );
+
+    const legacyFromBiz = businesses
+        .filter(b =>
+            b.promo &&
+            b.promo.trim() &&
+            !coveredBizIds.has(b.id) &&
+            !coveredBizNames.has(b.name.toLowerCase())
+        )
+        .map(b => ({
+            id: 'legacy-' + b.id,
+            businessId: b.id,
+            businessName: b.name,
+            phone: b.phone,
+            address: b.address,
+            title: b.promo.trim(),
+            code: '',
+            validity: '',
+            description: '',
+            startDate: '',
+            endDate: '',
+            conditions: ''
+        }));
+
+    return [...activeFromDB, ...legacyFromBiz];
+}
 
         function renderDailyCoupons() {
             const section = document.getElementById('dailyCouponsSection');
@@ -4111,42 +4188,84 @@ function approveBusiness(index) {
             setModalOpen('editCouponModal', true);
         }
 
-        function openEditCouponModal(index) {
-            const item = coupons[index];
-            document.getElementById('couponModalTitle').textContent = 'Editar Cupom / Promoção';
-            document.getElementById('editCouponIndex').value = index;
-            populateCouponBusinessSelect(item.businessId || '');
-            document.getElementById('editCouponBusinessName').value = item.businessName || '';
-            document.getElementById('editCouponPhone').value = item.phone || '';
-            document.getElementById('editCouponTitle').value = item.title || '';
-            document.getElementById('editCouponCode').value = item.code || '';
-            document.getElementById('editCouponStatus').value = item.status || 'ativa';
-            document.getElementById('editCouponValidity').value = item.validity || '';
-            setModalOpen('editCouponModal', true);
+        
+function openEditCouponModal(index) {
+    const item = coupons[index];
+
+    document.getElementById('couponModalTitle').textContent = 'Editar Cupom / Promoção';
+    document.getElementById('editCouponIndex').value = index;
+
+    populateCouponBusinessSelect(item.businessId || '');
+
+    document.getElementById('editCouponBusinessName').value = item.businessName || '';
+    document.getElementById('editCouponPhone').value = item.phone || '';
+    document.getElementById('editCouponTitle').value = item.title || '';
+    document.getElementById('editCouponCode').value = item.code || '';
+    document.getElementById('editCouponStatus').value = item.status || 'ativa';
+    document.getElementById('editCouponValidity').value = item.validity || '';
+
+    document.getElementById('editCouponDescription').value = item.description || '';
+    document.getElementById('editCouponStartDate').value = item.startDate || '';
+    document.getElementById('editCouponEndDate').value = item.endDate || '';
+    document.getElementById('editCouponConditions').value = item.conditions || '';
+
+    setModalOpen('editCouponModal', true);
+}
+
         }
         function closeEditCouponModal() { setModalOpen('editCouponModal', false); }
 
-        function handleEditCouponSubmit(e) {
-            e.preventDefault();
-            const index = parseInt(document.getElementById('editCouponIndex').value, 10);
-            const itemObj = {
-                id: index === -1 ? 'cupom-' + Date.now() : coupons[index].id,
-                businessId: document.getElementById('editCouponBusinessId').value,
-                businessName: document.getElementById('editCouponBusinessName').value.trim(),
-                phone: document.getElementById('editCouponPhone').value.trim(),
-                title: document.getElementById('editCouponTitle').value.trim(),
-                code: document.getElementById('editCouponCode').value.trim().toUpperCase(),
-                status: document.getElementById('editCouponStatus').value,
-                validity: document.getElementById('editCouponValidity').value.trim()
-            };
-            if (index === -1) coupons.unshift(itemObj); else coupons[index] = itemObj;
-            localStorage.setItem(COUPON_DB_KEY, JSON.stringify(coupons));
-            pushToGoogleSheets('cupons', 'save', itemObj);
-            closeEditCouponModal();
-            switchAdminTab('coupons');
-            renderDailyCoupons();
-            renderBusinesses();
-        }
+function handleEditCouponSubmit(e) {
+    e.preventDefault();
+
+    const index = parseInt(
+        document.getElementById('editCouponIndex').value,
+        10
+    );
+
+    const startDate = document.getElementById('editCouponStartDate').value;
+    const endDate = document.getElementById('editCouponEndDate').value;
+
+    if (startDate && endDate && startDate > endDate) {
+        alert('A data de encerramento não pode ser anterior à data de início.');
+        return;
+    }
+
+    const itemObj = {
+        id: index === -1 ? 'cupom-' + Date.now() : coupons[index].id,
+
+        businessId: document.getElementById('editCouponBusinessId').value,
+        businessName: document.getElementById('editCouponBusinessName').value.trim(),
+        phone: document.getElementById('editCouponPhone').value.trim(),
+
+        title: document.getElementById('editCouponTitle').value.trim(),
+        code: document.getElementById('editCouponCode').value.trim().toUpperCase(),
+
+        status: document.getElementById('editCouponStatus').value,
+        validity: document.getElementById('editCouponValidity').value.trim(),
+
+        description: document.getElementById('editCouponDescription').value.trim(),
+        startDate: startDate,
+        endDate: endDate,
+        conditions: document.getElementById('editCouponConditions').value.trim()
+    };
+
+    if (index === -1) {
+        coupons.unshift(itemObj);
+    } else {
+        coupons[index] = itemObj;
+    }
+
+    localStorage.setItem(COUPON_DB_KEY, JSON.stringify(coupons));
+
+    pushToGoogleSheets('cupons', 'save', itemObj);
+
+    closeEditCouponModal();
+    switchAdminTab('coupons');
+    renderDailyCoupons();
+    renderBusinesses();
+}
+
 
         function toggleCouponStatus(index) {
             const current = (coupons[index].status || 'ativa').toLowerCase();
