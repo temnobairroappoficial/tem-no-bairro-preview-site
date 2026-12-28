@@ -3518,6 +3518,7 @@ function renderDailyCoupons() {
     .filter(item => {
         const st = String(item.status || 'ativo').trim().toLowerCase();
         console.log('TESTE PLANO:', item.name, item.plan);
+        console.log('CAMPOS DO COMÉRCIO:', Object.keys(item), item);
         return st === 'ativo' || st === 'convidado';
     })
     .map(item => {
