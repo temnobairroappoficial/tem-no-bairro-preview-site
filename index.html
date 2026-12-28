@@ -3517,6 +3517,7 @@ function renderDailyCoupons() {
            const scoredList = businesses
     .filter(item => {
         const st = String(item.status || 'ativo').trim().toLowerCase();
+        console.log('TESTE PLANO:', item.name, item.plan);
         return st === 'ativo' || st === 'convidado';
     })
     .map(item => {
