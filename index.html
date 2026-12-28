@@ -2742,52 +2742,117 @@ function getActiveCouponsList() {
     return [...activeFromDB, ...legacyFromBiz];
 }
 
-        function renderDailyCoupons() {
-            const section = document.getElementById('dailyCouponsSection');
-            const grid = document.getElementById('dailyCouponsGrid');
-            if (!section || !grid) return;
+    
+function renderDailyCoupons() {
+    const section = document.getElementById('dailyCouponsSection');
+    const grid = document.getElementById('dailyCouponsGrid');
+    if (!section || !grid) return;
 
-            const activeList = getActiveCouponsList();
-            if (activeList.length === 0) {
-                section.classList.add('hidden');
-                return;
-            }
+    const activeList = getActiveCouponsList();
 
-            section.classList.remove('hidden');
-            grid.innerHTML = '';
+    if (activeList.length === 0) {
+        section.classList.add('hidden');
+        return;
+    }
 
-            activeList.forEach(c => {
-                const codePart = c.code ? ` (Código: *${c.code}*)` : '';
-                const couponUrl = buildWhatsAppUrl(c.phone, `Olá! Vi a oferta "${c.title}"${codePart} do *${c.businessName}* no app TEM NO BAIRRO e quero resgatar!`);
+    section.classList.remove('hidden');
+    grid.innerHTML = '';
 
-                const card = document.createElement('div');
-                card.className = 'min-w-[270px] sm:min-w-[310px] bg-white border border-brand-200 rounded-2xl p-4 shadow-sm flex flex-col justify-between gap-3 flex-shrink-0';
-                card.innerHTML = `
-                    <div class="space-y-1.5">
-                        <div class="flex items-center justify-between gap-2">
-                            <span class="text-[11px] font-extrabold text-navy-950 truncate">${escapeHtml(c.businessName)}</span>
-                            <span class="bg-brand-500 text-navy-950 text-[10px] font-black px-2 py-0.5 rounded-full uppercase">Cupom</span>
-                        </div>
-                        <p class="text-xs font-extrabold text-brand-800 leading-snug">${escapeHtml(c.title)}</p>
-                        <div class="flex items-center flex-wrap gap-1.5">
-                            ${c.code ? `<span class="text-[10px] font-black bg-navy-950 text-brand-400 px-2 py-0.5 rounded-md tracking-wider">${escapeHtml(c.code)}</span>` : ''}
-                            ${c.validity ? `<span class="text-[10px] text-slate-500 truncate">${escapeHtml(c.validity)}</span>` : ''}
-                        </div>
-                        <p class="text-[11px] text-slate-500 truncate"><i class="fa-solid fa-location-dot text-brand-500 mr-1"></i>${escapeHtml(c.address)}</p>
+    activeList.forEach(c => {
+        const codePart = c.code ? ` (Código: *${c.code}*)` : '';
+
+        const couponUrl = buildWhatsAppUrl(
+            c.phone,
+            `Olá! Vi a oferta "${c.title}"${codePart} do *${c.businessName}* no app TEM NO BAIRRO e quero resgatar!`
+        );
+
+        const card = document.createElement('div');
+
+        card.className = 'min-w-[270px] sm:min-w-[310px] bg-white border border-brand-200 rounded-2xl p-4 shadow-sm flex flex-col justify-between gap-3 flex-shrink-0';
+
+        card.innerHTML = `
+            <div class="space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                    <span class="text-[11px] font-extrabold text-navy-950 truncate">
+                        ${escapeHtml(c.businessName)}
+                    </span>
+                    <span class="bg-brand-500 text-navy-950 text-[10px] font-black px-2 py-0.5 rounded-full uppercase">
+                        Oferta
+                    </span>
+                </div>
+
+                <p class="text-xs font-extrabold text-brand-800 leading-snug">
+                    ${escapeHtml(c.title)}
+                </p>
+
+                ${c.description ? `
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        ${escapeHtml(c.description)}
+                    </p>
+                ` : ''}
+
+                <div class="flex items-center flex-wrap gap-1.5">
+                    ${c.code ? `
+                        <span class="text-[10px] font-black bg-navy-950 text-brand-400 px-2 py-0.5 rounded-md tracking-wider">
+                            ${escapeHtml(c.code)}
+                        </span>
+                    ` : ''}
+
+                    ${c.validity ? `
+                        <span class="text-[10px] text-slate-500">
+                            ${escapeHtml(c.validity)}
+                        </span>
+                    ` : ''}
+                </div>
+
+                ${(c.startDate || c.endDate) ? `
+                    <p class="text-[10px] text-slate-500">
+                        ${c.startDate ? `Início: ${escapeHtml(c.startDate.split('-').reverse().join('/'))}` : ''}
+                        ${c.endDate ? ` | Até: ${escapeHtml(c.endDate.split('-').reverse().join('/'))}` : ''}
+                    </p>
+                ` : ''}
+
+                ${c.conditions ? `
+                    <div class="bg-slate-50 border border-slate-100 rounded-lg p-2">
+                        <p class="text-[10px] font-bold text-navy-900 mb-1">
+                            Regras e condições
+                        </p>
+                        <p class="text-[10px] text-slate-600 leading-relaxed">
+                            ${escapeHtml(c.conditions)}
+                        </p>
                     </div>
-                    <a href="${escapeHtml(couponUrl)}" target="_blank" rel="noopener noreferrer" class="coupon-wa-link w-full bg-navy-900 hover:bg-brand-500 text-white hover:text-navy-950 font-extrabold text-xs py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 transition">
-                        <i class="fa-brands fa-whatsapp"></i> Resgatar no WhatsApp
-                    </a>
-                `;
-                const link = card.querySelector('.coupon-wa-link');
-                if (link) {
-                    link.addEventListener('click', () => {
-                        trackTNBEvent('resgate_cupom', { comercio: c.businessName, codigo: c.code || 'sem_codigo' });
-                    });
-                }
-                grid.appendChild(card);
+                ` : ''}
+
+                <p class="text-[11px] text-slate-500">
+                    <i class="fa-solid fa-location-dot text-brand-500 mr-1"></i>
+                    ${escapeHtml(c.address)}
+                </p>
+            </div>
+
+            <a href="${escapeHtml(couponUrl)}"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="coupon-wa-link w-full bg-navy-900 hover:bg-brand-500 text-white hover:text-navy-950 font-extrabold text-xs py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 transition">
+                <i class="fa-brands fa-whatsapp"></i>
+                Resgatar no WhatsApp
+            </a>
+        `;
+
+        const link = card.querySelector('.coupon-wa-link');
+
+        if (link) {
+            link.addEventListener('click', () => {
+                trackTNBEvent('resgate_cupom', {
+                    comercio: c.businessName,
+                    codigo: c.code || 'sem_codigo'
+                });
             });
         }
+
+        grid.appendChild(card);
+    });
+}
+
 
         function quickJumpCategory(categoryName) {
             selectCategory(categoryName);
