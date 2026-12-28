@@ -2655,7 +2655,9 @@ function toggleRadio() {
             const badge = document.getElementById('liveSocialProofBadge');
             const text = document.getElementById('liveSocialProofText');
             if (!badge || !text) return;
-            const activeBus = businesses.length;
+           const activeBus = businesses.filter(item =>
+    String(item.status || '').trim().toLowerCase() === 'ativo'
+).length;
             const activeProps = properties.filter(p => (p.status || 'disponivel').toLowerCase() === 'disponivel').length;
             text.textContent = `${activeBus} comércios ativos • ${activeProps} imóveis/espaços direto c/ dono`;
             badge.classList.remove('hidden');
