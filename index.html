@@ -4060,6 +4060,7 @@ async function handleAdminLogin(e) {
 }
 
      
+
 function openAdminPanel() {
     if (!adminSessionToken) {
         alert('Sua sessão administrativa não está ativa. Faça login novamente.');
@@ -4068,34 +4069,10 @@ function openAdminPanel() {
 
     switchAdminTab(currentAdminTab);
     setModalOpen('adminPanelModal', true);
+
+    // Carrega os dados completos usando a sessão administrativa
+    syncWithGoogleSheets({ manual: true });
 }
-
-async function revokeAdminSession() {
-    const token = adminSessionToken;
-
-    // Limpa imediatamente o token do navegador
-    adminSessionToken = '';
-
-    if (!token || !SHEETS_API_URL) {
-        return false;
-    }
-
-    try {
-        const response = await fetch(SHEETS_API_URL, {
-            method: 'POST',
-            body: JSON.stringify({
-                action: 'logout',
-                token: token
-            })
-        });
-
-        const resultado = await response.json();
-
-        if (!response.ok || resultado.ok !== true) {
-            throw new Error(
-                resultado.error || 'Não foi possível confirmar o logout.'
-            );
-        }
 
         console.info(
             'Sessão administrativa revogada no servidor com sucesso.'
