@@ -2946,7 +2946,7 @@ function renderDailyCoupons() {
        
 async function pushToGoogleSheets(sheet, action, item) {
     if (!SHEETS_API_URL || SHEETS_API_URL.includes('COLE_AQUI')) {
-        return;
+        return false;
     }
 
     if (!adminSessionToken) {
@@ -2954,7 +2954,7 @@ async function pushToGoogleSheets(sheet, action, item) {
             'Sessão administrativa expirada. Faça login novamente.',
             true
         );
-        return;
+        return false;
     }
 
     setAdminSyncFeedback('Salvando alteração na planilha Google...');
@@ -2999,6 +2999,7 @@ async function pushToGoogleSheets(sheet, action, item) {
 
         setAdminSyncFeedback(
             `Salvo na planilha (${sheet}) às ${horaAtual}.`
+            return true;
         );
 
     } catch (err) {
@@ -3006,6 +3007,7 @@ async function pushToGoogleSheets(sheet, action, item) {
 
         setAdminSyncFeedback(
             err.message || 'Falha ao salvar na planilha.',
+            return false;
             true
         );
     }
