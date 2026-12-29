@@ -4156,11 +4156,54 @@ if (filtro) {
     businesses.forEach((item, index) => {
         const status = String(item.status || 'ativo').trim().toLowerCase();
 
-        if (statusFiltro !== 'todos' && status !== statusFiltro) {
-            return;
-        }
 
-      
+if (statusFiltro !== 'todos' && status !== statusFiltro) {
+    return;
+}
+
+const botaoAprovar = status === 'pendente'
+    ? `<button type="button"
+        onclick="approveBusiness(${index})"
+        class="bg-emerald-50 text-emerald-700 p-2 rounded-lg cursor-pointer hover:bg-emerald-100"
+        title="Aprovar cadastro">
+        <i class="fa-solid fa-check"></i>
+      </button>`
+    : '';
+
+tbody.innerHTML += `
+    <tr>
+        <td class="p-3 font-bold text-navy-950">${escapeHtml(item.name)}</td>
+        <td class="p-3">${escapeHtml(item.category || 'Comércio e Serviços')}</td>
+        <td class="p-3">${escapeHtml(item.phone)}</td>
+        <td class="p-3 text-center">${escapeHtml(item.status || 'ativo')}</td>
+        <td class="p-3 text-right space-x-1 whitespace-nowrap">
+            ${botaoAprovar}
+            <button type="button"
+                onclick="openEditModal(${index})"
+                class="bg-blue-50 text-navy-900 p-2 rounded-lg cursor-pointer"
+                title="Editar">
+                <i class="fa-solid fa-pen"></i>
+            </button>
+            <button type="button"
+                onclick="deleteBusiness(${index})"
+                class="bg-red-50 text-red-600 p-2 rounded-lg cursor-pointer"
+                title="Excluir">
+                <i class="fa-solid fa-trash-can"></i>
+            </button>
+        </td>
+    </tr>`;
+});
+
+if (!tbody.innerHTML) {
+    tbody.innerHTML = `
+        <tr>
+            <td colspan="5" class="p-6 text-center text-slate-500">
+                Nenhum estabelecimento encontrado nesta situação.
+            </td>
+        </tr>`;
+}
+}
+
 async function approveBusiness(index) {
     const item = businesses[index];
 
@@ -4171,7 +4214,7 @@ async function approveBusiness(index) {
         return;
     }
 
-    if (!confirm(`Deseja aprovar "${item.name}" e publicar no TEM NO BAIRRO?`)) {
+    if (!confirm(\`Deseja aprovar "\${item.name}" e publicar no TEM NO BAIRRO?\`)) {
         return;
     }
 
@@ -4191,23 +4234,9 @@ async function approveBusiness(index) {
     renderAdminTable();
     renderBusinesses();
 
-    alert(`Cadastro "${item.name}" aprovado e sincronizado com sucesso!`);
+    alert(\`Cadastro "\${item.name}" aprovado e sincronizado com sucesso!\`);
 }
 
-
-    if (!tbody.innerHTML) {
-        tbody.innerHTML = `
-            <tr>
-                <td colspan="5" class="p-6 text-center text-slate-500">
-                    Nenhum estabelecimento encontrado nesta situação.
-                </td>
-            </tr>`;
-    }
-}
-
-function filterAdminBusinesses(status) {
-    renderAdminTable();
-}
 
 
         function renderAdminPropertiesTable() {
