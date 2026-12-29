@@ -3991,17 +3991,39 @@ async function handleAdminLogin(e) {
     }
 }
 
-        function openAdminPanel() { switchAdminTab(currentAdminTab); setModalOpen('adminPanelModal', true); }
-        function closeAdminPanel() {
-            setModalOpen('adminPanelModal', false);
-            updateLiveSocialProof();
-            renderDailyCoupons();
-            renderBusinesses();
-            renderProperties();
-            if (window.TNB_MOBILIDADE && typeof window.TNB_MOBILIDADE.setLista === 'function') {
-                window.TNB_MOBILIDADE.setLista(mobilityList, { persist: true });
-            }
-        }
+     
+function openAdminPanel() {
+    if (!adminSessionToken) {
+        alert('Sua sessão administrativa não está ativa. Faça login novamente.');
+        return;
+    }
+
+    switchAdminTab(currentAdminTab);
+    setModalOpen('adminPanelModal', true);
+}
+
+function closeAdminPanel() {
+    // Encerra a sessão administrativa no navegador
+    adminSessionToken = '';
+
+    // Fecha o painel
+    setModalOpen('adminPanelModal', false);
+
+    // Atualiza os conteúdos públicos
+    updateLiveSocialProof();
+    renderDailyCoupons();
+    renderBusinesses();
+    renderProperties();
+
+    if (
+        window.TNB_MOBILIDADE &&
+        typeof window.TNB_MOBILIDADE.setLista === 'function'
+    ) {
+        window.TNB_MOBILIDADE.setLista(mobilityList, {
+            persist: true
+        });
+    }
+}
 
         function switchAdminTab(tab) {
             currentAdminTab = tab;
