@@ -3005,14 +3005,14 @@ setAdminSyncFeedback(
 return true;
 
 
-    } catch (err) {
-        console.error('Falha ao gravar na planilha:', err);
+   
+setAdminSyncFeedback(
+    err.message || 'Falha ao salvar na planilha.',
+    true
+);
 
-        setAdminSyncFeedback(
-            err.message || 'Falha ao salvar na planilha.',
-            return false;
-            true
-        );
+return false;
+
     }
 }
 
