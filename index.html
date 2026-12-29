@@ -3013,9 +3013,8 @@ async function pushToGoogleSheets(sheet, action, item) {
         );
 
         return false;
-    
+    }   
 }
-
 
         async function syncWithGoogleSheets(options = {}) {
             if (!SHEETS_API_URL || SHEETS_API_URL.includes('COLE_AQUI')) return;
