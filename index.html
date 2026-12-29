@@ -4081,6 +4081,9 @@ function openAdminPanel() {
     switchAdminTab(currentAdminTab);
     setModalOpen('adminPanelModal', true);
 
+    syncWithGoogleSheets({ manual: true });
+}
+
     // Carrega os dados completos usando a sessão administrativa
     syncWithGoogleSheets({ manual: true });
 }
