@@ -4160,38 +4160,40 @@ if (filtro) {
             return;
         }
 
-        const botaoAprovar = status === 'pendente'
-            ? `<button type="button"
-                onclick="approveBusiness(${index})"
-                class="bg-emerald-50 text-emerald-700 p-2 rounded-lg cursor-pointer hover:bg-emerald-100"
-                title="Aprovar cadastro">
-                <i class="fa-solid fa-check"></i>
-              </button>`
-            : '';
+      
+async function approveBusiness(index) {
+    const item = businesses[index];
 
-        tbody.innerHTML += `
-            <tr>
-                <td class="p-3 font-bold text-navy-950">${escapeHtml(item.name)}</td>
-                <td class="p-3">${escapeHtml(item.category || 'Comércio e Serviços')}</td>
-                <td class="p-3">${escapeHtml(item.phone)}</td>
-                <td class="p-3 text-center">${escapeHtml(item.status || 'ativo')}</td>
-                <td class="p-3 text-right space-x-1 whitespace-nowrap">
-                    ${botaoAprovar}
-                    <button type="button"
-                        onclick="openEditModal(${index})"
-                        class="bg-blue-50 text-navy-900 p-2 rounded-lg cursor-pointer"
-                        title="Editar">
-                        <i class="fa-solid fa-pen"></i>
-                    </button>
-                    <button type="button"
-                        onclick="deleteBusiness(${index})"
-                        class="bg-red-50 text-red-600 p-2 rounded-lg cursor-pointer"
-                        title="Excluir">
-                        <i class="fa-solid fa-trash-can"></i>
-                    </button>
-                </td>
-            </tr>`;
-    });
+    if (!item) return;
+
+    if (String(item.status || '').trim().toLowerCase() !== 'pendente') {
+        alert('Este cadastro não está pendente de aprovação.');
+        return;
+    }
+
+    if (!confirm(`Deseja aprovar "${item.name}" e publicar no TEM NO BAIRRO?`)) {
+        return;
+    }
+
+    const statusAnterior = item.status;
+    item.status = 'ativo';
+
+    const sincronizado = await pushToGoogleSheets('comercios', 'save', item);
+
+    if (!sincronizado) {
+        item.status = statusAnterior;
+        alert('Não foi possível confirmar a aprovação na planilha. O cadastro continuará pendente. Verifique a conexão e tente novamente.');
+        return;
+    }
+
+    localStorage.setItem(DB_KEY, JSON.stringify(businesses));
+
+    renderAdminTable();
+    renderBusinesses();
+
+    alert(`Cadastro "${item.name}" aprovado e sincronizado com sucesso!`);
+}
+
 
     if (!tbody.innerHTML) {
         tbody.innerHTML = `
