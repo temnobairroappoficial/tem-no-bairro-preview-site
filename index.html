@@ -2944,6 +2944,7 @@ function renderDailyCoupons() {
         }
 
        
+
 async function pushToGoogleSheets(sheet, action, item) {
     if (!SHEETS_API_URL || SHEETS_API_URL.includes('COLE_AQUI')) {
         return false;
@@ -2991,28 +2992,27 @@ async function pushToGoogleSheets(sheet, action, item) {
             );
         }
 
-     
-const horaAtual = new Date().toLocaleTimeString('pt-BR', {
-    hour: '2-digit',
-    minute: '2-digit',
-    second: '2-digit'
-});
+        const horaAtual = new Date().toLocaleTimeString('pt-BR', {
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit'
+        });
 
-setAdminSyncFeedback(
-    `Salvo na planilha (${sheet}) às ${horaAtual}.`
-);
+        setAdminSyncFeedback(
+            `Salvo na planilha (${sheet}) às ${horaAtual}.`
+        );
 
-return true;
+        return true;
 
+    } catch (err) {
+        console.error('Falha ao gravar na planilha:', err);
 
-   
-setAdminSyncFeedback(
-    err.message || 'Falha ao salvar na planilha.',
-    true
-);
+        setAdminSyncFeedback(
+            err.message || 'Falha ao salvar na planilha.',
+            true
+        );
 
-return false;
-
+        return false;
     }
 }
 
