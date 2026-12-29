@@ -4027,6 +4027,7 @@ async function syncWithGoogleSheets(options = {}) {
            PAINEL ADMINISTRATIVO
            ========================================================= */
       
+
 async function handleAdminLogin(e) {
     e.preventDefault();
 
@@ -4070,8 +4071,6 @@ async function handleAdminLogin(e) {
     }
 }
 
-     
-
 function openAdminPanel() {
     if (!adminSessionToken) {
         alert('Sua sessão administrativa não está ativa. Faça login novamente.');
@@ -4083,6 +4082,36 @@ function openAdminPanel() {
 
     syncWithGoogleSheets({ manual: true });
 }
+
+async function revokeAdminSession() {
+    const token = adminSessionToken;
+
+    // Limpa imediatamente o token do navegador
+    adminSessionToken = '';
+
+    if (!token || !SHEETS_API_URL) {
+        return false;
+    }
+
+    try {
+        const response = await fetch(SHEETS_API_URL, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'text/plain;charset=utf-8'
+            },
+            body: JSON.stringify({
+                action: 'logout',
+                token: token
+            })
+        });
+
+        const resultado = await response.json();
+
+        if (!response.ok || resultado.ok !== true) {
+            throw new Error(
+                resultado.error || 'Não foi possível confirmar o logout.'
+            );
+        }
 
         console.info(
             'Sessão administrativa revogada no servidor com sucesso.'
@@ -4099,6 +4128,7 @@ function openAdminPanel() {
         return false;
     }
 }
+
 
 function closeAdminPanel() {
     // Encerra a sessão administrativa no navegador
