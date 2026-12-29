@@ -2991,16 +2991,19 @@ async function pushToGoogleSheets(sheet, action, item) {
             );
         }
 
-        const horaAtual = new Date().toLocaleTimeString('pt-BR', {
-            hour: '2-digit',
-            minute: '2-digit',
-            second: '2-digit'
-        });
+     
+const horaAtual = new Date().toLocaleTimeString('pt-BR', {
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit'
+});
 
-        setAdminSyncFeedback(
-            `Salvo na planilha (${sheet}) às ${horaAtual}.`
-            return true;
-        );
+setAdminSyncFeedback(
+    `Salvo na planilha (${sheet}) às ${horaAtual}.`
+);
+
+return true;
+
 
     } catch (err) {
         console.error('Falha ao gravar na planilha:', err);
