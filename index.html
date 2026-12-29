@@ -4013,22 +4013,39 @@ async function revokeAdminSession() {
     adminSessionToken = '';
 
     if (!token || !SHEETS_API_URL) {
-        return;
+        return false;
     }
 
     try {
-        await fetch(SHEETS_API_URL, {
+        const response = await fetch(SHEETS_API_URL, {
             method: 'POST',
             body: JSON.stringify({
                 action: 'logout',
                 token: token
             })
         });
+
+        const resultado = await response.json();
+
+        if (!response.ok || resultado.ok !== true) {
+            throw new Error(
+                resultado.error || 'Não foi possível confirmar o logout.'
+            );
+        }
+
+        console.info(
+            'Sessão administrativa revogada no servidor com sucesso.'
+        );
+
+        return true;
+
     } catch (err) {
-        console.warn(
-            'Não foi possível confirmar a revogação no servidor:',
+        console.error(
+            'Falha ao confirmar a revogação da sessão:',
             err
         );
+
+        return false;
     }
 }
 
