@@ -4002,9 +4002,35 @@ function openAdminPanel() {
     setModalOpen('adminPanelModal', true);
 }
 
+async function revokeAdminSession() {
+    const token = adminSessionToken;
+
+    // Limpa imediatamente o token do navegador
+    adminSessionToken = '';
+
+    if (!token || !SHEETS_API_URL) {
+        return;
+    }
+
+    try {
+        await fetch(SHEETS_API_URL, {
+            method: 'POST',
+            body: JSON.stringify({
+                action: 'logout',
+                token: token
+            })
+        });
+    } catch (err) {
+        console.warn(
+            'Não foi possível confirmar a revogação no servidor:',
+            err
+        );
+    }
+}
+
 function closeAdminPanel() {
     // Encerra a sessão administrativa no navegador
-    adminSessionToken = '';
+    revokeAdminSession();
 
     // Fecha o painel
     setModalOpen('adminPanelModal', false);
