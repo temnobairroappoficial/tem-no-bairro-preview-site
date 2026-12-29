@@ -3017,9 +3017,9 @@ async function pushToGoogleSheets(sheet, action, item) {
 }
 
       
+
 async function syncWithGoogleSheets(options = {}) {
     if (!SHEETS_API_URL || SHEETS_API_URL.includes('COLE_AQUI')) return;
-    if (isSyncingSheets) return;
 
     const painelAdmin = document.getElementById('adminPanelModal');
 
@@ -3030,6 +3030,17 @@ async function syncWithGoogleSheets(options = {}) {
             (painelAdmin && !painelAdmin.classList.contains('hidden'))
         )
     );
+
+    if (isSyncingSheets) {
+        if (modoAdmin) {
+            console.warn(
+                'Leitura administrativa solicitada durante outra sincronização.'
+            );
+        }
+        return;
+    }
+
+    isSyncingSheets = true;
 
     isSyncingSheets = true;
 
