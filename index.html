@@ -4113,26 +4113,7 @@ async function revokeAdminSession() {
             );
         }
 
-        console.info(
-            'Sessão administrativa revogada no servidor com sucesso.'
-        );
-
-        return true;
-
-    } catch (err) {
-        console.error(
-            'Falha ao confirmar a revogação da sessão:',
-            err
-        );
-
-        return false;
-    }
-}
-
-
-function closeAdminPanel() {
-    // Encerra a sessão administrativa no navegador
-    revokeAdminSession();
+       
 
     // Fecha o painel
     setModalOpen('adminPanelModal', false);
