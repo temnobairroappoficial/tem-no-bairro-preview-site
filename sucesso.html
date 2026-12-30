@@ -61,14 +61,10 @@
     <script>
         (function applySelectedPlan() {
             const params = new URLSearchParams(window.location.search);
-            const rawPlan = (params.get('plano') || params.get('plan') || 'fundador').toLowerCase().trim();
+            const rawPlan = (params.get('plano') || params.get('plan') || '').toLowerCase().trim();
 
             const plans = {
                 fundador: {
-                    name: 'Parceiro Fundador',
-                    price: 'R$ 39,90/mês'
-                },
-                plano_fundador: {
                     name: 'Parceiro Fundador',
                     price: 'R$ 39,90/mês'
                 },
@@ -76,21 +72,23 @@
                     name: 'Plano Regular',
                     price: 'R$ 59,90/mês'
                 },
-                plano_regular: {
-                    name: 'Plano Regular',
-                    price: 'R$ 59,90/mês'
-                },
                 premium: {
-                    name: 'Plano Premium',
-                    price: 'R$ 97,00/mês'
-                },
-                plano_premium: {
                     name: 'Plano Premium',
                     price: 'R$ 97,00/mês'
                 }
             };
 
-            const selected = plans[rawPlan] || plans.fundador;
+            // O Tally pode enviar o texto completo da opção, não apenas uma palavra.
+            // Identificamos o plano pelo conteúdo recebido na URL.
+            let selected = plans.fundador;
+            if (rawPlan.includes('premium')) {
+                selected = plans.premium;
+            } else if (rawPlan.includes('regular')) {
+                selected = plans.regular;
+            } else if (rawPlan.includes('fundador')) {
+                selected = plans.fundador;
+            }
+
             const nameEl = document.getElementById('planName');
             const priceEl = document.getElementById('planPrice');
             const waBtn = document.getElementById('whatsappBtn');

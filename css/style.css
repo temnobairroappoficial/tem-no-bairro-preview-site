@@ -1,0 +1,493 @@
+/* TEM NO BAIRRO 2.0 — Camada Visual Principal */
+:root {
+  --tnb-navy-950: #0D134B;
+  --tnb-navy-900: #1A237E;
+  --tnb-navy-800: #1F2A8A;
+  --tnb-orange-500: #FF9800;
+  --tnb-orange-400: #FFA726;
+  --tnb-coral-500: #F47755;
+  --tnb-ink: #182033;
+  --tnb-muted: #667085;
+  --tnb-surface: #FFFFFF;
+  --tnb-page: #D5DEEF;
+  --tnb-border: #DCE3F0;
+  --tnb-radius-sm: 12px;
+  --tnb-radius-md: 18px;
+  --tnb-radius-lg: 24px;
+  --tnb-shadow-card: 0 10px 30px rgba(13, 19, 75, 0.07);
+  --tnb-shadow-hover: 0 16px 36px rgba(13, 19, 75, 0.12);
+  --tnb-content-width: 1280px;
+}
+
+html {
+  scroll-padding-top: 7rem;
+}
+
+body {
+  background-color: var(--tnb-page);
+  color: var(--tnb-ink);
+}
+
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 3px solid rgba(255, 152, 0, 0.72);
+  outline-offset: 3px;
+}
+
+img,
+video,
+iframe {
+  max-width: 100%;
+}
+
+/* =========================================
+   UTILITÁRIOS 2.0
+   ========================================= */
+.tnb2-container {
+  width: min(100% - 2rem, var(--tnb-content-width));
+  margin-inline: auto;
+}
+
+.tnb2-section {
+  padding-block: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.tnb2-section-heading {
+  color: var(--tnb-navy-950);
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  font-size: clamp(1.35rem, 2.5vw, 2rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+}
+
+.tnb2-section-description {
+  color: var(--tnb-muted);
+  max-width: 42rem;
+  line-height: 1.65;
+}
+
+/* =========================================
+   HERO
+   ========================================= */
+.tnb2-hero {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 12% 10%, rgba(244, 119, 85, 0.18), transparent 35%),
+    radial-gradient(ellipse at 88% 85%, rgba(255, 152, 0, 0.13), transparent 32%),
+    linear-gradient(135deg, #0D134B 0%, #1A237E 55%, #11194F 100%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.tnb2-hero > div:first-child > div:first-child {
+  background: linear-gradient(135deg, rgba(13, 19, 75, 0.96), rgba(26, 35, 126, 0.88));
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 26px;
+  box-shadow: 0 22px 55px rgba(0, 0, 0, 0.25);
+}
+
+.tnb2-hero h1 {
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+}
+
+.tnb2-hero p {
+  max-width: 690px;
+  line-height: 1.75;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tnb2-hero a:hover,
+  .tnb2-hero button:hover {
+    transform: translateY(-2px);
+  }
+}
+
+@media (max-width: 640px) {
+  .tnb2-hero {
+    padding-top: 1.25rem;
+    padding-bottom: 1.5rem;
+  }
+
+  .tnb2-hero > div:first-child > div:first-child {
+    border-radius: 20px;
+    padding: 1.25rem;
+  }
+}
+
+/* =========================================
+   SEÇÕES COM FUNDO UNIFICADO
+   ========================================= */
+#vitrineComercios,
+#tnb-mobilidade-section,
+#muralImoveis,
+#utilidadePublica {
+  background-color: var(--tnb-page) !important;
+}
+
+/* =========================================
+   VITRINE DE COMÉRCIOS
+   ========================================= */
+#vitrineComercios #businessGrid {
+  gap: 1.5rem;
+}
+
+#businessGrid > article {
+  min-width: 0;
+  border: 1px solid var(--tnb-border);
+  border-radius: 24px;
+  background: #FFFFFF;
+  box-shadow: 0 8px 24px rgba(13, 19, 75, 0.07);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+#businessGrid > article .biz-open-trigger {
+  height: 180px;
+  background: #EEF0F6;
+}
+
+#businessGrid > article .parceiro-capa {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+#businessGrid > article .biz-open-trigger::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 35%;
+  pointer-events: none;
+  background: linear-gradient(transparent, rgba(13, 19, 75, 0.16));
+}
+
+#businessGrid > article .p-6 {
+  padding: 1.25rem;
+}
+
+#businessGrid > article .biz-title-trigger {
+  color: #0D134B;
+  font-size: 1.35rem;
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+
+#businessGrid > article span.bg-brand-50 {
+  font-size: 13px;
+  font-weight: 800;
+  padding: 6px 12px;
+  border-radius: 999px;
+}
+
+#businessGrid > article .fa-location-dot {
+  color: #F47755;
+}
+
+#businessGrid > article .fa-location-dot + span {
+  font-size: 14px;
+  line-height: 1.45;
+  font-weight: 700;
+  color: #26345B;
+}
+
+#businessGrid > article .biz-fav-btn {
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.16);
+}
+
+#businessGrid > article .biz-wa-btn {
+  min-height: 48px;
+  border-radius: 14px;
+  box-shadow: 0 6px 16px rgba(13, 19, 75, 0.15);
+  letter-spacing: 0.01em;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#businessGrid > article .biz-photos-btn {
+  min-height: 42px;
+  border: 1px solid #DDE3EF;
+  border-radius: 12px;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  #businessGrid > article .biz-wa-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 9px 20px rgba(13, 19, 75, 0.20);
+  }
+
+  #businessGrid > article .biz-photos-btn:hover {
+    transform: translateY(-1px);
+    background: #E9EEF8;
+  }
+}
+
+@media (max-width: 640px) {
+  #vitrineComercios #businessGrid {
+    gap: 1.1rem;
+  }
+
+  #businessGrid > article .biz-open-trigger {
+    height: 160px;
+  }
+
+  #businessGrid > article .p-6 {
+    padding: 1rem;
+  }
+}
+
+/* =========================================
+   MOBILIDADE E DELIVERY
+   ========================================= */
+#tnb-mobilidade-section .tnb-mob-wrapper {
+  --tnb-primary: #F47755;
+  --tnb-primary-dark: #D95738;
+  --tnb-border: #E3E6EF;
+  background: linear-gradient(135deg, #CFD9ED 0%, #DCE4F3 55%, #F5DCD4 100%);
+  border: 1px solid var(--tnb-border);
+  border-radius: 26px;
+  box-shadow: 0 10px 30px rgba(13, 19, 75, 0.07);
+  padding: 28px;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+#tnb-mobilidade-section .tnb-mob-header {
+  align-items: center;
+  margin-bottom: 26px;
+}
+
+#tnb-mobilidade-section .tnb-mob-badge {
+  background: rgba(244, 119, 85, 0.13);
+  color: #D95738;
+  padding: 6px 12px;
+}
+
+#tnb-mobilidade-section .tnb-mob-title {
+  color: #0D134B;
+  font-size: clamp(22px, 2.5vw, 29px);
+  letter-spacing: -0.035em;
+}
+
+#tnb-mobilidade-section .tnb-mob-btn-register {
+  background: linear-gradient(135deg, #F47755, #E65F3E);
+  border-radius: 14px;
+  padding: 13px 18px;
+  box-shadow: 0 6px 16px rgba(217, 87, 56, 0.2);
+}
+
+#tnb-mobilidade-section .tnb-mob-tab.is-active {
+  background: #0D134B;
+  color: #FFFFFF;
+  border-color: #0D134B;
+}
+
+#tnb-mobilidade-section .tnb-mob-card {
+  border: 1px solid #E5E8F0;
+  border-radius: 22px;
+  padding: 20px;
+  background: #FFFFFF;
+  box-shadow: 0 7px 20px rgba(13, 19, 75, 0.06);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+#tnb-mobilidade-section .tnb-mob-btn-wa {
+  border-radius: 13px;
+  padding: 12px 16px;
+  background: #0D134B;
+  color: #FFFFFF;
+  font-weight: 800;
+}
+
+@media (max-width: 640px) {
+  #tnb-mobilidade-section .tnb-mob-wrapper {
+    padding: 18px;
+    border-radius: 21px;
+  }
+
+  #tnb-mobilidade-section .tnb-mob-btn-register {
+    width: 100%;
+    white-space: normal;
+  }
+}
+
+/* =========================================
+   IMÓVEIS & UTILIDADE PÚBLICA
+   ========================================= */
+#propertiesGrid > article {
+  background: #FFFFFF;
+  border: 1px solid var(--tnb-border);
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 8px 22px rgba(13, 19, 75, 0.08);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+#propertiesGrid > article .prop-open-trigger {
+  height: 230px;
+  background: #E8EDF6;
+}
+
+#propertiesGrid > article .prop-wa-btn {
+  background: #0D134B;
+  color: #FFFFFF;
+  border-radius: 13px;
+}
+
+#utilidadePublica .service-tab-btn.bg-navy-900 {
+  background: #0D134B;
+  color: #FFFFFF;
+  border-color: #0D134B;
+}
+
+#utilidadePublica .service-tab-btn i {
+  color: #F47755;
+}
+
+/* =========================================
+   RODAPÉ
+   ========================================= */
+#tnbFooter {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #0D134B 0%, #17245F 55%, #10183F 100%);
+  border-top: 4px solid #F47755;
+  padding-top: 52px;
+  padding-bottom: 30px;
+}
+
+#tnbFooter a,
+#tnbFooter button {
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+#tnbFooter strong {
+  color: #F47755;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+/* =========================================
+   CARDS — SERVIÇOS ESSENCIAIS
+   ========================================= */
+
+#utilidadePublica .service-card {
+    border-radius: 20px;
+    padding: 18px;
+    box-shadow: 0 5px 16px rgba(13, 19, 75, 0.07);
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+#utilidadePublica .service-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(13, 19, 75, 0.13);
+}
+
+#utilidadePublica .service-card strong {
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+#utilidadePublica .service-card p {
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+#utilidadePublica .service-card > div:first-child > div > div:first-child {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+}
+/* BOTÕES DE ACESSO — SERVIÇOS */
+
+#utilidadePublica .service-card .service-ext-link {
+    min-height: 40px;
+    padding: 10px 13px;
+    border-radius: 12px;
+    font-size: 11px;
+    line-height: 1.3;
+    text-align: center;
+    transition: all 0.2s ease;
+}
+
+#utilidadePublica .service-card .service-ext-link:first-child {
+    background: #0D134B;
+    color: #FFFFFF;
+    border: 1px solid #0D134B;
+    box-shadow: 0 3px 8px rgba(13, 19, 75, 0.15);
+}
+
+#utilidadePublica .service-card .service-ext-link:not(:first-child) {
+    background: #F0F3FA;
+    color: #0D134B;
+    border: 1px solid #DCE3F0;
+    font-weight: 700;
+}
+
+#utilidadePublica .service-card .service-ext-link:hover {
+    transform: translateY(-2px);
+}
+
+#utilidadePublica .service-card .service-ext-link:first-child:hover {
+    background: #F47755;
+    color: #0D134B;
+    border-color: #F47755;
+}
+/* DESTAQUE DAS CATEGORIAS DE SERVIÇOS */
+
+#utilidadePublica .service-tab-btn {
+    border-radius: 13px;
+    transition: all 0.22s ease;
+}
+
+#utilidadePublica .service-tab-btn.bg-navy-900 {
+    border: 1px solid #F47755;
+    box-shadow: 0 5px 14px rgba(13, 19, 75, 0.18);
+    transform: translateY(-2px);
+    font-weight: 800;
+}
+
+#utilidadePublica .service-tab-btn:not(.bg-navy-900):hover {
+    border-color: #F47755;
+    color: #0D134B;
+    background: #FFF5F1;
+    transform: translateY(-1px);
+}
+
+#utilidadePublica .service-tab-btn:focus-visible {
+    outline: 3px solid rgba(244, 119, 85, 0.35);
+    outline-offset: 3px;
+}
+/* TRANSIÇÃO SUAVE — SERVIÇOS ESSENCIAIS */
+
+@keyframes serviceContentEnter {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#utilidadePublica #serviceTabContent > * {
+    animation: serviceContentEnter 0.25s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #utilidadePublica #serviceTabContent > * {
+        animation: none;
+    }
+}

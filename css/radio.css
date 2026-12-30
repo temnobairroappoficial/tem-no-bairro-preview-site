@@ -1,0 +1,96 @@
+/* TEM NO BAIRRO 2.0 — RÁDIO */
+
+/* ESTADO RECOLHIDO */
+#radioBar.radio-collapsed {
+  min-height: 44px;
+  padding-top: 0.25rem;
+  padding-bottom: 0.25rem;
+}
+
+#radioBar.radio-collapsed > div:first-child {
+  padding-top: 0;
+  padding-bottom: 0;
+  justify-content: flex-start !important;
+  gap: 0.5rem;
+}
+
+/* Oculta informações da rádio */
+#radioBar.radio-collapsed > div:first-child > div:first-child > div {
+  display: none;
+}
+
+/* Oculta o controle de volume */
+#radioBar.radio-collapsed button[onclick="toggleMuteRadio()"] {
+  display: none !important;
+}
+
+/* COMPUTADOR */
+@media (min-width: 641px) {
+  #radioBar.radio-collapsed > div:first-child > div:last-child {
+    margin-left: 0 !important;
+  }
+}
+
+/* CELULAR — CÁPSULA FLUTUANTE */
+@media (max-width: 640px) {
+  #radioBar.radio-collapsed {
+    position: fixed !important;
+    top: auto !important;
+    right: 16px !important;
+    bottom: 170px !important;
+    left: auto !important;
+
+    width: fit-content !important;
+    max-width: calc(100vw - 32px) !important;
+    height: auto !important;
+    min-height: 0 !important;
+
+    margin: 0 !important;
+    padding: 6px 8px !important;
+
+    border-radius: 9999px !important;
+    background: rgba(13, 19, 75, 0.97) !important;
+    border: 1px solid rgba(255, 152, 0, 0.65) !important;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35) !important;
+    backdrop-filter: blur(10px) !important;
+
+    z-index: 60 !important;
+  }
+
+  /* Agrupa play e expandir */
+  #radioBar.radio-collapsed > div:first-child {
+    display: flex !important;
+    width: auto !important;
+    max-width: none !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px !important;
+  }
+
+  /* Mantém o botão play */
+  #radioBar.radio-collapsed #radioToggleBtn {
+    display: flex !important;
+    flex: 0 0 34px !important;
+    width: 34px !important;
+    height: 34px !important;
+  }
+
+  /* Esconde próxima música e volume */
+  #radioBar.radio-collapsed button[onclick="nextRadioTrack()"],
+  #radioBar.radio-collapsed button[onclick="toggleMuteRadio()"] {
+    display: none !important;
+  }
+
+  /* Mantém a seta para expandir */
+  #radioBar.radio-collapsed #radioCollapseBtn {
+    display: flex !important;
+    flex: 0 0 32px !important;
+    width: 32px !important;
+    height: 32px !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+}
