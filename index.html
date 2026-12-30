@@ -3030,6 +3030,41 @@ async function pushToGoogleSheets(sheet, action, item) {
 
       
 
+
+async function sendPublicMobilityRegistration(item) {
+    if (!SHEETS_API_URL || SHEETS_API_URL.includes('COLE_AQUI')) {
+        throw new Error('O serviço de cadastro está indisponível no momento.');
+    }
+
+    const response = await fetch(SHEETS_API_URL, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'text/plain;charset=utf-8'
+        },
+        body: JSON.stringify({
+            action: 'public_register',
+            sheet: 'mobilidade',
+            item: item
+        })
+    });
+
+    if (!response.ok) {
+        throw new Error(`Falha HTTP ${response.status} ao enviar o cadastro.`);
+    }
+
+    const result = await response.json();
+
+    if (!result || result.ok !== true) {
+        throw new Error(
+            result && result.error
+                ? result.error
+                : 'Não foi possível confirmar o envio do cadastro.'
+        );
+    }
+
+    return result;
+}
+
 async function syncWithGoogleSheets(options = {}) {
     if (!SHEETS_API_URL || SHEETS_API_URL.includes('COLE_AQUI')) return;
 
@@ -5069,7 +5104,7 @@ function handleEditCouponSubmit(e) {
           if (ev.target === modalBackdropEl) fecharModal();
         });
 
-        formEl.addEventListener('submit', function (ev) {
+        formEl.addEventListener('submit', async function (ev) {
           ev.preventDefault();
 
           const nome = formEl.nome.value.trim();
@@ -5085,7 +5120,6 @@ function handleEditCouponSubmit(e) {
           }
 
           const novoCadastro = {
-            id: 'mob-' + Date.now(),
             nome: nome,
             categoria: categoria,
             categoriaLabel: LABELS_CATEGORIA[categoria] || 'Profissional',
@@ -5093,38 +5127,35 @@ function handleEditCouponSubmit(e) {
             bairro: bairro,
             veiculo: veiculo,
             horario: 'Combinar pelo WhatsApp',
-            status: 'Disponível',
-            whatsapp: whatsapp
+            whatsapp: whatsapp,
+            status: 'Pendente'
           };
 
-          state.profissionais.unshift(novoCadastro);
-          salvarProfissionais(state.profissionais);
-
-          if (typeof mobilityList !== 'undefined' && Array.isArray(mobilityList)) {
-            mobilityList.unshift(novoCadastro);
+          const submitBtn = formEl.querySelector('button[type="submit"]');
+          if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Enviando cadastro...';
           }
 
-          if (typeof sendPublicMobilityRegistration === 'function') {
-            sendPublicMobilityRegistration({ ...novoCadastro, status: 'Pendente' });
+          try {
+            await sendPublicMobilityRegistration(novoCadastro);
+
+            // Cadastros pendentes não entram na vitrine nem no armazenamento público.
+            formEl.reset();
+            fecharModal();
+            alert('Cadastro enviado com sucesso! Ele ficará disponível na vitrine após a aprovação da equipe TEM NO BAIRRO.');
+          } catch (error) {
+            console.error('Falha ao enviar cadastro de mobilidade:', error);
+            alert(error.message || 'Não foi possível enviar o cadastro. Tente novamente.');
+          } finally {
+            if (submitBtn) {
+              submitBtn.disabled = false;
+              submitBtn.textContent = 'Enviar cadastro';
+            }
           }
-
-          renderizar();
-          formEl.reset();
-          fecharModal();
-
-          const msgAdmin =
-            'Novo cadastro de Mobilidade/Delivery no Tem No Bairro!\n' +
-            'Nome: ' + novoCadastro.nome + '\n' +
-            'Modalidade: ' + novoCadastro.categoriaLabel + '\n' +
-            'Cidade: ' + novoCadastro.cidade + '\n' +
-            'Bairro: ' + novoCadastro.bairro + '\n' +
-            'Veículo: ' + novoCadastro.veiculo + '\n' +
-            'WhatsApp: ' + novoCadastro.whatsapp;
-
-          window.open(montarLinkWhatsApp(ADMIN_WHATSAPP, msgAdmin), '_blank', 'noopener,noreferrer');
         });
 
-        window.TNB_MOBILIDADE = {
+                window.TNB_MOBILIDADE = {
           getLista: function () { return state.profissionais.slice(); },
           setLista: function (novaLista, opcoes) {
             if (!Array.isArray(novaLista)) return;
