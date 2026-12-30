@@ -5017,6 +5017,9 @@ function handleEditCouponSubmit(e) {
           const termo = state.busca.trim().toLowerCase();
 
           const filtrados = state.profissionais.filter(function (item) {
+            const statusPublico = String(item.status || 'Disponível').trim().toLowerCase();
+            if (statusPublico === 'pendente') return false;
+
             const matchCat = state.categoria === 'todos' || item.categoria === state.categoria;
             const matchCidade = state.cidade === 'todas' || String(item.cidade || '').toLowerCase() === state.cidade.toLowerCase();
             const textoBusca = [
