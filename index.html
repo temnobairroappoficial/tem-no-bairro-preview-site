@@ -4147,52 +4147,47 @@ function openAdminPanel() {
 async function revokeAdminSession() {
     const token = adminSessionToken;
 
-    // Limpa imediatamente o token do navegador
+    // Remove a credencial do navegador imediatamente.
     adminSessionToken = '';
 
-    if (!token || !SHEETS_API_URL) {
-        return false;
-    }
-
     try {
-        const response = await fetch(SHEETS_API_URL, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'text/plain;charset=utf-8'
-            },
-            body: JSON.stringify({
-                action: 'logout',
-                token: token
-            })
-        });
+        if (token && SHEETS_API_URL) {
+            const response = await fetch(SHEETS_API_URL, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'text/plain;charset=utf-8'
+                },
+                body: JSON.stringify({
+                    action: 'logout',
+                    token: token
+                })
+            });
 
-        const resultado = await response.json();
+            const resultado = await response.json();
 
-        if (!response.ok || resultado.ok !== true) {
-            throw new Error(
-                resultado.error || 'Não foi possível confirmar o logout.'
-            );
+            if (!response.ok || resultado.ok !== true) {
+                throw new Error(
+                    resultado.error || 'Não foi possível confirmar o logout.'
+                );
+            }
         }
+    } catch (error) {
+        // A credencial local já foi removida; o token remoto expira em até 30 min.
+        console.warn('Não foi possível confirmar o encerramento da sessão:', error);
+    } finally {
+        setModalOpen('adminPanelModal', false);
 
-       
+        // Recarrega somente os dados públicos, removendo pendências da memória
+        // e do armazenamento local deste navegador.
+        await syncWithGoogleSheets();
 
-    // Fecha o painel
-    setModalOpen('adminPanelModal', false);
-
-    // Atualiza os conteúdos públicos
-    updateLiveSocialProof();
-    renderDailyCoupons();
-    renderBusinesses();
-    renderProperties();
-
-    if (
-        window.TNB_MOBILIDADE &&
-        typeof window.TNB_MOBILIDADE.setLista === 'function'
-    ) {
-        window.TNB_MOBILIDADE.setLista(mobilityList, {
-            persist: true
-        });
+        updateLiveSocialProof();
+        renderDailyCoupons();
+        renderBusinesses();
+        renderProperties();
     }
+
+    return true;
 }
 
         function switchAdminTab(tab) {
