@@ -3113,13 +3113,23 @@ async function syncWithGoogleSheets(options = {}) {
         const sep = SHEETS_API_URL.includes('?') ? '&' : '?';
         const requestUrl = `${SHEETS_API_URL}${sep}_t=${Date.now()}`;
 
-        // O Apps Script disponibiliza a leitura das quatro abas pelo doGet.
-        // A autenticação administrativa continua obrigatória nas gravações.
+        // Visitantes recebem somente dados públicos pelo doGet.
+        // O painel recebe todos os registros por admin_read, com token válido.
         const fetchOptions = {
-            method: 'GET',
+            method: modoAdmin ? 'POST' : 'GET',
             cache: 'no-store',
             redirect: 'follow'
         };
+
+        if (modoAdmin) {
+            fetchOptions.headers = {
+                'Content-Type': 'text/plain;charset=utf-8'
+            };
+            fetchOptions.body = JSON.stringify({
+                action: 'admin_read',
+                token: adminSessionToken
+            });
+        }
 
         const res = await fetch(requestUrl, fetchOptions);
 
@@ -3135,6 +3145,12 @@ async function syncWithGoogleSheets(options = {}) {
             data = JSON.parse(rawText);
         } catch (parseErr) {
             throw new Error('Resposta da API não está em formato JSON válido');
+        }
+
+        if (modoAdmin && data.ok !== true) {
+            throw new Error(
+                data.error || 'Não foi possível carregar os dados administrativos. Faça login novamente.'
+            );
         }
 
         const abas = ['comercios', 'imoveis', 'cupons', 'mobilidade'];
