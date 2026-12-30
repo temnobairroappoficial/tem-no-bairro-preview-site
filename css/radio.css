@@ -1,5 +1,6 @@
 /* TEM NO BAIRRO 2.0 — CSS da Rádio */
 
+/* Estado recolhido */
 #radioBar.radio-collapsed {
   min-height: 44px;
   padding-top: 0.25rem;
@@ -21,13 +22,14 @@
   display: none;
 }
 
+/* Ajuste para computador */
 @media (min-width: 641px) {
   #radioBar.radio-collapsed > div:first-child > div:last-child {
     margin-left: 0 !important;
   }
 }
 
-/* MOBILE: Cápsula flutuante agrupada embaixo (Play + Próxima + Expandir) */
+/* MOBILE: cápsula flutuante */
 @media (max-width: 640px) {
   #radioBar.radio-collapsed {
     position: fixed !important;
@@ -42,7 +44,7 @@
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35) !important;
     backdrop-filter: blur(10px) !important;
   }
-}
+
   #radioBar.radio-collapsed > div:first-child {
     width: auto;
     height: auto;
@@ -55,12 +57,13 @@
     height: 34px;
   }
 
- #radioBar.radio-collapsed button[onclick="nextRadioTrack()"] {
-  display: none !important;
-}
+  #radioBar.radio-collapsed button[onclick="nextRadioTrack()"] {
+    display: none !important;
+  }
 
-#radioBar.radio-collapsed #radioCollapseBtn {
-  width: 32px;
-  height: 32px;
-  display: flex !important;
+  #radioBar.radio-collapsed #radioCollapseBtn {
+    width: 32px;
+    height: 32px;
+    display: flex !important;
+  }
 }
