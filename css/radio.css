@@ -1,6 +1,6 @@
-/* TEM NO BAIRRO 2.0 — CSS da Rádio */
+/* TEM NO BAIRRO 2.0 — RÁDIO */
 
-/* Estado recolhido */
+/* ESTADO RECOLHIDO */
 #radioBar.radio-collapsed {
   min-height: 44px;
   padding-top: 0.25rem;
@@ -14,56 +14,83 @@
   gap: 0.5rem;
 }
 
+/* Oculta informações da rádio */
 #radioBar.radio-collapsed > div:first-child > div:first-child > div {
   display: none;
 }
 
+/* Oculta o controle de volume */
 #radioBar.radio-collapsed button[onclick="toggleMuteRadio()"] {
-  display: none;
+  display: none !important;
 }
 
-/* Ajuste para computador */
+/* COMPUTADOR */
 @media (min-width: 641px) {
   #radioBar.radio-collapsed > div:first-child > div:last-child {
     margin-left: 0 !important;
   }
 }
 
-/* MOBILE: cápsula flutuante */
+/* CELULAR — CÁPSULA FLUTUANTE */
 @media (max-width: 640px) {
   #radioBar.radio-collapsed {
     position: fixed !important;
-    inset: auto 16px 170px auto !important;
-    min-height: 0 !important;
-    width: auto !important;
+    top: auto !important;
+    right: 16px !important;
+    bottom: 170px !important;
+    left: auto !important;
+
+    width: fit-content !important;
+    max-width: calc(100vw - 32px) !important;
     height: auto !important;
+    min-height: 0 !important;
+
+    margin: 0 !important;
     padding: 6px 8px !important;
+
     border-radius: 9999px !important;
-    background: rgba(13, 19, 75, 0.96) !important;
-    border: 1px solid rgba(255, 152, 0, 0.55) !important;
+    background: rgba(13, 19, 75, 0.97) !important;
+    border: 1px solid rgba(255, 152, 0, 0.65) !important;
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35) !important;
     backdrop-filter: blur(10px) !important;
+
+    z-index: 60 !important;
   }
 
+  /* Agrupa play e expandir */
   #radioBar.radio-collapsed > div:first-child {
-    width: auto;
-    height: auto;
-    gap: 6px;
+    display: flex !important;
+    width: auto !important;
+    max-width: none !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    align-items: center !important;
     justify-content: center !important;
+    gap: 6px !important;
   }
 
+  /* Mantém o botão play */
   #radioBar.radio-collapsed #radioToggleBtn {
-    width: 34px;
-    height: 34px;
+    display: flex !important;
+    flex: 0 0 34px !important;
+    width: 34px !important;
+    height: 34px !important;
   }
 
-  #radioBar.radio-collapsed button[onclick="nextRadioTrack()"] {
+  /* Esconde próxima música e volume */
+  #radioBar.radio-collapsed button[onclick="nextRadioTrack()"],
+  #radioBar.radio-collapsed button[onclick="toggleMuteRadio()"] {
     display: none !important;
   }
 
+  /* Mantém a seta para expandir */
   #radioBar.radio-collapsed #radioCollapseBtn {
-    width: 32px;
-    height: 32px;
     display: flex !important;
+    flex: 0 0 32px !important;
+    width: 32px !important;
+    height: 32px !important;
+    align-items: center !important;
+    justify-content: center !important;
   }
 }
