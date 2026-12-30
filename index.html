@@ -1863,6 +1863,29 @@
         const PROP_DB_KEY = 'tem_no_bairro_imoveis_v2';
         const COUPON_DB_KEY = 'tem_no_bairro_cupons_v1';
         const MOB_DB_KEY = 'tnb_mobilidade_profissionais_v1';
+
+        function readStoredArray(storageKey, fallback) {
+            try {
+                const raw = localStorage.getItem(storageKey);
+                if (!raw) return fallback.slice();
+
+                const parsed = JSON.parse(raw);
+                if (Array.isArray(parsed)) return parsed;
+
+                console.warn(`Dados locais inválidos em ${storageKey}. Restaurando valores padrão.`);
+            } catch (error) {
+                console.warn(`Não foi possível ler ${storageKey}. Restaurando valores padrão.`, error);
+            }
+
+            const safeFallback = fallback.slice();
+            try {
+                localStorage.setItem(storageKey, JSON.stringify(safeFallback));
+            } catch (error) {
+                console.warn(`Não foi possível restaurar ${storageKey} no armazenamento local.`, error);
+            }
+            return safeFallback;
+        }
+
         const SAVED_CITY_KEY = 'tem_no_bairro_saved_city_v1';
         const SAVED_PROXIMITY_KEY = 'tem_no_bairro_proximity_v1';
         const TNB_CHECKOUT_WPP = '5585921033841';
@@ -2805,17 +2828,6 @@ function getBusinessActivePromo(biz) {
     return (biz.promo || '').trim();
 }
 
-function getBusinessActivePromo(biz) {
-    if (!biz) return '';
-
-    const promo = getActiveCouponsList().find(c =>
-        c.businessId === biz.id ||
-        String(c.businessName || '').trim().toLowerCase() ===
-        String(biz.name || '').trim().toLowerCase()
-    );
-
-    return promo ? promo.title : (biz.promo || '').trim();
-}
     
 function renderDailyCoupons() {
     const section = document.getElementById('dailyCouponsSection');
@@ -3042,8 +3054,6 @@ async function syncWithGoogleSheets(options = {}) {
 
     isSyncingSheets = true;
 
-    isSyncingSheets = true;
-
     const syncBtn = document.getElementById('syncSheetsBtn');
 
     if (syncBtn) {
@@ -3097,22 +3107,26 @@ async function syncWithGoogleSheets(options = {}) {
         const abas = ['comercios', 'imoveis', 'cupons', 'mobilidade'];
 
         for (const aba of abas) {
-            if (!Array.isArray(data[aba])) {
+            if (
+                !Array.isArray(data[aba]) ||
+                !data[aba].every(item => item && typeof item === 'object' && !Array.isArray(item))
+            ) {
                 throw new Error(`Dados inválidos ou ausentes na aba ${aba}.`);
             }
         }
 
+        // Persiste os quatro conjuntos antes de substituir o estado em memória.
+        // Assim, uma resposta incompleta ou um erro de armazenamento não deixa
+        // a página com apenas parte das listas atualizadas.
+        localStorage.setItem(DB_KEY, JSON.stringify(data.comercios));
+        localStorage.setItem(PROP_DB_KEY, JSON.stringify(data.imoveis));
+        localStorage.setItem(COUPON_DB_KEY, JSON.stringify(data.cupons));
+        localStorage.setItem(MOB_DB_KEY, JSON.stringify(data.mobilidade));
+
         businesses = data.comercios;
-        localStorage.setItem(DB_KEY, JSON.stringify(businesses));
-
         properties = data.imoveis;
-        localStorage.setItem(PROP_DB_KEY, JSON.stringify(properties));
-
         coupons = data.cupons;
-        localStorage.setItem(COUPON_DB_KEY, JSON.stringify(coupons));
-
         mobilityList = data.mobilidade;
-        localStorage.setItem(MOB_DB_KEY, JSON.stringify(mobilityList));
 
         if (
             window.TNB_MOBILIDADE &&
@@ -3503,7 +3517,7 @@ async function syncWithGoogleSheets(options = {}) {
         function selectCategory(categoryName) {
             currentCategory = categoryName;
             document.querySelectorAll('.category-btn').forEach(btn => {
-                btn.className = btn.textContent.includes(categoryName)
+                btn.className = normalizeSearchText(btn.textContent).includes(normalizeSearchText(categoryName))
                     ? 'category-btn active bg-navy-900 text-white px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap shadow-sm transition cursor-pointer'
                     : 'category-btn bg-slate-100 text-slate-700 hover:bg-slate-200 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer';
             });
@@ -3623,8 +3637,6 @@ async function syncWithGoogleSheets(options = {}) {
            const scoredList = businesses
     .filter(item => {
         const st = String(item.status || 'ativo').trim().toLowerCase();
-        console.log('TESTE PLANO:', item.name, item.plan);
-        console.log('CAMPOS DO COMÉRCIO:', Object.keys(item), item);
         return st === 'ativo' || st === 'convidado';
     })
     .map(item => {
@@ -3632,7 +3644,7 @@ async function syncWithGoogleSheets(options = {}) {
                     const openStatus = getBusinessOpenStatus(item.hours);
                     if (showOnlyOpenNow && openStatus.isOpen !== true) return null;
                     if (currentCategory === 'Fundadores' && !item.isFounder) return null;
-                    if (currentCategory !== 'Todos' && currentCategory !== 'Fundadores' && (item.category || '').toLowerCase() !== currentCategory.toLowerCase()) return null;
+                    if (currentCategory !== 'Todos' && currentCategory !== 'Fundadores' && normalizeSearchText(item.category) !== normalizeSearchText(currentCategory)) return null;
 
                     const normAddr = normalizeSearchText(item.address);
                     if (currentCity !== 'Todas' && !normAddr.includes(normalizeSearchText(currentCity))) return null;
@@ -4467,31 +4479,6 @@ plan: document.getElementById('editPlan').value,
             renderBusinesses();
         }
 
-function approveBusiness(index) {
-    const item = businesses[index];
-
-    if (!item) return;
-
-    if (String(item.status || '').trim().toLowerCase() !== 'pendente') {
-        alert('Este cadastro não está pendente de aprovação.');
-        return;
-    }
-
-    if (!confirm(`Deseja aprovar "${item.name}" e publicar no TEM NO BAIRRO?`)) {
-        return;
-    }
-
-    item.status = 'ativo';
-
-    localStorage.setItem(DB_KEY, JSON.stringify(businesses));
-
-    pushToGoogleSheets('comercios', 'save', item);
-
-    renderAdminTable();
-    renderBusinesses();
-
-    alert(`Cadastro "${item.name}" aprovado!`);
-}
 
         function deleteBusiness(index) {
             if (!confirm(`Remover "${businesses[index].name}"?`)) return;
@@ -4815,21 +4802,10 @@ function handleEditCouponSubmit(e) {
             renderRegionControls();
 
             try {
-                const stored = localStorage.getItem(DB_KEY);
-                businesses = stored ? JSON.parse(stored) : defaultBusinesses;
-                if (!stored) localStorage.setItem(DB_KEY, JSON.stringify(businesses));
-
-                const storedProps = localStorage.getItem(PROP_DB_KEY);
-                properties = storedProps ? JSON.parse(storedProps) : defaultProperties;
-                if (!storedProps) localStorage.setItem(PROP_DB_KEY, JSON.stringify(properties));
-
-                const storedCoupons = localStorage.getItem(COUPON_DB_KEY);
-                coupons = storedCoupons ? JSON.parse(storedCoupons) : defaultCoupons;
-                if (!storedCoupons) localStorage.setItem(COUPON_DB_KEY, JSON.stringify(coupons));
-
-                const storedMob = localStorage.getItem(MOB_DB_KEY);
-                mobilityList = storedMob ? JSON.parse(storedMob) : defaultMobility;
-                if (!storedMob) localStorage.setItem(MOB_DB_KEY, JSON.stringify(mobilityList));
+                businesses = readStoredArray(DB_KEY, defaultBusinesses);
+                properties = readStoredArray(PROP_DB_KEY, defaultProperties);
+                coupons = readStoredArray(COUPON_DB_KEY, defaultCoupons);
+                mobilityList = readStoredArray(MOB_DB_KEY, defaultMobility);
 
                 favorites = JSON.parse(localStorage.getItem('tem_no_bairro_favs')) || [];
 
