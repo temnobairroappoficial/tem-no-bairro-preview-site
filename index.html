@@ -1083,7 +1083,7 @@
     </section>
 
     <!-- BOTÃO FLUTUANTE WHATSAPP -->
-    <a href="https://wa.me/5585921033841?text=Olá%20Robinson!%20Tenho%20dúvidas%20sobre%20o%20cadastro%20no%20Tem%20No%20Bairro." 
+    <a href="https://wa.me/5585921033841?text=Olá%2C%20Fundador%20do%20TEM%20NO%20BAIRRO!%20Tenho%20dúvidas%20sobre%20o%20cadastro%20no%20Tem%20No%20Bairro." 
        target="_blank" 
        rel="noopener noreferrer"
        onclick="trackTNBEvent('clique_whatsapp_fundador')"
@@ -4953,7 +4953,7 @@ async function handleEditCouponSubmit(e) {
             const desc = document.getElementById('indStoreDesc').value.trim();
             const addr = document.getElementById('indStoreAddress').value.trim();
             const user = document.getElementById('indUserName').value.trim();
-            const msg = `Olá Robinson! Quero indicar o comércio *${name}* (${desc}). Endereço: ${addr || 'N/I'}. Indicado por: ${user || 'Morador'}`;
+            const msg = `Olá, Fundador do TEM NO BAIRRO! Quero indicar o comércio *${name}* (${desc}). Endereço: ${addr || 'N/I'}. Indicado por: ${user || 'Morador'}`;
             window.open(`https://api.whatsapp.com/send?phone=5585921033841&text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
             closeIndicateModal();
         }
