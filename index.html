@@ -4143,7 +4143,9 @@ function openAdminPanel() {
 
     syncWithGoogleSheets({ manual: true });
 }
-
+function closeAdminPanel() {
+    setModalOpen('adminPanelModal', false);
+}
 async function revokeAdminSession() {
     const token = adminSessionToken;
 
