@@ -1889,8 +1889,8 @@
         // O navegador guarda somente registros que podem aparecer na vitrine.
         // A resposta administrativa completa permanece apenas na memória da sessão.
         const PUBLIC_CACHE_FIELDS = {
-            comercios: ['id','name','category','phone','social','address','hours','mapsUrl','description','images','isFounder','promo','status','plan','website','facebook','tiktok','extraSocialName','extraSocialUrl'],
-            imoveis: ['id','title','type','category','price','features','address','mapsUrl','description','images','status'],
+            comercios: ['id','name','category','phone','social','address','hours','mapsUrl','description','images','isFounder','promo','status','plan','website','facebook','tiktok','youtube','extraSocialName','extraSocialUrl'],
+            imoveis: ['id','title','type','category','price','features','phone','address','mapsUrl','description','images','status'],
             cupons: ['id','businessId','businessName','phone','title','code','validity','status','description','startDate','endDate','conditions'],
             mobilidade: ['id','nome','categoria','categoriaLabel','cidade','bairro','veiculo','horario','status','whatsapp']
         };
@@ -2599,6 +2599,7 @@ function toggleRadio() {
         let splashTimerId = null;
         let deferredInstallPrompt = null;
         let isSyncingSheets = false;
+        let pendingAdminSync = false;
 
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
@@ -3132,8 +3133,10 @@ async function syncWithGoogleSheets(options = {}) {
 
     if (isSyncingSheets) {
         if (modoAdmin) {
-            console.warn(
-                'Leitura administrativa solicitada durante outra sincronização.'
+            // Não descarta a leitura administrativa: agenda-a após a consulta em andamento.
+            pendingAdminSync = true;
+            console.info(
+                'Leitura administrativa enfileirada até a sincronização atual terminar.'
             );
         }
         return;
@@ -3267,6 +3270,15 @@ async function syncWithGoogleSheets(options = {}) {
         if (syncBtn) {
             syncBtn.disabled = false;
             syncBtn.innerHTML = '<i class="fa-solid fa-rotate mr-1"></i> Sincronizar Planilha';
+        }
+
+        // Executa a leitura administrativa que eventualmente ficou aguardando
+        // uma sincronização pública iniciada antes da abertura do painel.
+        if (pendingAdminSync && adminSessionToken) {
+            pendingAdminSync = false;
+            Promise.resolve().then(() => syncWithGoogleSheets({ manual: true }));
+        } else if (!adminSessionToken) {
+            pendingAdminSync = false;
         }
     }
 }
@@ -4312,6 +4324,14 @@ async function revokeAdminSession() {
         }
 
       
+
+function filterAdminBusinesses(status) {
+    const filtro = document.getElementById('adminBusinessStatusFilter');
+    if (filtro && typeof status === 'string') {
+        filtro.value = status;
+    }
+    renderAdminTable();
+}
 
 function renderAdminTable() {
     const tbody = document.getElementById('adminTableBody');
