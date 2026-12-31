@@ -1,130 +1,508 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Pagamento e Confirmação - TEM NO BAIRRO</title>
+
+    <meta name="description" content="Confirmação de cadastro e pagamento dos planos TEM NO BAIRRO.">
+
     <script src="https://cdn.tailwindcss.com"></script>
+
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>body { font-family: 'Inter', sans-serif; }</style>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .plan-highlight {
+            background: linear-gradient(135deg, #fff7ed, #ffedd5);
+        }
+
+        .hidden-section {
+            display: none !important;
+        }
+    </style>
 </head>
+
 <body class="bg-slate-900 text-slate-100 min-h-screen flex items-center justify-center p-4">
 
-    <div class="bg-white text-slate-900 rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative border border-slate-100 text-center space-y-6">
-        
+    <main class="bg-white text-slate-900 rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative border border-slate-100 text-center space-y-6">
+
+        <!-- ÍCONE DE CONFIRMAÇÃO -->
+
         <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto text-2xl shadow-inner">
             <i class="fa-solid fa-circle-check"></i>
         </div>
 
+        <!-- CABEÇALHO -->
+
         <div>
-            <span class="bg-amber-100 text-amber-800 text-[10px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider">⭐ Cadastro Realizado com Sucesso!</span>
-            <h1 class="text-2xl font-extrabold text-slate-900 mt-3">Ative sua Vitrine Digital</h1>
-            <p class="text-xs text-slate-600 mt-1">Falta apenas a confirmação da sua contribuição via Pix para o seu negócio aparecer em destaque no <strong>Tem No Bairro</strong>.</p>
+            <span class="bg-amber-100 text-amber-800 text-[10px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider">
+                ⭐ Cadastro realizado com sucesso!
+            </span>
+
+            <h1 class="text-2xl font-extrabold text-slate-900 mt-3">
+                Ative sua Vitrine Digital
+            </h1>
+
+            <p class="text-xs text-slate-600 mt-1">
+                Confira o plano selecionado e as informações para concluir seu cadastro no
+                <strong>TEM NO BAIRRO</strong>.
+            </p>
         </div>
 
-        <div id="planBox" class="bg-orange-50 border border-orange-200 rounded-2xl p-3.5 text-center">
-            <span class="block text-[10px] font-extrabold uppercase tracking-wider text-orange-700">Plano Escolhido</span>
-            <p id="planName" class="text-base font-extrabold text-slate-900 mt-0.5">Parceiro Fundador</p>
-            <p id="planPrice" class="text-sm font-bold text-orange-600">R$ 39,90/mês <span class="text-[11px] font-medium text-slate-500">(a partir de 6 meses)</span></p>
+        <!-- GRUPO IDENTIFICADO -->
+
+        <div id="groupBox" class="hidden-section rounded-xl px-3 py-2 text-xs font-extrabold uppercase tracking-wide">
+            <span id="groupName"></span>
         </div>
+
+        <!-- PLANO SELECIONADO -->
+
+        <div id="planBox" class="plan-highlight border border-orange-200 rounded-2xl p-4 text-center">
+
+            <span class="block text-[10px] font-extrabold uppercase tracking-wider text-orange-700">
+                Plano escolhido
+            </span>
+
+            <p id="planName" class="text-lg font-extrabold text-slate-900 mt-1">
+                Identificando plano...
+            </p>
+
+            <p id="planPrice" class="text-xl font-extrabold text-orange-600 mt-1">
+                Aguarde...
+            </p>
+
+            <p id="planDuration" class="text-xs font-semibold text-slate-600 mt-1"></p>
+
+            <div id="planBenefits" class="hidden-section mt-3 pt-3 border-t border-orange-200 text-xs text-slate-700 font-medium">
+            </div>
+
+            <div id="popularBadge" class="hidden-section mt-3">
+                <span class="inline-block bg-orange-500 text-white text-[10px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider">
+                    ⭐ Mais Escolhido
+                </span>
+            </div>
+
+        </div>
+
+        <!-- AVISO DE PLANO NÃO IDENTIFICADO -->
+
+        <div id="planError" class="hidden-section bg-red-50 border border-red-200 rounded-2xl p-4 text-left">
+
+            <p class="text-sm font-extrabold text-red-700">
+                <i class="fa-solid fa-triangle-exclamation mr-1"></i>
+                Não conseguimos identificar seu plano.
+            </p>
+
+            <p class="text-xs text-red-600 mt-2">
+                Não realize o pagamento antes de confirmar sua opção.
+                Entre em contato pelo WhatsApp para verificarmos seu cadastro.
+            </p>
+
+        </div>
+
+        <!-- QR CODE PIX -->
 
         <div id="pixQrSection" class="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 flex flex-col items-center space-y-2">
-            <span class="text-xs font-bold text-slate-700"><i class="fa-solid fa-qrcode text-orange-500"></i> Escaneie o QR Code Pix:</span>
+
+            <span class="text-xs font-bold text-slate-700">
+                <i class="fa-solid fa-qrcode text-orange-500"></i>
+                Escaneie o QR Code Pix:
+            </span>
+
             <div class="bg-white p-2 rounded-xl shadow-sm border border-slate-200 inline-block">
-                <img src="qrcode-pix.jpg" alt="QR Code Pix" class="w-44 h-44 object-contain mx-auto" onerror="this.onerror=null; this.closest('.bg-white').innerHTML='<p class=&quot;text-xs font-semibold text-red-600 text-center p-3&quot;>QR Code indisponível. Utilize a chave Pix informada abaixo.</p>';">
+
+                <img
+                    src="qrcode-pix.jpg"
+                    alt="QR Code Pix TEM NO BAIRRO"
+                    class="w-44 h-44 object-contain mx-auto"
+                    onerror="this.onerror=null; this.closest('.bg-white').innerHTML='<p class=&quot;text-xs font-semibold text-red-600 text-center p-3&quot;>QR Code indisponível. Utilize a chave Pix informada abaixo.</p>';"
+                >
+
             </div>
+
         </div>
+
+        <!-- CHAVE PIX -->
 
         <div id="pixKeySection" class="space-y-1.5 text-left">
-            <label class="block text-xs font-bold text-slate-700">Chave Pix (CNPJ):</label>
+
+            <label class="block text-xs font-bold text-slate-700">
+                Chave Pix (CNPJ):
+            </label>
+
             <div class="flex items-center gap-2">
-                <input type="text" id="pixKeyInput" readonly value="69805020000136" class="w-full bg-slate-100 border border-slate-200 rounded-lg px-3 py-2 text-xs font-mono font-bold text-slate-800 focus:outline-none select-all text-center">
-                <button type="button" onclick="copyPixKey()" class="bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold px-3 py-2 rounded-lg transition whitespace-nowrap flex items-center gap-1 cursor-pointer">
-                    <i class="fa-regular fa-copy"></i> Copiar
+
+                <input
+                    type="text"
+                    id="pixKeyInput"
+                    readonly
+                    value="69805020000136"
+                    class="w-full bg-slate-100 border border-slate-200 rounded-lg px-3 py-2 text-xs font-mono font-bold text-slate-800 focus:outline-none select-all text-center"
+                >
+
+                <button
+                    type="button"
+                    onclick="copyPixKey()"
+                    class="bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold px-3 py-2 rounded-lg transition whitespace-nowrap flex items-center gap-1 cursor-pointer"
+                >
+                    <i class="fa-regular fa-copy"></i>
+                    Copiar
                 </button>
+
             </div>
-            <p id="copySuccessMsg" class="text-[11px] text-emerald-600 font-bold hidden text-center"><i class="fa-solid fa-check"></i> Chave Pix copiada com sucesso!</p>
+
+            <p id="copySuccessMsg" class="text-[11px] text-emerald-600 font-bold hidden text-center">
+                <i class="fa-solid fa-check"></i>
+                Chave Pix copiada com sucesso!
+            </p>
+
         </div>
+
+        <!-- WHATSAPP -->
 
         <div class="pt-2 space-y-3">
-            <a id="whatsappBtn" href="https://wa.me/5585921033841?text=Pronto!%20Meu%20cadastro%20foi%20feito%20e%20estou%20enviando%20o%20comprovante%20do%20Pix!" target="_blank" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 px-4 rounded-xl shadow-md text-xs sm:text-sm flex items-center justify-center gap-2 transition">
-                <i class="fa-brands fa-whatsapp text-lg"></i> Enviar Comprovante no WhatsApp
+
+            <a
+                id="whatsappBtn"
+                href="https://wa.me/5585921033841"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 px-4 rounded-xl shadow-md text-xs sm:text-sm flex items-center justify-center gap-2 transition"
+            >
+                <i class="fa-brands fa-whatsapp text-lg"></i>
+                Enviar Comprovante no WhatsApp
             </a>
-            <a href="index.html" class="block text-xs text-slate-500 hover:text-slate-800 font-medium underline">
+
+            <a
+                href="index.html"
+                class="block text-xs text-slate-500 hover:text-slate-800 font-medium underline"
+            >
                 Voltar para a página inicial
             </a>
+
         </div>
 
-    </div>
+        <p class="text-[10px] text-slate-400">
+            TEM NO BAIRRO — Modernização inteligente.
+        </p>
+
+    </main>
 
     <script>
-        (function applySelectedPlan() {
-            const params = new URLSearchParams(window.location.search);
-            const rawPlan = (params.get('plano') || params.get('plan') || '').toLowerCase().trim();
 
-            const plans = {
-                fundador: {
-                    name: 'Parceiro Fundador',
-                    price: 'R$ 39,90/mês'
-                },
-                regular: {
-                    name: 'Plano Regular',
-                    price: 'R$ 59,90/mês'
-                },
-                premium: {
-                    name: 'Plano Premium',
-                    price: 'R$ 97,00/mês'
+    // =====================================================
+    // TEM NO BAIRRO
+    // IDENTIFICAÇÃO AUTOMÁTICA DOS PLANOS DO TALLY
+    // =====================================================
+
+    (function applySelectedPlan() {
+
+        const params = new URLSearchParams(window.location.search);
+
+        // Aceita os parâmetros utilizados no redirecionamento.
+        const rawPlan = (
+            params.get('plano') ||
+            params.get('plan') ||
+            params.get('plano_imovel') ||
+            ''
+        ).trim();
+
+        const rawGroup = (
+            params.get('grupo') ||
+            params.get('group') ||
+            ''
+        ).trim();
+
+        // Normalização de acentos e caracteres.
+        function normalize(value) {
+            return String(value || '')
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .toLowerCase()
+                .trim();
+        }
+
+        const planText = normalize(rawPlan);
+        const groupText = normalize(rawGroup);
+
+        // =================================================
+        // CADASTRO GRUPO A — COMÉRCIOS
+        // =================================================
+
+        const plansA = {
+
+            fundador: {
+                group: 'A',
+                groupName: 'Cadastro de Comércio e Serviços',
+                name: 'Plano Fundador - Exclusivo',
+                price: 'R$ 39,90',
+                duration: 'Mensalidade — contrato a partir de 6 meses',
+                benefits: 'Plano Parceiro Fundador TEM NO BAIRRO.'
+            },
+
+            regular: {
+                group: 'A',
+                groupName: 'Cadastro de Comércio e Serviços',
+                name: 'Plano Regular',
+                price: 'R$ 59,90',
+                duration: 'Mensalidade — contrato a partir de 6 meses',
+                benefits: 'Plano Parceiro Regular TEM NO BAIRRO.'
+            },
+
+            premium: {
+                group: 'A',
+                groupName: 'Cadastro de Comércio e Serviços',
+                name: 'Plano Premium',
+                price: 'R$ 97,00',
+                duration: 'Mensalidade — contrato a partir de 6 meses',
+                benefits: 'Plano Parceiro Premium TEM NO BAIRRO.'
+            }
+
+        };
+
+        // =================================================
+        // CADASTRO GRUPO B — IMÓVEIS E ESPAÇOS
+        // =================================================
+
+        const plansB = {
+
+            essencial: {
+                group: 'B',
+                groupName: 'Anúncio de Imóveis e Espaços',
+                name: 'Anúncio Essencial',
+                price: 'R$ 34,90',
+                duration: 'Anúncio válido por 30 dias',
+                benefits: 'Divulgação do imóvel ou espaço no TEM NO BAIRRO.'
+            },
+
+            destaque: {
+                group: 'B',
+                groupName: 'Anúncio de Imóveis e Espaços',
+                name: 'Anúncio Destaque',
+                price: 'R$ 49,90',
+                duration: 'Anúncio válido por 60 dias',
+                benefits: 'Selo Destaque + 1 post no Instagram do TEM NO BAIRRO.',
+                popular: true
+            },
+
+            vitrine: {
+                group: 'B',
+                groupName: 'Anúncio de Imóveis e Espaços',
+                name: 'Anúncio Vitrine Total',
+                price: 'R$ 79,90',
+                duration: 'Anúncio válido por 90 dias',
+                benefits: 'Topo Fixo + 2 posts no Instagram do TEM NO BAIRRO.'
+            }
+
+        };
+
+        // =================================================
+        // IDENTIFICAÇÃO DO PLANO
+        // =================================================
+
+        let selected = null;
+
+        // Prioridade para os planos de imóveis.
+        if (
+            planText.includes('essencial')
+        ) {
+            selected = plansB.essencial;
+
+        } else if (
+            planText.includes('destaque')
+        ) {
+            selected = plansB.destaque;
+
+        } else if (
+            planText.includes('vitrine')
+        ) {
+            selected = plansB.vitrine;
+
+        // Planos de comércio.
+        } else if (
+            planText.includes('fundador')
+        ) {
+            selected = plansA.fundador;
+
+        } else if (
+            planText.includes('premium')
+        ) {
+            selected = plansA.premium;
+
+        } else if (
+            planText.includes('regular')
+        ) {
+            selected = plansA.regular;
+        }
+
+        // =================================================
+        // ELEMENTOS DA PÁGINA
+        // =================================================
+
+        const nameEl = document.getElementById('planName');
+        const priceEl = document.getElementById('planPrice');
+        const durationEl = document.getElementById('planDuration');
+        const benefitsEl = document.getElementById('planBenefits');
+
+        const groupBox = document.getElementById('groupBox');
+        const groupName = document.getElementById('groupName');
+
+        const errorBox = document.getElementById('planError');
+        const pixQr = document.getElementById('pixQrSection');
+        const pixKey = document.getElementById('pixKeySection');
+
+        const whatsappBtn = document.getElementById('whatsappBtn');
+        const popularBadge = document.getElementById('popularBadge');
+
+        // =================================================
+        // PLANO NÃO IDENTIFICADO
+        // =================================================
+
+        if (!selected) {
+
+            nameEl.textContent = 'Plano não identificado';
+
+            priceEl.textContent = 'Confirme seu plano antes do Pix.';
+
+            durationEl.textContent = '';
+
+            benefitsEl.classList.add('hidden-section');
+
+            errorBox.classList.remove('hidden-section');
+
+            pixQr.classList.add('hidden-section');
+
+            pixKey.classList.add('hidden-section');
+
+            document.getElementById('planBox').classList.add('hidden-section');
+
+            const msg =
+                'Olá! Finalizei meu cadastro no TEM NO BAIRRO, mas o plano não foi identificado na página de pagamento. Gostaria de confirmar minha opção antes de realizar o Pix.';
+
+            whatsappBtn.href =
+                'https://wa.me/5585921033841?text=' +
+                encodeURIComponent(msg);
+
+            whatsappBtn.innerHTML =
+                '<i class="fa-brands fa-whatsapp text-lg"></i> Confirmar meu plano pelo WhatsApp';
+
+            return;
+        }
+
+        // =================================================
+        // EXIBIR PLANO IDENTIFICADO
+        // =================================================
+
+        nameEl.textContent = selected.name;
+
+        priceEl.textContent = selected.price;
+
+        durationEl.textContent = selected.duration;
+
+        benefitsEl.textContent = selected.benefits;
+
+        benefitsEl.classList.remove('hidden-section');
+
+        groupBox.classList.remove('hidden-section');
+
+        groupName.textContent = selected.groupName;
+
+        if (selected.group === 'A') {
+
+            groupBox.className =
+                'rounded-xl px-3 py-2 text-xs font-extrabold uppercase tracking-wide bg-blue-100 text-blue-800';
+
+        } else {
+
+            groupBox.className =
+                'rounded-xl px-3 py-2 text-xs font-extrabold uppercase tracking-wide bg-violet-100 text-violet-800';
+
+        }
+
+        // Selo Mais Escolhido.
+        if (selected.popular) {
+
+            popularBadge.classList.remove('hidden-section');
+
+        } else {
+
+            popularBadge.classList.add('hidden-section');
+
+        }
+
+        // =================================================
+        // MENSAGEM PERSONALIZADA PARA WHATSAPP
+        // =================================================
+
+        let msg =
+            'Pronto! Meu cadastro foi realizado no TEM NO BAIRRO.\n\n' +
+            'Plano selecionado: ' + selected.name + '\n' +
+            'Valor: ' + selected.price + '\n' +
+            selected.duration + '\n' +
+            'Grupo: ' + selected.group + '\n\n' +
+            'Estou enviando o comprovante do Pix.';
+
+        whatsappBtn.href =
+            'https://wa.me/5585921033841?text=' +
+            encodeURIComponent(msg);
+
+    })();
+
+    // =====================================================
+    // COPIAR CHAVE PIX
+    // =====================================================
+
+    async function copyPixKey() {
+
+        const pixInput = document.getElementById('pixKeyInput');
+        const successMsg = document.getElementById('copySuccessMsg');
+
+        const value = pixInput.value;
+
+        try {
+
+            if (navigator.clipboard && window.isSecureContext) {
+
+                await navigator.clipboard.writeText(value);
+
+            } else {
+
+                pixInput.select();
+                pixInput.setSelectionRange(0, 99999);
+
+                const copied = document.execCommand('copy');
+
+                if (!copied) {
+                    throw new Error('Não foi possível copiar.');
                 }
-            };
 
-            // O Tally pode enviar o texto completo da opção, não apenas uma palavra.
-            // Identificamos o plano pelo conteúdo recebido na URL.
-            let selected = null;
-            if (rawPlan.includes('premium')) {
-                selected = plans.premium;
-            } else if (rawPlan.includes('regular')) {
-                selected = plans.regular;
-            } else if (rawPlan.includes('fundador')) {
-                selected = plans.fundador;
             }
 
-            const nameEl = document.getElementById('planName');
-            const priceEl = document.getElementById('planPrice');
-            const waBtn = document.getElementById('whatsappBtn');
+            successMsg.classList.remove('hidden');
 
-            if (!selected) {
-                if (nameEl) nameEl.textContent = 'Plano não identificado';
-                if (priceEl) {
-                    priceEl.textContent = 'Confirme seu plano antes de realizar o pagamento.';
-                }
-                document.getElementById('pixQrSection')?.classList.add('hidden');
-                document.getElementById('pixKeySection')?.classList.add('hidden');
-                if (waBtn) {
-                    const msg = 'Olá! Finalizei meu cadastro no TEM NO BAIRRO, mas preciso confirmar qual plano foi selecionado antes de realizar o Pix.';
-                    waBtn.href = `https://wa.me/5585921033841?text=${encodeURIComponent(msg)}`;
-                    waBtn.innerHTML = '<i class="fa-brands fa-whatsapp text-lg"></i> Confirmar meu plano pelo WhatsApp';
-                }
-                return;
-            }
+        } catch (error) {
 
-            if (nameEl) nameEl.textContent = selected.name;
-            if (priceEl) {
-                priceEl.innerHTML = `${selected.price} <span class="text-[11px] font-medium text-slate-500">(a partir de 6 meses)</span>`;
-            }
-            if (waBtn) {
-                const msg = `Pronto! Meu cadastro foi feito no *${selected.name}* (${selected.price}) e estou enviando o comprovante do Pix!`;
-                waBtn.href = `https://wa.me/5585921033841?text=${encodeURIComponent(msg)}`;
-            }
-        })();
-
-        function copyPixKey() {
-            const pixInput = document.getElementById('pixKeyInput');
             pixInput.select();
             pixInput.setSelectionRange(0, 99999);
-            navigator.clipboard.writeText(pixInput.value);
-            document.getElementById('copySuccessMsg').classList.remove('hidden');
+
+            successMsg.textContent =
+                'Selecione e copie a chave Pix manualmente.';
+
+            successMsg.classList.remove('hidden');
+
         }
+
+    }
+
     </script>
+
 </body>
 </html>
