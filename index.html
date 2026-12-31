@@ -1935,10 +1935,19 @@
         }
 
         function restaurarSnapshotPublicoLocal() {
-            businesses = readStoredArray(DB_KEY, []);
-            properties = readStoredArray(PROP_DB_KEY, []);
-            coupons = readStoredArray(COUPON_DB_KEY, []);
-            mobilityList = readStoredArray(MOB_DB_KEY, []);
+            const snapshot = criarSnapshotPublico({
+                comercios: readStoredArray(DB_KEY, defaultBusinesses),
+                imoveis: readStoredArray(PROP_DB_KEY, defaultProperties),
+                cupons: readStoredArray(COUPON_DB_KEY, defaultCoupons),
+                mobilidade: readStoredArray(MOB_DB_KEY, defaultMobility)
+            });
+
+            businesses = snapshot.comercios;
+            properties = snapshot.imoveis;
+            coupons = snapshot.cupons;
+            mobilityList = snapshot.mobilidade;
+            persistirSnapshotPublico(snapshot);
+
             if (window.TNB_MOBILIDADE && typeof window.TNB_MOBILIDADE.setLista === 'function') {
                 window.TNB_MOBILIDADE.setLista(mobilityList, { persist: false });
             }
@@ -3120,6 +3129,7 @@ async function syncWithGoogleSheets(options = {}) {
             (painelAdmin && !painelAdmin.classList.contains('hidden'))
         )
     );
+    const tokenDaConsulta = modoAdmin ? adminSessionToken : '';
 
     if (isSyncingSheets) {
         if (modoAdmin) {
@@ -3157,7 +3167,7 @@ async function syncWithGoogleSheets(options = {}) {
             };
             fetchOptions.body = JSON.stringify({
                 action: 'admin_read',
-                token: adminSessionToken
+                token: tokenDaConsulta
             });
         }
 
@@ -3175,6 +3185,12 @@ async function syncWithGoogleSheets(options = {}) {
             data = JSON.parse(rawText);
         } catch (parseErr) {
             throw new Error('Resposta da API não está em formato JSON válido');
+        }
+
+        // Uma resposta administrativa que chegar depois do logout não pode
+        // recolocar registros privados na memória do navegador.
+        if (modoAdmin && (!adminSessionToken || adminSessionToken !== tokenDaConsulta)) {
+            return;
         }
 
         if (modoAdmin && data.ok !== true) {
@@ -4956,10 +4972,7 @@ async function handleEditCouponSubmit(e) {
             try {
                 removerPerfisDemonstracaoMobilidade();
                 removerCamposPrivadosImoveisCache();
-                businesses = readStoredArray(DB_KEY, defaultBusinesses);
-                properties = readStoredArray(PROP_DB_KEY, defaultProperties);
-                coupons = readStoredArray(COUPON_DB_KEY, defaultCoupons);
-                mobilityList = readStoredArray(MOB_DB_KEY, defaultMobility);
+                restaurarSnapshotPublicoLocal();
 
                 favorites = JSON.parse(localStorage.getItem('tem_no_bairro_favs')) || [];
 
