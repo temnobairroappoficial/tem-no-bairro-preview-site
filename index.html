@@ -1908,7 +1908,7 @@
                     ['ativo', 'convidado'].includes(status(item.status)) &&
                     String(item.id || '').trim() &&
                     String(item.name || '').trim() &&
-                    String(item.phone || '').replace(/\\D/g, '').length >= 10
+                    String(item.phone || '').replace(/\D/g, '').length >= 10
                 ), PUBLIC_CACHE_FIELDS.comercios),
                 imoveis: selecionar((dados.imoveis || []).filter(item =>
                     status(item.status || 'disponivel') === 'disponivel'
@@ -5014,7 +5014,11 @@ async function handleEditCouponSubmit(e) {
             const parsed = JSON.parse(salvo);
             if (!Array.isArray(parsed)) return [];
             const idsDemonstracao = new Set(['mob-1', 'mob-2', 'mob-3', 'mob-4']);
-            return parsed.filter(item => item && !idsDemonstracao.has(String(item.id || '')));
+            const listaSegura = parsed.filter(item => item && !idsDemonstracao.has(String(item.id || '')));
+            if (listaSegura.length !== parsed.length) {
+              salvarProfissionais(listaSegura);
+            }
+            return listaSegura;
           } catch (e) {
             return [];
           }
