@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tem-no-bairro-v33';
+const CACHE_NAME = 'tem-no-bairro-v34';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
