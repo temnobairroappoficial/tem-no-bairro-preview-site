@@ -1890,7 +1890,7 @@
         // A resposta administrativa completa permanece apenas na memória da sessão.
         const PUBLIC_CACHE_FIELDS = {
             comercios: ['id','name','category','phone','social','address','hours','mapsUrl','description','images','isFounder','promo','status','plan','website','facebook','tiktok','extraSocialName','extraSocialUrl'],
-            imoveis: ['id','title','type','category','price','features','owner','phone','address','mapsUrl','description','images','status'],
+            imoveis: ['id','title','type','category','price','features','address','mapsUrl','description','images','status'],
             cupons: ['id','businessId','businessName','phone','title','code','validity','status','description','startDate','endDate','conditions'],
             mobilidade: ['id','nome','categoria','categoriaLabel','cidade','bairro','veiculo','horario','status','whatsapp']
         };
@@ -1941,6 +1941,25 @@
             mobilityList = readStoredArray(MOB_DB_KEY, []);
             if (window.TNB_MOBILIDADE && typeof window.TNB_MOBILIDADE.setLista === 'function') {
                 window.TNB_MOBILIDADE.setLista(mobilityList, { persist: false });
+            }
+        }
+
+        function removerCamposPrivadosImoveisCache() {
+            try {
+                const raw = localStorage.getItem(PROP_DB_KEY);
+                if (!raw) return;
+                const parsed = JSON.parse(raw);
+                if (!Array.isArray(parsed)) return;
+                const publico = parsed.map(item => {
+                    const copia = Object.assign({}, item);
+                    delete copia.owner;
+                    delete copia.phone;
+                    return copia;
+                });
+                localStorage.setItem(PROP_DB_KEY, JSON.stringify(publico));
+            } catch (error) {
+                console.warn('Não foi possível limpar campos privados do cache de imóveis.', error);
+                localStorage.removeItem(PROP_DB_KEY);
             }
         }
 
@@ -2530,23 +2549,8 @@ function toggleRadio() {
             }
         ];
 
-        const defaultProperties = [
-            {
-                id: 'imovel-exemplo-1',
-                title: 'Casa Residencial 2 Quartos com Garagem',
-                type: 'Aluguel',
-                category: 'Casa',
-                price: 'Negociar direto com o dono',
-                features: '2 quartos • Garagem coberta • Área de serviço',
-                owner: 'Proprietário Local',
-                phone: '85921033841',
-                address: 'Rua 57, Jereissati II - Maracanaú - CE',
-                mapsUrl: '',
-                description: 'Divulgação direta do proprietário, sem imobiliária nem corretor. Entre em contato pelo WhatsApp para agendar visita.',
-                images: ['https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=600&auto=format&fit=crop&q=80'],
-                status: 'disponivel'
-            }
-        ];
+        // Não manter anúncio de imóvel fictício como fallback da vitrine.
+        const defaultProperties = [];
 
         const defaultCoupons = [
             {
@@ -3917,7 +3921,7 @@ async function syncWithGoogleSheets(options = {}) {
             grid.classList.remove('hidden'); emptyState.classList.add('hidden');
 
             filtered.forEach(item => {
-                const waUrl = buildWhatsAppUrl(item.phone, `Olá! Vi o anúncio "${item.title}" no app TEM NO BAIRRO e gostaria de mais informações.`);
+                const waUrl = item.phone ? buildWhatsAppUrl(item.phone, `Olá! Vi o anúncio "${item.title}" no app TEM NO BAIRRO e gostaria de mais informações.`) : '';
                 const shareUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(`Veja este imóvel/espaço no *TEM NO BAIRRO*: *${item.title}* (${item.type}) - ${item.address} - https://temnobairro.app.br`)}`;
                 const mapsHref = buildMapsUrl(item.mapsUrl, item.address);
                 const imgList = item.images && item.images.length ? item.images : ['https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=600&auto=format&fit=crop&q=80'];
@@ -3994,9 +3998,17 @@ async function syncWithGoogleSheets(options = {}) {
                 card.querySelector('.prop-open-trigger').addEventListener('click', () => openPropertyDetailModal(item.id));
                 card.querySelector('.prop-title-trigger').addEventListener('click', () => openPropertyDetailModal(item.id));
                 card.querySelector('.prop-photos-btn').addEventListener('click', () => openPropertyDetailModal(item.id));
-                card.querySelector('.prop-wa-btn').addEventListener('click', () => {
-                    trackTNBEvent('contato_imovel_grupo_b', { titulo: item.title, finalidade: item.type });
-                });
+                const contatoImovel = card.querySelector('.prop-wa-btn');
+                if (contatoImovel) {
+                    if (!item.phone) {
+                        contatoImovel.classList.add('hidden');
+                        contatoImovel.removeAttribute('href');
+                    } else {
+                        contatoImovel.addEventListener('click', () => {
+                            trackTNBEvent('contato_imovel_grupo_b', { titulo: item.title, finalidade: item.type });
+                        });
+                    }
+                }
 
                 grid.appendChild(card);
             });
@@ -4089,10 +4101,17 @@ async function syncWithGoogleSheets(options = {}) {
             document.getElementById('propDetailTitle').textContent = item.title;
             document.getElementById('propDetailDescription').textContent = item.description;
             document.getElementById('propDetailAddress').textContent = item.address;
-            document.getElementById('propDetailOwner').textContent = item.owner || 'Proprietário';
-            document.getElementById('propDetailFeatures').textContent = item.features || 'Direto com o proprietário';
-            document.getElementById('propDetailWhatsApp').href = buildWhatsAppUrl(item.phone, `Olá! Vi o anúncio "${item.title}" no app TEM NO BAIRRO.`);
-            document.getElementById('propDetailWhatsApp').onclick = () => trackTNBEvent('contato_imovel_grupo_b', { titulo: item.title, finalidade: item.type, origem: 'modal' });
+            document.getElementById('propDetailOwner').textContent = item.owner || 'Dados do anunciante protegidos';
+            document.getElementById('propDetailFeatures').textContent = item.features || 'Consulte as informações do anúncio';
+            const contatoImovelModal = document.getElementById('propDetailWhatsApp');
+            if (item.phone) {
+                contatoImovelModal.href = buildWhatsAppUrl(item.phone, `Olá! Vi o anúncio "${item.title}" no app TEM NO BAIRRO.`);
+                contatoImovelModal.onclick = () => trackTNBEvent('contato_imovel_grupo_b', { titulo: item.title, finalidade: item.type, origem: 'modal' });
+                contatoImovelModal.classList.remove('hidden');
+            } else {
+                contatoImovelModal.removeAttribute('href');
+                contatoImovelModal.classList.add('hidden');
+            }
             document.getElementById('propDetailShareWa').href = `https://api.whatsapp.com/send?text=${encodeURIComponent(`Veja este espaço no TEM NO BAIRRO: *${item.title}* (${item.type}) - ${item.address} - https://temnobairro.app.br`)}`;
             document.getElementById('propDetailMaps').href = buildMapsUrl(item.mapsUrl, item.address);
             setModalOpen('propertyDetailModal', true);
@@ -4936,6 +4955,7 @@ async function handleEditCouponSubmit(e) {
 
             try {
                 removerPerfisDemonstracaoMobilidade();
+                removerCamposPrivadosImoveisCache();
                 businesses = readStoredArray(DB_KEY, defaultBusinesses);
                 properties = readStoredArray(PROP_DB_KEY, defaultProperties);
                 coupons = readStoredArray(COUPON_DB_KEY, defaultCoupons);
