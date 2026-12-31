@@ -1886,6 +1886,80 @@
             return safeFallback;
         }
 
+        // O navegador guarda somente registros que podem aparecer na vitrine.
+        // A resposta administrativa completa permanece apenas na memória da sessão.
+        const PUBLIC_CACHE_FIELDS = {
+            comercios: ['id','name','category','phone','social','address','hours','mapsUrl','description','images','isFounder','promo','status','plan','website','facebook','tiktok','extraSocialName','extraSocialUrl'],
+            imoveis: ['id','title','type','category','price','features','owner','phone','address','mapsUrl','description','images','status'],
+            cupons: ['id','businessId','businessName','phone','title','code','validity','status','description','startDate','endDate','conditions'],
+            mobilidade: ['id','nome','categoria','categoriaLabel','cidade','bairro','veiculo','horario','status','whatsapp']
+        };
+
+        function criarSnapshotPublico(dados) {
+            const status = value => String(value || '').trim().toLowerCase();
+            const selecionar = (lista, campos) => (Array.isArray(lista) ? lista : [])
+                .filter(item => item && typeof item === 'object' && !Array.isArray(item))
+                .map(item => Object.fromEntries(campos
+                    .filter(campo => Object.prototype.hasOwnProperty.call(item, campo))
+                    .map(campo => [campo, item[campo]])));
+
+            return {
+                comercios: selecionar((dados.comercios || []).filter(item =>
+                    ['ativo', 'convidado'].includes(status(item.status)) &&
+                    String(item.id || '').trim() &&
+                    String(item.name || '').trim() &&
+                    String(item.phone || '').replace(/\\D/g, '').length >= 10
+                ), PUBLIC_CACHE_FIELDS.comercios),
+                imoveis: selecionar((dados.imoveis || []).filter(item =>
+                    status(item.status || 'disponivel') === 'disponivel'
+                ), PUBLIC_CACHE_FIELDS.imoveis),
+                cupons: selecionar((dados.cupons || []).filter(item =>
+                    status(item.status) === 'ativa'
+                ), PUBLIC_CACHE_FIELDS.cupons),
+                mobilidade: selecionar((dados.mobilidade || []).filter(item =>
+                    ['ativo','disponível','disponivel','agenda / sob consulta','agenda/sob consulta','sob consulta'].includes(status(item.status))
+                ), PUBLIC_CACHE_FIELDS.mobilidade)
+            };
+        }
+
+        function persistirSnapshotPublico(dados) {
+            const publico = criarSnapshotPublico(dados);
+            try {
+                localStorage.setItem(DB_KEY, JSON.stringify(publico.comercios));
+                localStorage.setItem(PROP_DB_KEY, JSON.stringify(publico.imoveis));
+                localStorage.setItem(COUPON_DB_KEY, JSON.stringify(publico.cupons));
+                localStorage.setItem(MOB_DB_KEY, JSON.stringify(publico.mobilidade));
+            } catch (error) {
+                console.warn('Não foi possível atualizar o cache público local.', error);
+            }
+        }
+
+        function restaurarSnapshotPublicoLocal() {
+            businesses = readStoredArray(DB_KEY, []);
+            properties = readStoredArray(PROP_DB_KEY, []);
+            coupons = readStoredArray(COUPON_DB_KEY, []);
+            mobilityList = readStoredArray(MOB_DB_KEY, []);
+            if (window.TNB_MOBILIDADE && typeof window.TNB_MOBILIDADE.setLista === 'function') {
+                window.TNB_MOBILIDADE.setLista(mobilityList, { persist: false });
+            }
+        }
+
+        function removerPerfisDemonstracaoMobilidade() {
+            const idsDemonstracao = new Set(['mob-1', 'mob-2', 'mob-3', 'mob-4']);
+            try {
+                const raw = localStorage.getItem(MOB_DB_KEY);
+                if (!raw) return;
+                const parsed = JSON.parse(raw);
+                if (Array.isArray(parsed)) {
+                    const reais = parsed.filter(item => !idsDemonstracao.has(String(item && item.id || '')));
+                    localStorage.setItem(MOB_DB_KEY, JSON.stringify(reais));
+                }
+            } catch (error) {
+                console.warn('Cache antigo de mobilidade inválido; será reconstruído pela sincronização.', error);
+                localStorage.removeItem(MOB_DB_KEY);
+            }
+        }
+
         const SAVED_CITY_KEY = 'tem_no_bairro_saved_city_v1';
         const SAVED_PROXIMITY_KEY = 'tem_no_bairro_proximity_v1';
         const TNB_CHECKOUT_WPP = '5585921033841';
@@ -2487,56 +2561,8 @@ function toggleRadio() {
             }
         ];
 
-        const defaultMobility = [
-            {
-                id: 'mob-1',
-                nome: 'Marcos Almeida',
-                categoria: 'app',
-                categoriaLabel: 'Motorista de App',
-                cidade: 'Maracanaú',
-                bairro: 'Timbó e Centro',
-                veiculo: 'Carro Sedan • Ar-condicionado',
-                horario: 'Seg a Sáb • 06h às 22h',
-                status: 'Disponível',
-                whatsapp: '5585921033841'
-            },
-            {
-                id: 'mob-2',
-                nome: 'Diego Silva',
-                categoria: 'delivery',
-                categoriaLabel: 'Delivery / Moto',
-                cidade: 'Maracanaú',
-                bairro: 'Jereissati I e II',
-                veiculo: 'Moto 160cc • Baú térmico',
-                horario: 'Todos os dias • 11h às 23h',
-                status: 'Disponível',
-                whatsapp: '5585921033841'
-            },
-            {
-                id: 'mob-3',
-                nome: 'Raimundo Nonato',
-                categoria: 'taxi',
-                categoriaLabel: 'Taxista',
-                cidade: 'Maranguape',
-                bairro: 'Centro e adjacências',
-                veiculo: 'Táxi Executivo • 4 portas',
-                horario: '24h sob agendamento',
-                status: 'Agenda / Sob consulta',
-                whatsapp: '5585921033841'
-            },
-            {
-                id: 'mob-4',
-                nome: 'Lucas Ferreira',
-                categoria: 'delivery',
-                categoriaLabel: 'Delivery / Moto',
-                cidade: 'Pacatuba',
-                bairro: 'Centro e Jutaí',
-                veiculo: 'Moto 150cc • Entregas rápidas',
-                horario: 'Seg a Dom • 08h às 21h',
-                status: 'Disponível',
-                whatsapp: '5585921033841'
-            }
-        ];
+        // Não exibir profissionais fictícios como se fossem anunciantes reais.
+        const defaultMobility = [];
 
         let currentCategory = 'Todos';
         let currentCity = 'Todas';
@@ -3164,13 +3190,9 @@ async function syncWithGoogleSheets(options = {}) {
             }
         }
 
-        // Persiste os quatro conjuntos antes de substituir o estado em memória.
-        // Assim, uma resposta incompleta ou um erro de armazenamento não deixa
-        // a página com apenas parte das listas atualizadas.
-        localStorage.setItem(DB_KEY, JSON.stringify(data.comercios));
-        localStorage.setItem(PROP_DB_KEY, JSON.stringify(data.imoveis));
-        localStorage.setItem(COUPON_DB_KEY, JSON.stringify(data.cupons));
-        localStorage.setItem(MOB_DB_KEY, JSON.stringify(data.mobilidade));
+        // Nunca gravar no navegador a resposta administrativa integral.
+        // O cache local contém somente os registros públicos aprovados/ativos.
+        persistirSnapshotPublico(data);
 
         businesses = data.comercios;
         properties = data.imoveis;
@@ -4179,8 +4201,9 @@ async function revokeAdminSession() {
     } finally {
         setModalOpen('adminPanelModal', false);
 
-        // Recarrega somente os dados públicos, removendo pendências da memória
-        // e do armazenamento local deste navegador.
+        // Primeiro restaura o último snapshot público seguro. Se a API estiver
+        // indisponível, registros pendentes/internos não permanecem na memória.
+        restaurarSnapshotPublicoLocal();
         await syncWithGoogleSheets();
 
         updateLiveSocialProof();
@@ -4368,7 +4391,7 @@ async function approveBusiness(index) {
         return;
     }
 
-    localStorage.setItem(DB_KEY, JSON.stringify(businesses));
+    persistirSnapshotPublico({ comercios: businesses, imoveis: properties, cupons: coupons, mobilidade: mobilityList });
 
     renderAdminTable();
     renderBusinesses();
@@ -4526,7 +4549,7 @@ document.getElementById('editExtraSocialUrl').value = item.extraSocialUrl || '';
             });
             if (!ok) return;
 
-            localStorage.setItem(DB_KEY, JSON.stringify(businesses));
+            persistirSnapshotPublico({ comercios: businesses, imoveis: properties, cupons: coupons, mobilidade: mobilityList });
             closeEditModal();
             switchAdminTab('businesses');
             updateLiveSocialProof();
@@ -4548,7 +4571,7 @@ document.getElementById('editExtraSocialUrl').value = item.extraSocialUrl || '';
                 return;
             }
 
-            localStorage.setItem(DB_KEY, JSON.stringify(businesses));
+            persistirSnapshotPublico({ comercios: businesses, imoveis: properties, cupons: coupons, mobilidade: mobilityList });
             switchAdminTab('businesses');
             updateLiveSocialProof();
             renderDailyCoupons();
@@ -4612,7 +4635,7 @@ document.getElementById('editExtraSocialUrl').value = item.extraSocialUrl || '';
             });
             if (!ok) return;
 
-            localStorage.setItem(PROP_DB_KEY, JSON.stringify(properties));
+            persistirSnapshotPublico({ comercios: businesses, imoveis: properties, cupons: coupons, mobilidade: mobilityList });
             closeEditPropertyModal();
             switchAdminTab('properties');
             updateLiveSocialProof();
@@ -4632,7 +4655,7 @@ document.getElementById('editExtraSocialUrl').value = item.extraSocialUrl || '';
                 return;
             }
 
-            localStorage.setItem(PROP_DB_KEY, JSON.stringify(properties));
+            persistirSnapshotPublico({ comercios: businesses, imoveis: properties, cupons: coupons, mobilidade: mobilityList });
             switchAdminTab('properties');
             updateLiveSocialProof();
             renderProperties();
@@ -4731,7 +4754,7 @@ async function handleEditCouponSubmit(e) {
     });
     if (!ok) return;
 
-    localStorage.setItem(COUPON_DB_KEY, JSON.stringify(coupons));
+    persistirSnapshotPublico({ comercios: businesses, imoveis: properties, cupons: coupons, mobilidade: mobilityList });
     closeEditCouponModal();
     switchAdminTab('coupons');
     renderDailyCoupons();
@@ -4750,7 +4773,7 @@ async function handleEditCouponSubmit(e) {
             });
             if (!ok) return;
 
-            localStorage.setItem(COUPON_DB_KEY, JSON.stringify(coupons));
+            persistirSnapshotPublico({ comercios: businesses, imoveis: properties, cupons: coupons, mobilidade: mobilityList });
             switchAdminTab('coupons');
             renderDailyCoupons();
             renderBusinesses();
@@ -4770,7 +4793,7 @@ async function handleEditCouponSubmit(e) {
                 return;
             }
 
-            localStorage.setItem(COUPON_DB_KEY, JSON.stringify(coupons));
+            persistirSnapshotPublico({ comercios: businesses, imoveis: properties, cupons: coupons, mobilidade: mobilityList });
             switchAdminTab('coupons');
             renderDailyCoupons();
             renderBusinesses();
@@ -4841,7 +4864,7 @@ async function handleEditCouponSubmit(e) {
                 return;
             }
 
-            localStorage.setItem(MOB_DB_KEY, JSON.stringify(mobilityList));
+            persistirSnapshotPublico({ comercios: businesses, imoveis: properties, cupons: coupons, mobilidade: mobilityList });
             if (window.TNB_MOBILIDADE && typeof window.TNB_MOBILIDADE.setLista === 'function') {
                 window.TNB_MOBILIDADE.setLista(mobilityList, { persist: false });
             }
@@ -4862,7 +4885,7 @@ async function handleEditCouponSubmit(e) {
                 return;
             }
 
-            localStorage.setItem(MOB_DB_KEY, JSON.stringify(mobilityList));
+            persistirSnapshotPublico({ comercios: businesses, imoveis: properties, cupons: coupons, mobilidade: mobilityList });
             if (window.TNB_MOBILIDADE && typeof window.TNB_MOBILIDADE.setLista === 'function') {
                 window.TNB_MOBILIDADE.setLista(mobilityList, { persist: false });
             }
@@ -4912,6 +4935,7 @@ async function handleEditCouponSubmit(e) {
             renderRegionControls();
 
             try {
+                removerPerfisDemonstracaoMobilidade();
                 businesses = readStoredArray(DB_KEY, defaultBusinesses);
                 properties = readStoredArray(PROP_DB_KEY, defaultProperties);
                 coupons = readStoredArray(COUPON_DB_KEY, defaultCoupons);
@@ -4981,65 +5005,18 @@ async function handleEditCouponSubmit(e) {
           taxi: 'Taxista'
         };
 
-        const dadosIniciais = [
-          {
-            id: 'mob-1',
-            nome: 'Marcos Almeida',
-            categoria: 'app',
-            categoriaLabel: 'Motorista de App',
-            cidade: 'Maracanaú',
-            bairro: 'Timbó e Centro',
-            veiculo: 'Carro Sedan • Ar-condicionado',
-            horario: 'Seg a Sáb • 06h às 22h',
-            status: 'Disponível',
-            whatsapp: '5585921033841'
-          },
-          {
-            id: 'mob-2',
-            nome: 'Diego Silva',
-            categoria: 'delivery',
-            categoriaLabel: 'Delivery / Moto',
-            cidade: 'Maracanaú',
-            bairro: 'Jereissati I e II',
-            veiculo: 'Moto 160cc • Baú térmico',
-            horario: 'Todos os dias • 11h às 23h',
-            status: 'Disponível',
-            whatsapp: '5585921033841'
-          },
-          {
-            id: 'mob-3',
-            nome: 'Raimundo Nonato',
-            categoria: 'taxi',
-            categoriaLabel: 'Taxista',
-            cidade: 'Maranguape',
-            bairro: 'Centro e adjacências',
-            veiculo: 'Táxi Executivo • 4 portas',
-            horario: '24h sob agendamento',
-            status: 'Agenda / Sob consulta',
-            whatsapp: '5585921033841'
-          },
-          {
-            id: 'mob-4',
-            nome: 'Lucas Ferreira',
-            categoria: 'delivery',
-            categoriaLabel: 'Delivery / Moto',
-            cidade: 'Pacatuba',
-            bairro: 'Centro e Jutaí',
-            veiculo: 'Moto 150cc • Entregas rápidas',
-            horario: 'Seg a Dom • 08h às 21h',
-            status: 'Disponível',
-            whatsapp: '5585921033841'
-          }
-        ];
+        const dadosIniciais = [];
 
         function carregarProfissionais() {
           try {
             const salvo = localStorage.getItem(STORAGE_KEY);
-            if (!salvo) return dadosIniciais.slice();
+            if (!salvo) return [];
             const parsed = JSON.parse(salvo);
-            return Array.isArray(parsed) && parsed.length ? parsed : dadosIniciais.slice();
+            if (!Array.isArray(parsed)) return [];
+            const idsDemonstracao = new Set(['mob-1', 'mob-2', 'mob-3', 'mob-4']);
+            return parsed.filter(item => item && !idsDemonstracao.has(String(item.id || '')));
           } catch (e) {
-            return dadosIniciais.slice();
+            return [];
           }
         }
 
