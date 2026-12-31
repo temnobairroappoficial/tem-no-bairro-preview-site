@@ -736,16 +736,7 @@
             }
 
             try {
-                const raw = localStorage.getItem(MOB_DB_KEY);
-                const lista = raw ? JSON.parse(raw) : [];
-                if (Array.isArray(lista)) {
-                    lista.unshift(novoItem);
-                    localStorage.setItem(MOB_DB_KEY, JSON.stringify(lista));
-                }
-            } catch (err) {}
-
-            try {
-                await fetch(SHEETS_API_URL, {
+                const response = await fetch(SHEETS_API_URL, {
                     method: 'POST',
                     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                     body: JSON.stringify({
@@ -754,8 +745,28 @@
                         item: novoItem
                     })
                 });
+
+                if (!response.ok) {
+                    throw new Error('Não foi possível enviar o cadastro ao servidor.');
+                }
+
+                const resultado = await response.json();
+
+                if (!resultado || resultado.ok !== true) {
+                    throw new Error(
+                        (resultado && resultado.error) ||
+                        'O servidor não confirmou o recebimento do cadastro.'
+                    );
+                }
             } catch (err) {
-                console.warn('Falha ao enviar para a planilha agora:', err);
+                console.error('Falha ao registrar cadastro de mobilidade:', err);
+                alert(err.message || 'Não foi possível concluir o cadastro. Verifique sua conexão e tente novamente.');
+
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = '<i class="fa-brands fa-whatsapp text-base"></i> Enviar Cadastro e Ativar';
+                }
+                return;
             }
 
             trackParceirosEvent('enviar_cadastro_mobilidade', { categoria, cidade, plano });
