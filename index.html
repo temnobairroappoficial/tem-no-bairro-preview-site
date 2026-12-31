@@ -1907,8 +1907,7 @@
                 comercios: selecionar((dados.comercios || []).filter(item =>
                     ['ativo', 'convidado'].includes(status(item.status)) &&
                     String(item.id || '').trim() &&
-                    String(item.name || '').trim() &&
-                    String(item.phone || '').replace(/\D/g, '').length >= 10
+                    String(item.name || '').trim()
                 ), PUBLIC_CACHE_FIELDS.comercios),
                 imoveis: selecionar((dados.imoveis || []).filter(item =>
                     status(item.status || 'disponivel') === 'disponivel'
